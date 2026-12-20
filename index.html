@@ -968,6 +968,7 @@ select option,select optgroup{background:#1a1f45;color:#f2f4ff}
           </div>
           <p class="mut" id="cu-estado">Entrá o creá tu cuenta para ver tus datos en otros dispositivos.</p>
           <div id="cu-login">
+            <div class="campo"><input id="cu-nombre" type="text" placeholder="Tu nombre (solo al crear la cuenta)" autocomplete="name"></div>
             <div class="campo"><input id="cu-mail" type="email" placeholder="Correo" autocomplete="email"></div>
             <div class="campo"><input id="cu-pass" type="password" placeholder="Contraseña (mínimo 6)" autocomplete="current-password"></div>
             <div class="fila">
@@ -1603,7 +1604,7 @@ const MENU_DIA={
  mantener:{Desayuno:'Yogur con fruta y avena',Almuerzo:'Plato con proteína, carbohidrato y verduras',Merienda:'Fruta y un puñado de frutos secos',Cena:'Sopa o ensalada con proteína'}
 };
 const REPARTO=[['Desayuno',.25],['Almuerzo',.35],['Merienda',.15],['Cena',.25]];
-const vacio=()=>({perfil:{},registros:[],comidas:{},propios:[],sesiones:[],entrenos:[],reloj:{},relojMes:[],relojSemilla:false,fotos:[]});
+const vacio=()=>({perfil:{},registros:[],comidas:{},propios:[],sesiones:[],ciclo:[],entrenos:[],reloj:{},relojMes:[],relojSemilla:false,fotos:[]});
 function normalizar(x){
   return {
     perfil:x.perfil&&typeof x.perfil==='object'?x.perfil:{},
@@ -1639,34 +1640,75 @@ function cuPintar(){
   if(logueado)cuEstado('Sesión iniciada como '+(sbUser.email||'tu cuenta')+'. Tus datos se sincronizan entre dispositivos.');
 }
 function cuDatosSync(){const c=Object.assign({},D);delete c.fotos;return c;}
+const tieneContenido=x=>!!x&&(x.registros.length>0||x.relojMes.length>0||x.entrenos.length>0||x.sesiones.length>0||x.propios.length>0||Object.keys(x.comidas||{}).length>0||Object.keys(x.reloj||{}).length>0||Object.values(x.perfil||{}).some(v=>v!==''&&v!=null));
+const sinFotos=x=>{const c=Object.assign({},x);c.fotos=[];return JSON.stringify(c);};
+/* Combina dos copias: base + prio (prio gana cuando coinciden el mismo registro). Nunca borra nada de ninguna de las dos. */
+function fusionar(base0,prio0){
+  const base=normalizar(base0),prio=normalizar(prio0);
+  const clave=x=>JSON.stringify(x);
+  const unir=(a,b,k)=>{const m=new Map();a.forEach(x=>m.set(k(x),x));b.forEach(x=>m.set(k(x),x));return [...m.values()];};
+  const perfil=Object.assign({},base.perfil);
+  Object.keys(prio.perfil||{}).forEach(k=>{const v=prio.perfil[k];if(v!==''&&v!=null)perfil[k]=v;});
+  return normalizar({
+    perfil,
+    registros:unir(base.registros,prio.registros,x=>x.fecha),
+    comidas:Object.assign({},base.comidas,prio.comidas),
+    propios:unir(base.propios,prio.propios,x=>x.nombre||clave(x)),
+    sesiones:unir(base.sesiones,prio.sesiones,clave),
+    ciclo:prio.ciclo.length?prio.ciclo:base.ciclo,
+    entrenos:unir(base.entrenos,prio.entrenos,clave),
+    reloj:Object.assign({},base.reloj,prio.reloj),
+    relojMes:unir(base.relojMes,prio.relojMes,x=>x.mes||clave(x)),
+    relojSemilla:prio.relojSemilla||base.relojSemilla,
+    fotos:[]
+  });
+}
 async function cuSubir(){
   if(!supa||!sbUser)return;
+  if(!tieneContenido(D)){cuEstado('Todavía no tenés datos en este dispositivo para subir.');return;}
   if(!tsLocal())localStorage.setItem(TS_KEY,String(Date.now()));
   const {error}=await supa.from('datos').upsert({user_id:sbUser.id,contenido:cuDatosSync(),actualizado:tsLocal()});
   cuEstado(error?'No se pudo sincronizar: '+error.message:'Sincronizado a las '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}));
 }
 function cuProgramar(){if(!supa||!sbUser)return;clearTimeout(sbTimer);sbTimer=setTimeout(cuSubir,1500);}
+let sbBajando=false;
 async function cuBajar(){
-  if(!supa||!sbUser)return;
-  if(!tsLocal()&&tieneDatos())localStorage.setItem(TS_KEY,String(Date.now()));
-  const {data,error}=await supa.from('datos').select('contenido,actualizado').eq('user_id',sbUser.id).maybeSingle();
-  if(error){cuEstado('No se pudo leer tu cuenta: '+error.message);return;}
-  if(!data){await cuSubir();return;}
-  if(Number(data.actualizado)>tsLocal()){
-    const fotos=D.fotos;
-    localStorage.setItem(KEY,JSON.stringify(Object.assign(normalizar(data.contenido),{fotos})));
-    localStorage.setItem(TS_KEY,String(data.actualizado));
-    D=cargar();cargarTodo();
-    cuEstado('Traje tus datos de la nube.');
-  }else if(tsLocal()>Number(data.actualizado)){await cuSubir();}
-  else cuEstado('Tus datos ya están al día.');
+  if(!supa||!sbUser||sbBajando)return;
+  sbBajando=true;
+  try{
+    const {data,error}=await supa.from('datos').select('contenido,actualizado').eq('user_id',sbUser.id).maybeSingle();
+    if(error){cuEstado('No se pudo leer tu cuenta: '+error.message);return;}
+    const nube=data?normalizar(data.contenido):vacio();
+    const nubeTs=data?Number(data.actualizado):0;
+    const localOk=tieneContenido(D), nubeOk=tieneContenido(nube);
+    let base,prio;
+    if(localOk&&nubeOk){const localNuevo=tsLocal()>nubeTs;prio=localNuevo?D:nube;base=localNuevo?nube:D;}
+    else if(nubeOk){prio=nube;base=D;}
+    else{prio=D;base=nube;}
+    const fusion=fusionar(base,prio);
+    const nombreCuenta=String((sbUser.user_metadata&&(sbUser.user_metadata.full_name||sbUser.user_metadata.name))||'').trim();
+    const nombreCuentaBien=nombreCuenta===nombreCuenta.toUpperCase()?nombreCuenta.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()):nombreCuenta;
+    if(nombreCuenta&&!fusion.perfil.nombre)fusion.perfil.nombre=nombreCuentaBien;
+    fusion.fotos=D.fotos;
+    const cambioNube=!data||sinFotos(nube)!==sinFotos(fusion);
+    if(sinFotos(D)!==sinFotos(fusion)){
+      D=fusion;
+      localStorage.setItem(KEY,JSON.stringify(D));
+      localStorage.setItem(TS_KEY,String(cambioNube?Date.now():Math.max(tsLocal(),nubeTs)));
+      cargarTodo();
+    }
+    if(cambioNube&&tieneContenido(D)){await cuSubir();}
+    else if(!tieneContenido(D)&&!nubeOk)cuEstado('Cuenta lista. Cargá tus datos y se guardan solos en tu cuenta.');
+    else cuEstado('Tus datos ya están al día.');
+  }finally{sbBajando=false;}
 }
 async function cuEntrar(crear){
   if(!supa){cuEstado('La cuenta todavía no está configurada.');return;}
   const mail=$('cu-mail').value.trim(),pass=$('cu-pass').value;
   if(!mail||pass.length<6){cuEstado('Ingresá un correo y una contraseña de al menos 6 caracteres.');return;}
   cuEstado(crear?'Creando cuenta…':'Entrando…');
-  const r=crear?await supa.auth.signUp({email:mail,password:pass}):await supa.auth.signInWithPassword({email:mail,password:pass});
+  const nombre=$('cu-nombre').value.trim();
+  const r=crear?await supa.auth.signUp({email:mail,password:pass,options:{data:nombre?{full_name:nombre}:{}}}):await supa.auth.signInWithPassword({email:mail,password:pass});
   if(r.error){cuEstado(r.error.message);return;}
   $('cu-pass').value='';
   if(crear&&!r.data.session)cuEstado('Te mandamos un correo para confirmar la cuenta. Confirmala y después entrá.');

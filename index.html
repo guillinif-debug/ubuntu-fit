@@ -513,7 +513,9 @@ nav button.on{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,2
 .ecg-base{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.2}
 .ecg-line{fill:none;stroke:var(--ac);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 86;stroke-dashoffset:100;animation:ecgRun 2.2s linear infinite;filter:drop-shadow(0 0 5px var(--ac))}
 @keyframes ecgRun{from{stroke-dashoffset:100}to{stroke-dashoffset:-14}}
-.ej-demo{margin-left:8px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--edge);background:var(--field);color:var(--tx);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 var(--hl)}
+.ej-demo{margin-left:8px;padding:7px 13px 7px 11px;border-radius:999px;font-size:12.5px;font-weight:800;border:1px solid rgba(255,255,255,.45);background:linear-gradient(135deg,var(--ac),var(--ac3));color:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(91,108,255,.75),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,box-shadow .3s}
+.ej-demo::before{content:"▶";display:inline-block;margin-right:6px;font-size:9px;vertical-align:1px}
+.ej-demo:active{transform:scale(.94)}
 .og-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 4px}
 .og-item{min-width:0;padding:13px 14px;border-radius:20px;border:1px solid var(--edge);background:var(--field);box-shadow:inset 0 1px 0 var(--hl)}
 .og-top{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -728,6 +730,34 @@ button.pill.on{background:linear-gradient(135deg,rgba(91,108,255,.92),rgba(184,1
 button,.card,.pf-unido,.pf-chip,.pf-stat,.pill{transition:transform .2s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s,border-color .3s,color .3s}
 button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== Gráficos con líneas ===== */
+@keyframes trazar{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.g-grid{stroke-dasharray:2 6;opacity:.7}
+.g-line{stroke-width:5;stroke-dasharray:100;stroke-dashoffset:0;animation:trazar 1.1s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--ac) 40%,transparent))}
+.g-dot{fill:#fff;stroke-width:4}
+.g-ult{stroke-width:5;filter:drop-shadow(0 0 8px var(--ac))}
+.chart text{font-size:17px}
+.g-trend{stroke-width:3.5}
+.chart{background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 12%,transparent),color-mix(in srgb,var(--ac3) 7%,transparent) 60%,transparent)}
+
+/* Frase motivadora bajo el nombre */
+.pf-frase{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--tx);background:linear-gradient(135deg,rgba(91,108,255,.22),rgba(184,107,255,.16));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:opacity .3s,transform .3s}
+.pf-frase.salir{opacity:0;transform:translateY(5px)}
+
+/* Descanso entre series: anillo con degradado */
+.rest-card{background:linear-gradient(160deg,rgba(91,108,255,.2),rgba(184,107,255,.12) 60%,rgba(20,200,230,.1))}
+.rest-ring-wrap{position:relative;width:176px;height:176px;margin:12px auto 8px}
+.rest-ring{width:100%;height:100%;transform:rotate(-90deg);overflow:visible;display:block}
+.rest-pista{fill:none;stroke:var(--field);stroke-width:8}
+.rest-prog{fill:none;stroke:url(#restG);stroke-width:8;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .95s linear;filter:drop-shadow(0 0 6px rgba(91,108,255,.55))}
+.rest-ring-wrap .rest-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:34px;letter-spacing:-.02em}
+.rest-btns{justify-content:center}
+.rest-btns button{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:var(--field);color:var(--tx);font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,background .3s,box-shadow .3s}
+.rest-btns button.on{background:linear-gradient(135deg,var(--ac),var(--ac3));color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px rgba(91,108,255,.8)}
+.rest-btns button:active{transform:scale(.94)}
+.rest-msg:empty{display:none}
+.rest-msg{display:inline-block;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,transparent)}
 </style>
 </head>
 <body>
@@ -1264,7 +1294,14 @@ button:active{transform:scale(.97)}
   <div class="card rest-card">
     <h2>Descanso entre series</h2>
     <p class="mut">Elegí el tiempo y arrancá al terminar cada serie.</p>
-    <div class="rest-num" id="rest-num">01:30</div>
+    <div class="rest-ring-wrap">
+      <svg class="rest-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="restG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14c8e6"/><stop offset=".5" stop-color="#5b6cff"/><stop offset="1" stop-color="#b86bff"/></linearGradient></defs>
+        <circle class="rest-pista" cx="60" cy="60" r="52"/>
+        <circle class="rest-prog" id="rest-prog" cx="60" cy="60" r="52" pathLength="100"/>
+      </svg>
+      <div class="rest-num" id="rest-num">01:30</div>
+    </div>
     <div class="rest-btns">
       <button type="button" data-seg="60">60 s</button>
       <button type="button" data-seg="90">90 s</button>
@@ -2011,11 +2048,10 @@ function dibujar(el,pts,o){
     const ym=Y(meta);
     s+=`<line class="g-meta" x1="${pl}" x2="${W-pr}" y1="${ym}" y2="${ym}"/><text x="${W-pr}" y="${ym-6}" text-anchor="end">meta ${nf(meta,dec)}${u}</text>`;
   }
-  if(xy.length>1)s+=`<path d="${curvaPath(xy)} L${xy[xy.length-1][0]},${H-pb} L${xy[0][0]},${H-pb} Z" style="fill:url(#${id});stroke:none"/>`;
   const T=regresion(pts);
   if(T){const va=t=>T.intercept+T.slope*((t-T.x0)/(7*DIA));s+=`<line class="g-trend" x1="${X(t0)}" x2="${X(t1)}" y1="${Y(va(t0))}" y2="${Y(va(t1))}"/>`;}
-  s+=`<path class="g-line" style="stroke:${c}" d="${curvaPath(xy)}"/>`;
-  xy.forEach(([x,y])=>{s+=`<circle class="g-dot" style="fill:${c}" cx="${x}" cy="${y}" r="4"/>`;});
+  s+=`<path class="g-line" pathLength="100" style="stroke:${c}" d="${curvaPath(xy)}"/>`;
+  xy.forEach(([x,y],i)=>{const u=i===xy.length-1;s+=`<circle class="g-dot${u?' g-ult':''}" style="stroke:${c}" cx="${x}" cy="${y}" r="${u?10:6}"/>`;});
   s+=`<text x="${pl}" y="${H-6}">${fmt(pts[0].f)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">${fmt(pts[pts.length-1].f)}</text></svg>`;
   el.innerHTML=s+`<div class="leyenda"><span class="pill"><i style="background:${c}"></i>${esc(o.nombre||'')}</span><span class="pill"><i style="background:var(--warn)"></i>Tendencia</span>${meta?'<span class="pill"><i style="background:var(--ok)"></i>Meta</span>':''}</div>`;
 }
@@ -2900,7 +2936,7 @@ $('ecg-line').setAttribute('d',ecgD(3));
 /* ===== Descanso entre series ===== */
 let restSeg=90,restLeft=90,restTimer=null;
 const restFmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-const restPintar=()=>{$('rest-num').textContent=restFmt(restLeft);};
+const restPintar=()=>{$('rest-num').textContent=restFmt(restLeft);const p=$('rest-prog');if(p)p.style.strokeDashoffset=String(100-(restSeg?Math.max(0,restLeft)/restSeg*100:0));};
 document.querySelectorAll('#v-plan .rest-btns [data-seg]').forEach(b=>b.onclick=()=>{
   restSeg=Number(b.dataset.seg);restLeft=restSeg;restPintar();$('rest-msg').textContent='';
   document.querySelectorAll('#v-plan .rest-btns [data-seg]').forEach(x=>x.classList.toggle('on',x===b));
@@ -2923,11 +2959,24 @@ restPintar();
 
 let pfEstado=null;
 const PF_FRASE={perder:'Menos grasa, más energía ⚡',ganar:'Fuerza que se construye día a día 💪',recomp:'Cuerpo nuevo sin dejar de disfrutarlo ✨',mantener:'Constancia que se nota 🌊'};
+const FRASES_MOT=['Cada entrenamiento te acerca a tu mejor versión 💪','Constancia hoy, resultados mañana ✨','Tu cuerpo responde a lo que le das 🌱','Un paso más es un paso a favor 🚶','Soy porque somos: entrenar también es comunidad 🤝','Lo que medís, lo podés mejorar 📈','No hace falta ser perfecto, hace falta volver 🔁','Hacé hoy tu mejor versión de hoy 🔥'];
+let frIdx=0;
+function mostrarFrase(rotar){
+  const el=$('pf-frase');if(!el)return;
+  const sinDatos=!$('p-nombre').value.trim()&&!D.perfil.peso&&!D.perfil.edad;
+  let txt;
+  if(sinDatos)txt='Completá tus datos para crear tu registro personal.';
+  else{const lista=[PF_FRASE[D.perfil.objetivo||'perder']||'',...FRASES_MOT];if(rotar)frIdx=(frIdx+1)%lista.length;txt=lista[frIdx%lista.length];}
+  if(el.textContent===txt)return;
+  el.classList.add('salir');
+  setTimeout(()=>{el.textContent=txt;el.classList.remove('salir');},300);
+}
+setInterval(()=>mostrarFrase(true),6500);
 function pintarPerfilHero(){
   const n=$('p-nombre').value.trim();
   $('pf-saludo').textContent=n?`Hola, ${n.split(' ')[0]}`:'Hola';
   const sinDatos=!n&&!D.perfil.peso&&!D.perfil.edad;
-  $('pf-frase').textContent=sinDatos?'Completá tus datos para crear tu registro personal.':(PF_FRASE[D.perfil.objetivo||'perder']||'');
+  mostrarFrase(false);
 }
 function pintarPerfilEvo(){
   const s=serie('peso');

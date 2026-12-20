@@ -967,6 +967,7 @@ select option,select optgroup{background:#1a1f45;color:#f2f4ff}
             <button type="button" class="as-x" id="cu-x" aria-label="Cerrar cuenta">✕</button>
           </div>
           <p class="mut" id="cu-estado">Entrá o creá tu cuenta para ver tus datos en otros dispositivos.</p>
+          <p class="mut" id="cu-aviso" hidden style="margin-top:10px;padding:10px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(254,215,170,.28),rgba(251,207,232,.22));color:var(--tx)"></p>
           <div id="cu-login">
             <div class="campo"><input id="cu-nombre" type="text" placeholder="Tu nombre (solo al crear la cuenta)" autocomplete="name"></div>
             <div class="campo"><input id="cu-mail" type="email" placeholder="Correo" autocomplete="email"></div>
@@ -1725,6 +1726,15 @@ function cuAbrir(on){
 }
 function cuIniciar(){
   $('cu-pill').addEventListener('click',()=>cuAbrir(!$('cu-panel').classList.contains('on')));
+  const dentroDeClaude=window.self!==window.top;
+  const sinAlmacen=(()=>{try{localStorage.setItem('gym-prueba','1');localStorage.removeItem('gym-prueba');return false;}catch(e){return true;}})();
+  if(dentroDeClaude||sinAlmacen){
+    const av=$('cu-aviso');
+    av.hidden=false;
+    av.innerHTML=dentroDeClaude
+      ?'Estás viendo la app dentro de claude.ai. Aquí la sesión y los datos no siempre se conservan. Para entrar y guardar tus datos, abrí la versión de GitHub: <a href="https://guillinif-debug.github.io/ubuntu-fit/" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">guillinif-debug.github.io/ubuntu-fit</a>'
+      :'Este navegador no permite guardar datos. Abrí la app en otro navegador.';
+  }
   $('cu-x').addEventListener('click',()=>{cuAbrir(false);$('cu-pill').focus();});
   const cfgOk=SB_URL&&!SB_URL.startsWith('PEGAR')&&SB_KEY&&!SB_KEY.startsWith('PEGAR');
   if(!cfgOk||!window.supabase){
@@ -1740,7 +1750,7 @@ function cuIniciar(){
   $('cu-salir').onclick=()=>supa.auth.signOut();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sbUser)cuBajar();});
 }
-function guardar(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(TS_KEY,String(Date.now()));cuProgramar();return true;}catch(e){return false;}}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(TS_KEY,String(Date.now()));cuProgramar();return true;}catch(e){const av=$('cu-aviso');if(av){av.hidden=false;av.textContent='No se pudieron guardar tus datos en este navegador (espacio lleno o bloqueado). Abrí la app en GitHub o en otro navegador.';}return false;}}
 let D=cargar();
 if(!Array.isArray(D.relojMes))D.relojMes=[];
 

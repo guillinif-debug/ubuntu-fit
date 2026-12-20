@@ -679,6 +679,55 @@ main{padding-bottom:110px}
 #as-panel textarea::placeholder{color:rgba(255,255,255,.6)}
 #as-panel .as-burbuja.ia{background:rgba(255,255,255,.14);color:#fff}
 @media (max-width:600px){.brand-pill{width:auto;min-width:0;flex:1 1 auto}.brand-pill h1{white-space:nowrap}.brand-pill span{white-space:normal;font-size:12px}}
+
+/* ===== Rediseño: asistente, objetivo, cabecera, píldoras y movimiento ===== */
+@keyframes brillo{0%,100%{box-shadow:0 12px 26px -12px rgba(91,108,255,.55),inset 0 1px 0 rgba(255,255,255,.4)}50%{box-shadow:0 14px 32px -10px rgba(184,107,255,.8),inset 0 1px 0 rgba(255,255,255,.4)}}
+@keyframes entrar{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes desplegar{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+
+/* Asistente IA: píldora más chica y panel más compacto */
+.as-pill{padding:4px 14px 4px 4px;gap:8px;font-size:13px;letter-spacing:.1px;animation:brillo 3.6s ease-in-out infinite}
+.as-pill .as-bola{width:30px;height:30px}
+.as-pill .as-bola .as-ico{width:18px;height:18px}
+#as-panel{width:min(340px,calc(100vw - 28px));max-height:min(60vh,460px);border-radius:24px;transform-origin:bottom right}
+#as-panel.on{animation:entrar .4s cubic-bezier(.2,.7,.2,1)}
+#as-panel .as-card{padding:16px;border-radius:24px}
+#as-panel .as-cab h2{font-size:16px}
+#as-panel .as-x{width:28px;height:28px;font-size:13px}
+#as-panel .as-burbuja{font-size:14px;padding:10px 13px;border-radius:16px}
+#as-enviar{padding:10px 18px;font-size:14px}
+
+/* Tu objetivo: menú con degradado en vez de blanco */
+.objmenu{min-width:210px;background:linear-gradient(160deg,rgba(91,108,255,.94),rgba(184,107,255,.92) 60%,rgba(20,200,230,.88));border:1px solid rgba(255,255,255,.42);box-shadow:0 18px 38px -14px rgba(91,108,255,.6),inset 0 1px 0 rgba(255,255,255,.35);transform-origin:top left;animation:desplegar .3s cubic-bezier(.2,.7,.2,1)}
+.objmenu button{color:#fff;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600}
+.objmenu button:hover{background:rgba(255,255,255,.18)}
+.objmenu button.on{color:#fff;font-weight:800;background:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* Cabecera: degradado suave y, en el celular, una sola píldora compacta */
+.brand-pill{padding:6px 16px 6px 8px;background:linear-gradient(135deg,rgba(91,108,255,.24),rgba(184,107,255,.17) 55%,rgba(20,200,230,.15))}
+.brand-pill h1{color:var(--tx);-webkit-text-fill-color:var(--tx)}
+.brand-pill span{font-size:12.5px}
+@media (max-width:600px){
+  .hero{padding-top:10px}
+  .brand-pill{flex:0 1 auto;width:auto;gap:6px;padding:5px 14px 5px 6px}
+  .brand-pill h1{font-size:15px}
+  .brand-pill span{display:none}
+  .cu-btn{padding:4px 12px 4px 4px;font-size:13px;gap:6px}
+  .cu-btn .as-bola{width:30px;height:30px}
+  .cu-btn .as-bola .as-ico{width:18px;height:18px}
+}
+
+/* Píldoras más chicas, con vidrio y degradado (análisis, leyendas, progreso) */
+.pill{gap:5px;padding:3px 10px;font-size:11px;font-weight:700;background:linear-gradient(135deg,rgba(91,108,255,.16),rgba(184,107,255,.12));border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px -8px rgba(60,70,160,.45)}
+.pill i{width:6px;height:6px}
+.mets{gap:6px}
+button.pill.on{background:linear-gradient(135deg,rgba(91,108,255,.92),rgba(184,107,255,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -6px rgba(91,108,255,.6)}
+
+/* Movimiento: entradas más suaves y respuesta al tocar */
+.vista.on{animation:entrar .5s cubic-bezier(.2,.7,.2,1)}
+button,.card,.pf-unido,.pf-chip,.pf-stat,.pill{transition:transform .2s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s,border-color .3s,color .3s}
+button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -973,7 +1022,7 @@ main{padding-bottom:110px}
             <details class="bl-det" id="bl-det" hidden><summary>Ver texto leído</summary><pre id="bl-pre"></pre></details>
     </div>
     <div id="bl-cuerpo">
-      <div class="ios-sec">Foto de la pantalla</div>
+      <div class="ios-sec">Leer la balanza</div>
     <div class="ios-group">
       <div class="ios-row"><label for="bl-fecha">Fecha</label><input id="bl-fecha" type="date"></div>
       <div class="ios-tiles">
@@ -984,7 +1033,7 @@ main{padding-bottom:110px}
     <input id="bl-cam" class="oculto" type="file" accept="image/*" capture="environment">
     <input id="bl-gal" class="oculto" type="file" accept="image/*">
     <img id="bl-prev" alt="Foto de la balanza" style="display:none;width:100%;max-height:240px;object-fit:contain;border-radius:22px;margin-top:12px;border:1px solid var(--edge)">
-    <p class="ios-foot">Sacá la foto de frente y con buena luz. La app lee peso, grasa, músculo, grasa visceral, agua, masa ósea, metabolismo e IMC. La foto no se guarda.</p>
+    <p class="ios-foot">Sacale una foto a la pantalla de la balanza, de frente y con buena luz. La app lee peso, grasa, músculo, grasa visceral, agua, masa ósea, metabolismo e IMC. La foto no se guarda.</p>
     <button class="ios-btn sec" id="bl-leer">Leer valores</button>
     <div class="ios-msg" id="msg-bl"></div>
     <div class="ios-sec">O pegá el texto</div>

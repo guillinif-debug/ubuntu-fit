@@ -2738,6 +2738,37 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </section>
 
 </main>
+<dialog id="ia-dlg" class="ia-dlg" aria-labelledby="ia-tit">
+  <div class="ia-cab"><h2 id="ia-tit">Consultar a Claude</h2><button type="button" id="ia-x" aria-label="Cancelar">✕</button></div>
+  <p>Usa tu propia cuenta de Claude, sin costo extra.</p>
+  <ol>
+    <li id="ia-paso-foto" hidden><span>Tené la foto lista para adjuntarla.</span><button type="button" class="ia-sec" id="ia-foto">Compartir o guardar la foto</button></li>
+    <li><span>Copiá la pregunta, pegala en Claude y enviala.</span><button type="button" class="ia-pri" id="ia-abrir">Preguntar a Claude</button><textarea id="ia-manual" rows="3" readonly hidden aria-label="Pregunta para copiar"></textarea><a id="ia-link" href="https://claude.ai/new" target="_blank" rel="noopener" hidden>Abrir Claude</a></li>
+    <li><span>Copiá la respuesta completa y volvé acá.</span><button type="button" class="ia-pri" id="ia-pegar">Pegar respuesta</button><textarea id="ia-resp" rows="3" placeholder="También podés pegarla acá a mano" aria-label="Respuesta de Claude"></textarea><button type="button" class="ia-sec" id="ia-usar">Usar respuesta</button></li>
+  </ol>
+  <p id="ia-est" role="status"></p>
+</dialog>
+<style>
+/* Consultar a Claude desde fuera de claude.ai */
+.ia-dlg{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-sizing:border-box;padding:20px;border-radius:26px;border:1px solid rgba(255,255,255,.14);background:#161d4d;color:#f1f3ff;font:inherit;--ok:#4ade80;--bad:#fb9aa5}
+.ia-dlg::backdrop{background:rgba(4,6,20,.72)}
+.ia-dlg .ia-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ia-dlg h2{margin:0;font-size:20px;color:inherit}
+.ia-dlg #ia-x{flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:inherit;font-size:17px;cursor:pointer}
+.ia-dlg p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#c9d2f5}
+.ia-dlg ol{margin:16px 0 0;padding:0 0 0 20px;display:grid;gap:18px}
+.ia-dlg li span{display:block;font-size:15px;line-height:1.4}
+.ia-dlg li button{display:block;width:100%;min-height:48px;margin-top:8px;border-radius:16px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer}
+.ia-dlg .ia-pri{border:0;background:linear-gradient(90deg,#0b7fb0,#4c5ce6 55%,#8a45d6)}
+.ia-dlg .ia-sec{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.ia-dlg textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:#0e1436;color:#f1f3ff;font:inherit;font-size:16px;resize:vertical}
+.ia-dlg [hidden]{display:none}
+.ia-dlg textarea::placeholder{color:#a9b3dc}
+.ia-dlg a{display:inline-block;margin-top:10px;color:#9db8ff;font-size:14px}
+.ia-dlg #ia-est{margin-top:14px;font-weight:600}
+.ia-dlg #ia-est:empty{display:none}
+</style>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="as-ico" viewBox="0 0 40 40">
@@ -3231,6 +3262,74 @@ function cuConectar(){
   addEventListener('online',cuProgramar);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)cuProgramar();});
 }
+/* IA FUERA DE CLAUDE.AI, sin costo: la app arma la consulta, la persona la pega en su propio Claude y trae la respuesta.
+   Mantiene la forma de window.claude, así cada pantalla funciona igual que adentro de claude.ai. */
+let iaActual=null;
+const iaMotivo=(e,otro)=>e&&e.iaMsg?e.iaMsg:otro;
+function iaError(code,m){const e=new Error(m);e.code=code;e.iaMsg=m;return e;}
+function iaJson(t){
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)return null;
+  const s=t.slice(a,b+1);
+  for(const x of [s,s.replace(/[\u201c\u201d]/g,'"').replace(/\u00a0/g,' ')]){try{const v=JSON.parse(x);if(v&&typeof v==='object')return v;}catch(e){}}
+  return null;
+}
+function iaCerrar(valor,err){
+  const p=iaActual;iaActual=null;
+  $('ia-dlg').close();$('ia-resp').value='';$('ia-est').textContent='';
+  if(p)err?p.no(err):p.ok(valor);
+}
+function iaPreguntar(prompt,o,quiereJson){
+  if(iaActual)iaCerrar(null,iaError('cancelado','Consulta cancelada.'));
+  const fotos=(o&&o.images||[]).filter(Boolean),n=fotos.length;
+  return new Promise((ok,no)=>{
+    iaActual={ok,no,json:quiereJson,fotos,
+      texto:prompt+(n?`\n\n(Te adjunto ${n===1?'la imagen':'las '+n+' imágenes'} en este mensaje.)`:'')};
+    $('ia-paso-foto').hidden=!n;
+    $('ia-foto').textContent=n===1?'Compartir o guardar la foto':`Compartir o guardar las ${n} fotos`;
+    $('ia-manual').hidden=true;$('ia-est').textContent='';$('ia-resp').value='';
+    $('ia-dlg').showModal();
+  });
+}
+function iaEst(t,err){const e=$('ia-est');e.textContent=t;e.style.color=err?'var(--bad)':'var(--ok)';}
+function iaUsar(t){
+  const p=iaActual;t=String(t||'').trim();if(!p)return;
+  if(!t){iaEst('Todavía no hay una respuesta pegada.',true);return;}
+  if(t===p.texto.trim()){iaEst('Eso es la pregunta. En Claude, copiá la respuesta y volvé a pegar.',true);return;}
+  if(p.json){const v=iaJson(t);if(!v){iaEst('No reconozco esa respuesta. Copiala completa desde Claude, con el botón Copiar.',true);return;}iaCerrar(v);}
+  else iaCerrar(t);
+}
+function iaIniciar(){
+  $('ia-abrir').onclick=async()=>{
+    const p=iaActual;if(!p)return;
+    let copiado=false;
+    try{await navigator.clipboard.writeText(p.texto);copiado=true;}catch(e){}
+    if(!copiado){const m=$('ia-manual');m.hidden=false;m.value=p.texto;m.focus();m.select();iaEst('No pude copiar solo. Copiá el texto de abajo y abrí Claude.',true);$('ia-link').hidden=false;return;}
+    iaEst('Pregunta copiada. Pegala en Claude'+(p.fotos.length?', adjuntá la foto':'')+' y copiá la respuesta.');
+    $('ia-link').hidden=false;
+    window.open('https://claude.ai/new','_blank','noopener');
+  };
+  $('ia-foto').onclick=async()=>{
+    const p=iaActual;if(!p)return;
+    const fs=p.fotos.map((b,i)=>new File([b],`ubuntu-fit-${i+1}.${(b.type||'').includes('png')?'png':'jpg'}`,{type:b.type||'image/jpeg'}));
+    if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    fs.forEach(f=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);});
+    iaEst(fs.length===1?'Foto guardada en Descargas.':'Fotos guardadas en Descargas.');
+  };
+  $('ia-pegar').onclick=async()=>{
+    let t='';try{t=await navigator.clipboard.readText();}catch(e){}
+    if(!t){iaEst('No pude leer el portapapeles. Mantené apretado el cuadro, elegí Pegar y tocá Usar respuesta.',true);$('ia-resp').focus();return;}
+    $('ia-resp').value=t;iaUsar(t);
+  };
+  $('ia-usar').onclick=()=>iaUsar($('ia-resp').value);
+  const cancelar=()=>iaCerrar(null,iaError('cancelado','Consulta cancelada.'));
+  $('ia-x').onclick=cancelar;
+  $('ia-dlg').addEventListener('cancel',e=>{e.preventDefault();cancelar();});
+  const s=async(p,o)=>{const text=await iaPreguntar(p,o,false);if(o&&o.onText)o.onText({text});return {text};};
+  s.json=(p,o)=>iaPreguntar(p,o,true);
+  s.limits=async()=>({images:true});
+  window.claude={use:async n=>n==='sample'?s:null};
+  $('as-info-txt').textContent='La app arma la pregunta con tus datos (registros, reloj, entrenos, comidas y plan) y vos la pegás en tu propia cuenta de Claude. Nada se envía solo. No es un diagnóstico ni una indicación médica: para eso, consultá a tu médico. El plan de entrenamiento no cambia solo.';
+}
 function irDatos(){const b=document.querySelector('nav button[data-v="datos"]');if(b)b.click();}
 function rdAbrir(on){
   $('rd-panel').classList.toggle('on',on);
@@ -3277,6 +3376,7 @@ function cuIniciar(){
       ?'Tus datos se guardan solo en este navegador: generá una copia de seguridad de vez en cuando en la pestaña Datos.'
       :'Este navegador no permite guardar datos. Abrí la app en otro navegador.';
   }
+  if(!dentroDeClaude&&!window.claude)iaIniciar();
   if(!dentroDeClaude&&!sinAlmacen)cuConectar();
 }
 function guardar(){try{if(!guardarLocal())throw new Error('espacio');localStorage.setItem(TS_KEY,String(Date.now()));cuProgramar();return true;}catch(e){const av=$('cu-aviso');if(av){av.hidden=false;av.textContent='No se pudieron guardar tus datos en este navegador (espacio lleno o bloqueado). Hacé una copia de seguridad y borrá algunas fotos.';}return false;}}
@@ -3432,7 +3532,7 @@ async function analizarSuenoIA(m){
     psMes=m;pintarSueno();
     msg('ps-msg',ok?'Análisis listo.':'Análisis listo, pero no se guardó: el almacenamiento del navegador está lleno.',!ok);
   }catch(e){
-    msg('ps-msg',e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo analizar el sueño. Probá de nuevo.'),true);
+    msg('ps-msg',iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo analizar el sueño. Probá de nuevo.')),true);
     if(boton){boton.disabled=false;boton.textContent='Analizar mes';}
   }
 }
@@ -3538,7 +3638,7 @@ async function analizarMetIA(k,m){
     psMet[k]=m;pintarMet(k);
     msg(mid,ok?'Análisis listo.':'Análisis listo, pero no se guardó: el almacenamiento del navegador está lleno.',!ok);
   }catch(e){
-    msg(mid,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo analizar. Probá de nuevo.'),true);
+    msg(mid,iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo analizar. Probá de nuevo.')),true);
     if(boton){boton.disabled=false;boton.textContent='Analizar mes';}
   }
 }
@@ -4218,7 +4318,7 @@ async function generarReporteMes(mes){
     avisoRep('Reporte del mes listo.');
     return true;
   }catch(e){
-    avisoRep(e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo generar el reporte. Probá de nuevo.'),true);
+    avisoRep(iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo generar el reporte. Probá de nuevo.')),true);
     return false;
   }
 }
@@ -4672,7 +4772,7 @@ $('bl-leer').onclick=async()=>{
     const imgs=[];for(const a of archivos)imgs.push(await comprimirCaptura(a));
     v=await analizarBalanzaIA(texto,imgs);
   }catch(e){
-    motivo=e&&e.code==='noimg'?'La IA no puede leer imágenes ahora. Pegá el texto.':(e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'La IA no respondió. Probá de nuevo.'));
+    motivo=iaMotivo(e,e&&e.code==='noimg'?'La IA no puede leer imágenes ahora. Pegá el texto.':(e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'La IA no respondió. Probá de nuevo.')));
     v=null;
   }
   btn.disabled=false;btn.classList.remove('analizando');pill.classList.remove('analizando');
@@ -5015,7 +5115,7 @@ async function calcularConIA(){
     iaPend={nombre:String(v.nombre||nombreLista||'Alimento').slice(0,80),g:n(v.gramos)||g,kcal:Math.round(n(v.kcal)),prot:round1(n(v.prot)),carb:round1(n(v.carb)),fat:round1(n(v.fat)),nota:String(v.nota||'').slice(0,300),f:$('c-dia').value||hoy()};
     iaTxt=null;pintarIA();msg('msg-comida','Listo: revisá el cálculo abajo.');
   }catch(e){
-    msg('msg-comida',e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo calcular. Probá de nuevo.'),true);
+    msg('msg-comida',iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo calcular. Probá de nuevo.')),true);
   }finally{$('btn-comida').disabled=false;}
 }
 function pintarIA(){
@@ -5073,7 +5173,7 @@ async function analizarTexto(){
     iaPend=null;iaTxt={items,nota:String(v.nota||'').slice(0,300)};
     pintarTxt();msg('msg-escribir','Listo: revisá el cálculo abajo.');
   }catch(e){
-    msg('msg-escribir',e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No pude separar la comida. Probá describirla con más detalle.'),true);
+    msg('msg-escribir',iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No pude separar la comida. Probá describirla con más detalle.')),true);
   }finally{$('e-analizar').disabled=false;}
 }
 function pintarTxt(){
@@ -5553,7 +5653,7 @@ $('rm-analizar').onclick=async()=>{
     const imgs=[];for(const a of archivos)imgs.push(await comprimirCaptura(a));
     v=await analizarPegadoIA(texto,imgs);
   }catch(e){
-    motivo=e&&e.code==='noimg'?'La IA no puede leer imágenes ahora. Pegá el texto.':(e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'La IA no respondió. Probá de nuevo.'));
+    motivo=iaMotivo(e,e&&e.code==='noimg'?'La IA no puede leer imágenes ahora. Pegá el texto.':(e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'La IA no respondió. Probá de nuevo.')));
     v=null;
   }
   btn.disabled=false;btn.classList.remove('analizando');
@@ -6079,7 +6179,7 @@ async function asCargar(){
     msg.textContent='';
   }catch(e){
     salida.remove();$('as-texto').value=texto;
-    msg.textContent=e&&e.code==='noimg'?'La IA no puede leer imágenes ahora. Pegá el texto.':(e&&e.code==='not_granted'?'No diste permiso para el asistente.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo organizar. Probá de nuevo.'));
+    msg.textContent=iaMotivo(e,e&&e.code==='noimg'?'La IA no puede leer imágenes ahora. Pegá el texto.':(e&&e.code==='not_granted'?'No diste permiso para el asistente.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo organizar. Probá de nuevo.')));
   }finally{asOcupado=false;$('as-panel').classList.remove('busy');}
 }
 $('as-modo').addEventListener('click',()=>{asModo=asModo==='cargar'?'preguntar':'cargar';pintarModo();});
@@ -6165,7 +6265,7 @@ async function asPreguntar(){
       salida.remove();$('as-form').hidden=true;
       msg.textContent='No diste permiso para el asistente.';
     }else{
-      salida.textContent=e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato y volvé a preguntar.':'No se pudo responder. Probá de nuevo.';
+      salida.textContent=iaMotivo(e,e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato y volvé a preguntar.':'No se pudo responder. Probá de nuevo.');
       msg.textContent='';
     }
   }finally{asOcupado=false;$('as-panel').classList.remove('busy');}

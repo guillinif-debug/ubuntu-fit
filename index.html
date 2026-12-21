@@ -2600,6 +2600,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
     </div>
     <div id="ag-escribir" role="tabpanel" hidden>
       <p class="mut" style="margin-top:10px">Escribí lo que comiste, con cantidades si las sabés. La IA separa cada alimento y calcula calorías, proteínas, carbohidratos, grasas y fibra.</p>
+      <p class="mut" id="e-priv" style="margin-top:6px" hidden>Lo que escribas o la foto de la comida puede ir a Gemini, de Google, que lo usa para mejorar sus productos. No pongas datos personales.</p>
       <textarea id="e-texto" class="ag-texto" rows="3" maxlength="600" placeholder="Ej: 2 huevos revueltos, una tostada integral con palta y un café con leche"></textarea>
       <div class="fila" style="margin-top:12px"><button class="pri" id="e-analizar" type="button">Analizar con IA</button><span class="msg" id="msg-escribir"></span></div>
     </div>
@@ -2742,9 +2743,9 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   <div class="ia-cab"><h2 id="ia-tit">Consultar a Claude</h2><button type="button" id="ia-x" aria-label="Cancelar">✕</button></div>
   <p>Usa tu propia cuenta de Claude, sin costo extra.</p>
   <ol>
-    <li id="ia-paso-foto" hidden><span>Tené la foto lista para adjuntarla.</span><button type="button" class="ia-sec" id="ia-foto">Compartir o guardar la foto</button></li>
-    <li><span>Copiá la pregunta, pegala en Claude y enviala.</span><button type="button" class="ia-pri" id="ia-abrir">Preguntar a Claude</button><textarea id="ia-manual" rows="3" readonly hidden aria-label="Pregunta para copiar"></textarea><a id="ia-link" href="https://claude.ai/new" target="_blank" rel="noopener" hidden>Abrir Claude</a></li>
-    <li><span>Copiá la respuesta completa y volvé acá.</span><button type="button" class="ia-pri" id="ia-pegar">Pegar respuesta</button><textarea id="ia-resp" rows="3" placeholder="También podés pegarla acá a mano" aria-label="Respuesta de Claude"></textarea><button type="button" class="ia-sec" id="ia-usar">Usar respuesta</button></li>
+    <li id="ia-paso-foto" hidden><span>Si la foto no llega a Claude, guardala y adjuntala.</span><button type="button" class="ia-sec" id="ia-foto">Compartir o guardar la foto</button></li>
+    <li><span id="ia-como"></span><button type="button" class="ia-pri" id="ia-abrir"></button><button type="button" class="ia-sec" id="ia-copiar">Copiar y abrir Claude</button><textarea id="ia-manual" rows="3" readonly hidden aria-label="Pregunta para copiar"></textarea><a id="ia-link" href="https://claude.ai/new" target="_blank" rel="noopener" hidden>Abrir Claude</a></li>
+    <li><span>En Claude, copiá la respuesta completa y volvé acá.</span><button type="button" class="ia-pri" id="ia-pegar">Pegar respuesta</button><textarea id="ia-resp" rows="3" placeholder="También podés pegarla acá a mano" aria-label="Respuesta de Claude"></textarea><button type="button" class="ia-sec" id="ia-usar">Usar respuesta</button></li>
   </ol>
   <p id="ia-est" role="status"></p>
 </dialog>
@@ -3264,7 +3265,7 @@ function cuConectar(){
 }
 /* IA FUERA DE CLAUDE.AI, sin costo: la app arma la consulta, la persona la pega en su propio Claude y trae la respuesta.
    Mantiene la forma de window.claude, así cada pantalla funciona igual que adentro de claude.ai. */
-let iaActual=null;
+let iaActual=null,iaPropia=false;
 const iaMotivo=(e,otro)=>e&&e.iaMsg?e.iaMsg:otro;
 function iaError(code,m){const e=new Error(m);e.code=code;e.iaMsg=m;return e;}
 function iaJson(t){
@@ -3288,6 +3289,7 @@ function iaPreguntar(prompt,o,quiereJson){
     $('ia-foto').textContent=n===1?'Compartir o guardar la foto':`Compartir o guardar las ${n} fotos`;
     $('ia-manual').hidden=true;$('ia-est').textContent='';$('ia-resp').value='';
     $('ia-dlg').showModal();
+    if(iaAviso){iaEst(iaAviso+' Podés seguir con Claude.',true);iaAviso='';}
   });
 }
 function iaEst(t,err){const e=$('ia-est');e.textContent=t;e.style.color=err?'var(--bad)':'var(--ok)';}
@@ -3298,19 +3300,59 @@ function iaUsar(t){
   if(p.json){const v=iaJson(t);if(!v){iaEst('No reconozco esa respuesta. Copiala completa desde Claude, con el botón Copiar.',true);return;}iaCerrar(v);}
   else iaCerrar(t);
 }
+/* Comidas con Gemini gratuito, a través del servidor propio. Solo viaja la descripción o la foto de la comida,
+   nunca los datos de la persona. Devuelve null si no se puede usar, y entonces se consulta a Claude. */
+const IA_AVISO={limite:'Llegaste al tope de Gemini por hoy.',ocupado:'Gemini gratis está al límite en este momento.',clave_invalida:'La clave de Gemini no es válida.',red:'No hay conexión con Gemini.',ia:'Gemini no respondió.'};
+let iaAviso='';
+async function iaComida(comida,foto){
+  iaAviso='';
+  if(!supa||!sbUser)return null;
+  try{
+    const {data}=await supa.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return null;
+    let f=null;
+    if(foto){
+      const j=await comprimirCaptura(foto);
+      const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(j);});
+      f={type:j.type||'image/jpeg',data:url.slice(url.indexOf(',')+1)};
+    }
+    const r=await fetch(SB_URL+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:JSON.stringify({comida,foto:f})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){if(j.code!=='sin_clave'&&j.code!=='sin_permiso'&&j.code!=='sin_sesion')iaAviso=IA_AVISO[j.code]||IA_AVISO.ia;return null;}
+    const v=iaJson(j.text||'');if(!v||!Array.isArray(v.items)){iaAviso=IA_AVISO.ia;return null;}
+    return v;
+  }catch(e){iaAviso=IA_AVISO.red;return null;}
+}
 function iaIniciar(){
+  // En el celular, Compartir entrega la pregunta ya escrita a la app de Claude. Siempre queda copiada por las dudas.
+  const tactil=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
+  $('ia-abrir').textContent=tactil?'Enviar a Claude':'Copiar pregunta y abrir Claude';
+  $('ia-como').textContent=tactil?'Tocá Enviar, elegí Claude en la lista y mandá el mensaje: ya va escrito.':'Copiá la pregunta, pegala en Claude y enviala.';
+  $('ia-copiar').hidden=!tactil;
+  const archivos=p=>p.fotos.map((b,i)=>new File([b],`ubuntu-fit-${i+1}.${(b.type||'').includes('png')?'png':'jpg'}`,{type:b.type||'image/jpeg'}));
+  const copiar=async p=>{
+    try{await navigator.clipboard.writeText(p.texto);return true;}catch(e){}
+    const m=$('ia-manual');m.hidden=false;m.value=p.texto;return false;
+  };
+  const copiarYAbrir=async()=>{
+    const p=iaActual;if(!p)return;
+    $('ia-link').hidden=false;
+    if(!await copiar(p)){$('ia-manual').focus();$('ia-manual').select();iaEst('No pude copiar solo. Copiá el texto de arriba y abrí Claude.',true);return;}
+    iaEst('Pregunta copiada. En Claude, mantené apretado el cuadro de mensaje y elegí Pegar'+(p.fotos.length?', y adjuntá la foto':'')+'.');
+    window.open('https://claude.ai/new','_blank','noopener');
+  };
+  $('ia-copiar').onclick=copiarYAbrir;
   $('ia-abrir').onclick=async()=>{
     const p=iaActual;if(!p)return;
-    let copiado=false;
-    try{await navigator.clipboard.writeText(p.texto);copiado=true;}catch(e){}
-    if(!copiado){const m=$('ia-manual');m.hidden=false;m.value=p.texto;m.focus();m.select();iaEst('No pude copiar solo. Copiá el texto de abajo y abrí Claude.',true);$('ia-link').hidden=false;return;}
-    iaEst('Pregunta copiada. Pegala en Claude'+(p.fotos.length?', adjuntá la foto':'')+' y copiá la respuesta.');
-    $('ia-link').hidden=false;
-    window.open('https://claude.ai/new','_blank','noopener');
+    if(!tactil)return copiarYAbrir();
+    copiar(p);
+    const files=archivos(p),d={text:p.texto};
+    if(files.length&&navigator.canShare&&navigator.canShare({files,text:p.texto}))d.files=files;
+    try{await navigator.share(d);iaEst('Cuando Claude responda, copiá la respuesta y volvé acá.');}
+    catch(e){if(e&&e.name==='AbortError')iaEst('No se envió. Podés probar de nuevo.',true);else copiarYAbrir();}
   };
   $('ia-foto').onclick=async()=>{
     const p=iaActual;if(!p)return;
-    const fs=p.fotos.map((b,i)=>new File([b],`ubuntu-fit-${i+1}.${(b.type||'').includes('png')?'png':'jpg'}`,{type:b.type||'image/jpeg'}));
+    const fs=archivos(p);
     if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs});return;}catch(e){if(e&&e.name==='AbortError')return;}}
     fs.forEach(f=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);});
     iaEst(fs.length===1?'Foto guardada en Descargas.':'Fotos guardadas en Descargas.');
@@ -3327,8 +3369,9 @@ function iaIniciar(){
   const s=async(p,o)=>{const text=await iaPreguntar(p,o,false);if(o&&o.onText)o.onText({text});return {text};};
   s.json=(p,o)=>iaPreguntar(p,o,true);
   s.limits=async()=>({images:true});
-  window.claude={use:async n=>n==='sample'?s:null};
-  $('as-info-txt').textContent='La app arma la pregunta con tus datos (registros, reloj, entrenos, comidas y plan) y vos la pegás en tu propia cuenta de Claude. Nada se envía solo. No es un diagnóstico ni una indicación médica: para eso, consultá a tu médico. El plan de entrenamiento no cambia solo.';
+  window.claude={use:async n=>n==='sample'?s:null};iaPropia=true;
+  $('e-priv').hidden=false;
+  $('as-info-txt').textContent='La app arma la pregunta con tus datos (registros, reloj, entrenos, comidas y plan) y vos la mandás desde tu propia cuenta de Claude. Solo las comidas pueden calcularse con Gemini, de Google: recibe la descripción o la foto de la comida, no tus datos, y puede usarla para mejorar sus productos. No es un diagnóstico ni una indicación médica: para eso, consultá a tu médico. El plan de entrenamiento no cambia solo.';
 }
 function irDatos(){const b=document.querySelector('nav button[data-v="datos"]');if(b)b.click();}
 function rdAbrir(on){
@@ -5110,6 +5153,12 @@ async function calcularConIA(){
   if(usaFoto)opts.images=[fotoComida];
   $('btn-comida').disabled=true;msg('msg-comida','Calculando con IA…');
   try{
+    const gm=iaPropia?await iaComida(usaFoto?'':`${nombreLista}, ${g} g`,usaFoto?fotoComida:null):null;
+    if(gm){
+      // Gemini separa los alimentos: se muestra con el mismo desglose que la comida escrita.
+      const it=iaItems(gm);if(!it.length)throw iaError('sin_comida','No reconocí comida. Probá con otra foto o describila en Escribir.');
+      iaPend=null;iaTxt={items:it,nota:String(gm.nota||'').slice(0,300)};pintarTxt();msg('msg-comida','Listo: revisá el cálculo abajo.');return;
+    }
     const v=await sample.json(prompt,opts);
     const n=x=>Number.isFinite(Number(x))?Math.max(0,Number(x)):0;
     iaPend={nombre:String(v.nombre||nombreLista||'Alimento').slice(0,80),g:n(v.gramos)||g,kcal:Math.round(n(v.kcal)),prot:round1(n(v.prot)),carb:round1(n(v.carb)),fat:round1(n(v.fat)),nota:String(v.nota||'').slice(0,300),f:$('c-dia').value||hoy()};
@@ -5157,6 +5206,10 @@ document.querySelectorAll('[data-agtab]').forEach(b=>b.onclick=()=>{
   $('ag-elegir').hidden=t!=='elegir';$('ag-escribir').hidden=t!=='escribir';
 });
 $('e-analizar').onclick=analizarTexto;
+function iaItems(v){
+  const n=x=>Number.isFinite(Number(x))?Math.max(0,Number(x)):0;
+  return (Array.isArray(v&&v.items)?v.items:[]).slice(0,20).map(it=>({nombre:String(it.nombre||'Alimento').slice(0,80),g:n(it.gramos),kcal:Math.round(n(it.kcal)),prot:round1(n(it.prot)),carb:round1(n(it.carb)),fat:round1(n(it.fat)),fib:round1(n(it.fib))})).filter(it=>it.kcal>0||it.prot>0||it.carb>0||it.fat>0);
+}
 async function analizarTexto(){
   const texto=($('e-texto').value||'').trim();
   if(texto.length<3){msg('msg-escribir','Escribí qué comiste.',true);return;}
@@ -5166,9 +5219,8 @@ async function analizarTexto(){
   const prompt=`Sos un nutricionista que estima valores nutricionales de comidas. La persona describe lo que comió: """${texto}""" Separá cada alimento o plato. Si no dio cantidades, estimá una porción típica y decilo en la nota. Respondé SOLO con JSON válido, sin texto extra, con esta forma: {"items":[{"nombre":"nombre corto en español","gramos":número,"kcal":número,"prot":número,"carb":número,"fat":número,"fib":número}],"nota":"explicación breve de las estimaciones"}. kcal son las calorías totales de cada ítem; prot, carb, fat y fib son gramos totales de cada ítem. No des consejos médicos.`;
   $('e-analizar').disabled=true;msg('msg-escribir','Calculando con IA…');
   try{
-    const v=await sample.json(prompt,{modelTier:'default',cache:false});
-    const n=x=>Number.isFinite(Number(x))?Math.max(0,Number(x)):0;
-    const items=(Array.isArray(v&&v.items)?v.items:[]).slice(0,20).map(it=>({nombre:String(it.nombre||'Alimento').slice(0,80),g:n(it.gramos),kcal:Math.round(n(it.kcal)),prot:round1(n(it.prot)),carb:round1(n(it.carb)),fat:round1(n(it.fat)),fib:round1(n(it.fib))})).filter(it=>it.kcal>0||it.prot>0||it.carb>0||it.fat>0);
+    const v=(iaPropia&&await iaComida(texto,null))||await sample.json(prompt,{modelTier:'default',cache:false});
+    const items=iaItems(v);
     if(!items.length)throw new Error('sin alimentos');
     iaPend=null;iaTxt={items,nota:String(v.nota||'').slice(0,300)};
     pintarTxt();msg('msg-escribir','Listo: revisá el cálculo abajo.');
@@ -5198,7 +5250,9 @@ function pintarTxt(){
   $('tx-agregar').onclick=()=>{
     const f=$('c-dia').value||hoy(),lista=D.comidas[f]=D.comidas[f]||[];
     p.items.forEach(x=>lista.push({n:x.nombre,g:x.g,kcal:x.kcal,prot:x.prot,carb:x.carb,fat:x.fat,fib:x.fib,hora:ahora()}));
-    guardar();iaTxt=null;$('e-texto').value='';pintarTxt();refrescar();
+    guardar();iaTxt=null;$('e-texto').value='';pintarTxt();
+    if(fotoComida){fotoComida=null;const im=$('foto-prev');im.style.display='none';im.removeAttribute('src');$('foto-est').textContent='';$('c-foto-cam').value='';$('c-foto-gal').value='';}
+    refrescar();
     msg('msg-escribir',`Agregados ${p.items.length} ${p.items.length===1?'alimento':'alimentos'} al día.`);
   };
   $('tx-descartar').onclick=()=>{iaTxt=null;pintarTxt();};

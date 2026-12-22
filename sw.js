@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
-   Con conexión siempre se usa la versión publicada; sin conexión, la última guardada.
+   Abre al instante con la última guardada y busca la nueva por detrás.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='22/12 · 19:40';
+const VER='22/12 · 20:45';
 const CACHE='ubuntu-fit-v2';
 const BASE=['manifest.json','icon.svg','img/neo-chico3.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/neo-descanso.webp','img/icono-192.png','img/icono-512.png'];
 const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
@@ -9,7 +9,9 @@ const EXTERNOS=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(CACHE);await c.addAll(BASE);
   // La página y el lector se piden al servidor, sin pasar por la copia del navegador
-  const p=await fetch('./',{cache:'no-store'});if(!p.ok)throw new Error('página');await c.put('./',p);
+  const p=await fetch('./',{cache:'no-store'});if(!p.ok)throw new Error('página');
+  // Si el servidor todavía entrega la página anterior, se reintenta más tarde
+  if(!(await p.clone().text()).includes("APP_VER='"+VER+"'"))throw new Error('versión');await c.put('./',p);
   try{if(await c.match('lector/lector.js'))await c.put('lector/lector.js',await fetch('lector/lector.js',{cache:'no-store'}));}catch(x){}
   try{const r=await fetch(LIB,{mode:'no-cors'});await c.put(LIB,r);}catch(x){}
   self.skipWaiting();
@@ -29,12 +31,8 @@ async function recargarViejas(){
   }
 }
 async function pagina(){
-  const c=await caches.open(CACHE);
-  try{
-    const r=await fetch(new URL('./',self.registration.scope),{cache:'no-store',signal:AbortSignal.timeout(6000)});
-    if(!r.ok)throw new Error('página');await c.put('./',r.clone());
-    return r;
-  }catch(x){return (await c.match('./'))||Response.error();}
+  const c=await caches.open(CACHE),g=await c.match('./');if(g)return g;
+  try{const r=await fetch(new URL('./',self.registration.scope),{cache:'no-store'});if(r.ok)await c.put('./',r.clone());return r;}catch(x){return Response.error();}
 }
 async function archivo(req,ev){
   const c=await caches.open(CACHE),g=await c.match(req);

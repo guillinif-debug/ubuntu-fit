@@ -2,7 +2,7 @@ plugins { id "com.android.application" }
 android {
   namespace "io.github.guillinifdebug.ubuntufit"
   compileSdk 35
-  defaultConfig { applicationId "io.github.guillinifdebug.ubuntufit"; minSdk 23; targetSdk 35; versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int); versionName "1.0" }
+  defaultConfig { applicationId "io.github.guillinifdebug.ubuntufit"; minSdk 23; targetSdk 35; versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int); versionName "1.1" }
   // Con la clave propia (secretos de GitHub) sale la versión definitiva; sin ella, una de prueba que se instala aparte.
   def clave = System.getenv("APK_ARCHIVO")
   signingConfigs { if (clave) { propia { storeFile file(clave); storeType "PKCS12"; storePassword System.getenv("APK_PASS"); keyAlias "ubuntufit"; keyPassword System.getenv("APK_PASS") } } }

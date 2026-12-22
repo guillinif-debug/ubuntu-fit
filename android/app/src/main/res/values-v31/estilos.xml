@@ -1,0 +1,7 @@
+<resources>
+  <!-- El mismo ícono y fondo que muestra la web al abrir, para que no haya destello blanco -->
+  <style name="Inicio" parent="@android:style/Theme.Translucent.NoTitleBar">
+    <item name="android:windowSplashScreenBackground">@color/fondo</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/uf_inicio</item>
+  </style>
+</resources>

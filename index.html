@@ -2163,9 +2163,9 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </header>
 
 <nav>
-  <button class="on" data-v="perfil"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12.5" width="4.4" height="8.5" rx="1.5"/><rect x="9.8" y="8" width="4.4" height="13" rx="1.5"/><rect x="16.6" y="3" width="4.4" height="18" rx="1.5"/></svg><span>Perfil</span></button>
+  <button class="on" data-v="perfil"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.6"/><path d="M3.6 20c.5-4.2 3.9-6.6 8.4-6.6s7.900 2.400 8.400 6.600c.1.600-.4 1-1 1H4.600c-.600 0-1.100-.400-1-1z"/></svg><span>Perfil</span></button>
   <button data-v="plan"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg><span>Entrenamiento</span></button>
-  <button data-v="comidas"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.300 6.600c.1-2 1.200-3.600 3.300-4.200.3 2-.9 3.900-3.300 4.200zM16 7.300c-1.700 0-2.700.9-4 .9s-2.300-.9-4-.9c-2.900 0-5 2.500-5 6 0 4.300 2.700 8.300 5.300 8.300 1.400 0 2.100-.7 3.700-.7s2.300.7 3.700.7c2.600 0 5.300-4 5.300-8.300 0-3.500-2.100-6-5-6z"/></svg><span>Comidas</span></button>
+  <button data-v="comidas"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5.6a3 3 0 0 0 2 2.8V20a1.5 1.5 0 0 0 3 0v-8.600a3 3 0 0 0 2-2.800V3H9.600v5H8.300V3H6.700v5H5.400V3zM18.800 3c-2.600.4-4.300 3-4.300 6.600 0 2.400.8 3.900 2 4.500V20a1.500 1.500 0 0 0 3 0V3.600c0-.4-.3-.7-.7-.6z"/></svg><span>Comidas</span></button>
   <button data-v="registro">Registro</button>
   <button data-v="progreso"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.500 9.200 11l3.900 3.700L20.300 7M14.800 6.500h6v6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Progreso</span></button>
   <button data-v="composicion">Composición</button>
@@ -2555,30 +2555,32 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </section>
 
 <section id="v-comidas" class="vista">
-  <div class="card" id="resumen-dia"></div>
-  <div class="card" id="obj-alim"></div>
-  <div class="card" id="plan-comidas"></div>
-  <div class="card est-card">
-    <h2><span class="ttl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Agregar alimento</h2>
+  <div class="neo est-card" id="ag-card">
+    <div class="ag-cab"><svg class="ag-manz" viewBox="0 0 24 24" aria-hidden="true"><g fill="url(#neoG)"><path d="M12.300 6.600c.1-2 1.200-3.600 3.300-4.200.3 2-.9 3.900-3.300 4.200zM16 7.300c-1.700 0-2.700.9-4 .9s-2.300-.9-4-.9c-2.900 0-5 2.500-5 6 0 4.300 2.700 8.300 5.300 8.300 1.400 0 2.100-.7 3.700-.7s2.300.7 3.700.7c2.600 0 5.300-4 5.300-8.300 0-3.500-2.100-6-5-6z"/></g></svg><h2>Agregar alimento</h2>
+      <button type="button" class="ag-chef" id="ag-chef" aria-label="Ver todas las formas de agregar" aria-controls="ag-menu"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="g" d="M15.500 39V29.800a7.600 7.600 0 1 1 2.700-14.300 8.200 8.200 0 0 1 14.600 0 7.600 7.600 0 1 1 2.700 14.300V39a1.800 1.800 0 0 1-1.800 1.800H17.300A1.800 1.800 0 0 1 15.500 39zM15.500 35h20M21 31v-3.500M30 31v-3.500"/><path class="e" d="M25.500 1l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1zM8 6.500l.9 2.300 2.300.9-2.300.9L8 12.900l-.9-2.300-2.300-.9 2.300-.9zM42 6.500l.9 2.300 2.300.9-2.300.9-.9 2.300-.9-2.300-2.300-.9 2.300-.9zM5.500 34l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7z"/></svg></button></div>
     <div class="ag-tabs" role="tablist" aria-label="Cómo agregar el alimento">
-      <button type="button" class="ag-tab on" data-agtab="elegir" role="tab" aria-selected="true" aria-controls="ag-elegir">Elegir</button>
-      <button type="button" class="ag-tab" data-agtab="escribir" role="tab" aria-selected="false" aria-controls="ag-escribir">✍️ Escribir</button>
+      <button type="button" class="ag-tab on" data-agtab="elegir" role="tab" aria-selected="true" aria-controls="ag-elegir"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.600 15.600l5 5"/></svg>Elegir</button>
+      <button type="button" class="ag-tab" data-agtab="escribir" role="tab" aria-selected="false" aria-controls="ag-escribir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.200-5.300L15.800 4.100a2.200 2.200 0 0 1 3.100 0l1 1a2.200 2.200 0 0 1 0 3.100L8.800 19.300z"/></svg>Escribir</button>
     </div>
-    <div class="grid est-grid" style="margin-top:12px">
-      <div class="campo campo-dia"><label for="c-dia">Día</label><div class="caja"><input id="c-dia" type="date"></div></div>
+    <div class="ag-dias">
+      <label class="ag-dia"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span>Día:</span><b id="c-dia-txt"></b><svg viewBox="0 0 24 24" aria-hidden="true" class="ln ag-ch"><path d="M6 9.500l6 6 6-6"/></svg><input id="c-dia" type="date" aria-label="Día de la comida"></label>
+      <button type="button" class="ag-hoy" id="c-hoy"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Hoy</button>
     </div>
     <div id="ag-elegir" role="tabpanel">
-      <p class="mut" style="margin-top:10px">Sacá una foto o elegí el alimento y la cantidad. La IA calcula las calorías y los macros sola; después vos confirmás.</p>
-      <div class="grid est-grid" style="margin-top:12px">
-        <div class="campo solo-sr"><label for="c-alimento">Alimento</label><div class="caja"><select id="c-alimento"></select></div></div>
-        <div class="campo"><label for="c-gramos">Cantidad</label><div class="caja"><input id="c-gramos" type="number" min="1" step="1" value="100"><span class="u">g</span></div></div>
+      <div class="ag-info"><div class="ag-bol" aria-hidden="true"><i></i><i class="b"></i><img src="img/neo-bol.webp" alt="" width="442" height="314"></div>
+        <p><em aria-hidden="true">💡</em>Sacá una foto o elegí el alimento y la cantidad. La IA calcula las calorías y los macros sola, después vos confirmás.</p></div>
+      <div class="ag-campos">
+        <label class="ag-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a1.700 1.700 0 0 1 1 3.100 8.600 8.600 0 0 1 7.600 8.200H3.400A8.600 8.600 0 0 1 11 6.300a1.700 1.700 0 0 1 1-3.100zM2.200 16.300h19.600v1.200a2 2 0 0 1-2 2H4.200a2 2 0 0 1-2-2z"/></svg><span>Alimento</span><input id="c-busca" type="text" maxlength="80" autocomplete="off" placeholder="Ej: Pollo, pechuga" role="combobox" aria-expanded="false" aria-controls="ag-sug" aria-autocomplete="list"></label>
+        <div class="ag-c ag-cant"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 4.500h18v2H3zM5.500 8h13l2.300 10a1.600 1.600 0 0 1-1.600 2H4.800a1.600 1.600 0 0 1-1.600-2zM12 10.200a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400zm0 2a1.700 1.700 0 1 1 0 3.400 1.700 1.700 0 0 1 0-3.400z"/></svg><label for="c-gramos">Cantidad</label><input id="c-gramos" type="number" inputmode="decimal" min="1" step="any" value="100">
+          <span class="ag-uni"><select id="c-unidad" aria-label="Unidad"><option value="g">g</option><option value="ml">ml</option><option value="u">un.</option></select><svg viewBox="0 0 24 24" aria-hidden="true" class="ln ag-ch"><path d="M6 9.500l6 6 6-6"/></svg></span></div>
       </div>
-      <p class="mut" id="ayuda-gramos" style="margin:10px 0 0 10px"></p>
-      <div class="fila" style="margin-top:14px"><button class="pri" id="btn-comida" type="button" aria-expanded="false" aria-controls="ag-menu">Agregar alimento</button><span class="msg" id="msg-comida"></span></div>
+      <div class="ag-sug" id="ag-sug" role="listbox" aria-label="Alimentos" hidden></div>
+      <p class="ag-ayuda" id="ayuda-gramos"></p>
+      <div class="ag-acc"><button class="ag-pri" id="btn-comida" type="button" aria-expanded="false" aria-controls="ag-menu"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.800l5 5L19.500 7"/></svg>Agregar alimento</button><span class="msg" id="msg-comida"></span></div>
       <div class="ag-menu" id="ag-menu" hidden>
         <button type="button" class="ag-opc" id="ag-camara"><span>📷</span><b>Sacar foto</b><small>La IA la calcula sola</small></button>
         <button type="button" class="ag-opc" id="ag-galeria"><span>🖼️</span><b>Desde galería</b><small>La IA la calcula sola</small></button>
-                <button type="button" class="ag-opc" id="ag-lista"><span>🍽️</span><b>Usar la lista</b><small>Calcula lo elegido arriba</small></button>
+        <button type="button" class="ag-opc" id="ag-lista"><span>🍽️</span><b>Elegir de la lista</b><small>Buscá el alimento</small></button>
         <button type="button" class="ag-opc" id="ag-texto"><span>✍️</span><b>Escribir</b><small>Contá qué comiste</small></button>
       </div>
       <input id="c-foto-cam" class="oculto" type="file" accept="image/*" capture="environment">
@@ -2591,11 +2593,14 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       <p class="mut" style="margin-top:10px">Escribí lo que comiste, con cantidades si las sabés. La IA separa cada alimento y calcula calorías, proteínas, carbohidratos, grasas y fibra.</p>
       <p class="mut" id="e-priv" style="margin-top:6px" hidden>Lo que escribas o la foto de la comida puede ir a Gemini, de Google, que lo usa para mejorar sus productos. No pongas datos personales.</p>
       <textarea id="e-texto" class="ag-texto" rows="3" maxlength="600" placeholder="Ej: 2 huevos revueltos, una tostada integral con palta y un café con leche"></textarea>
-      <div class="fila" style="margin-top:12px"><button class="pri" id="e-analizar" type="button">Analizar con IA</button><span class="msg" id="msg-escribir"></span></div>
+      <div class="ag-acc"><button class="ag-pri" id="e-analizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.200 6.300 6.300 2.200-6.300 2.200L12 19.500l-2.200-6.300L3.500 11l6.300-2.200z"/></svg>Analizar con IA</button><span class="msg" id="msg-escribir"></span></div>
     </div>
   </div>
   <div class="card" id="ia-res" hidden></div>
-  <div class="card"><h2>Balance estimado</h2><div id="balance"></div></div>
+  <div class="card bal-card"><h2><button type="button" id="bal-tog" aria-expanded="false" aria-controls="balance"><svg viewBox="0 0 24 24" aria-hidden="true" fill="url(#neoG)"><rect x="2.500" y="15" width="3.600" height="6" rx="1.200"/><rect x="7.700" y="11" width="3.600" height="10" rx="1.200"/><rect x="12.900" y="7" width="3.600" height="14" rx="1.200"/><rect x="18.100" y="2.500" width="3.600" height="18.500" rx="1.200"/></svg><span>Balance estimado</span><svg class="ln bal-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg></button></h2><div id="balance" hidden></div></div>
+  <div class="card" id="resumen-dia"></div>
+  <div class="card" id="obj-alim"></div>
+  <div class="card" id="plan-comidas"></div>
 </section>
 
 <section id="v-plan" class="vista">
@@ -4661,22 +4666,51 @@ $('t-dias').onchange=()=>{D.perfil.dias=$('t-dias').value;guardar();$('p-dias').
 $('t-obj').onchange=()=>{D.perfil.objetivo=$('t-obj').value;guardar();refrescar();};
 
 const todosAlimentos=()=>[...ALIMENTOS,...D.propios];
-function pintarSelectAlimentos(){
-  const sel=$('c-alimento'),prev=sel.value,lista=todosAlimentos();
-  sel.innerHTML=lista.map((a,i)=>`<option value="${i}">${esc(a.n)}</option>`).join('');
-  if(prev!==''&&Number(prev)<lista.length)sel.value=prev;
-  pintarAyuda();
-}
+const normA=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]+/g,' ').trim();
+const nombreElegido=()=>($('c-busca').value||'').trim();
+const alimentoElegido=()=>{const q=normA(nombreElegido());return q?todosAlimentos().find(a=>normA(a.n)===q)||null:null;};
+/* «1 huevo mediano ≈ 50 g» → 50 g por unidad */
+function gramosUnidad(a){const m=a&&a.pt&&a.pt.match(/^(\d+)?.*?≈\s*(\d+)/);return m?Number(m[2])/(Number(m[1])||1):null;}
+function gramosElegidos(){const c=num('c-gramos'),u=$('c-unidad').value;if(!(c>0))return null;if(u!=='u')return c;const x=gramosUnidad(alimentoElegido());return x?Math.round(c*x):null;}
+const cantidadTxt=()=>{const c=num('c-gramos'),u=$('c-unidad').value,g=gramosElegidos();const n=nf(c,c%1?1:0);return u==='u'?`${n} ${c===1?'unidad':'unidades'}${g?` (unos ${g} g)`:''}`:`${n} ${u}`;};
+function pintarSelectAlimentos(){pintarAyuda();}
 function pintarAyuda(){
-  const a=todosAlimentos()[Number($('c-alimento').value)];
-  $('ayuda-gramos').textContent=a&&a.pt?'Referencia de porción: '+a.pt+'.':'';
+  const a=alimentoElegido(),g=gramosElegidos(),el=$('ayuda-gramos');
+  el.textContent=!a?(nombreElegido().length>2&&$('ag-sug').hidden?'No está en la lista: lo calcula la IA.':''):[a.pt||'',g?`≈ ${Math.round(a.kcal*g/100)} kcal`:''].filter(Boolean).join(' · ');
 }
-$('c-alimento').onchange=pintarAyuda;
+let sugI=-1;
+function pintarSug(abrir){
+  const el=$('ag-sug'),q=normA(nombreElegido()),ex=alimentoElegido();
+  const L=abrir?todosAlimentos().map(a=>({a,n:normA(a.n)})).filter(x=>!q||(ex?true:q.split(' ').every(w=>x.n.includes(w)))):[];
+  sugI=-1;el.hidden=!L.length;$('c-busca').setAttribute('aria-expanded',String(!!L.length));$('c-busca').removeAttribute('aria-activedescendant');
+  el.innerHTML=L.map((x,i)=>`<button type="button" role="option" id="sug-${i}" tabindex="-1" aria-selected="${x.a===ex}" data-sug="${esc(x.a.n)}"><b>${esc(x.a.n)}</b><small>${Math.round(x.a.kcal)} kcal / 100 g</small></button>`).join('');
+}
+function elegirAlimento(n){$('c-busca').value=n;pintarSug(false);pintarAyuda();msg('msg-comida','');}
+$('c-busca').onfocus=()=>pintarSug(true);
+$('c-busca').oninput=()=>{pintarSug(true);pintarAyuda();};
+$('c-busca').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('c-busca')){pintarSug(false);pintarAyuda();}},120);
+$('c-busca').onkeydown=e=>{
+  const o=[...$('ag-sug').children];
+  if(e.key==='Escape'){pintarSug(false);return;}
+  if(e.key==='Enter'){e.preventDefault();if(sugI>=0&&o[sugI])elegirAlimento(o[sugI].dataset.sug);else pintarSug(false);$('c-gramos').focus();return;}
+  if(!o.length||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;
+  e.preventDefault();sugI=(sugI+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;
+  o.forEach((x,i)=>x.classList.toggle('foco',i===sugI));o[sugI].scrollIntoView({block:'nearest'});$('c-busca').setAttribute('aria-activedescendant','sug-'+sugI);
+};
+$('ag-sug').onmousedown=e=>e.preventDefault();
+$('ag-sug').onclick=e=>{const b=e.target.closest('[data-sug]');if(b){elegirAlimento(b.dataset.sug);$('c-busca').blur();}};
+$('c-gramos').oninput=pintarAyuda;
+$('c-unidad').onchange=()=>{const c=num('c-gramos'),u=$('c-unidad').value;if(u==='u'&&c>=20)$('c-gramos').value=1;else if(u!=='u'&&c>0&&c<10)$('c-gramos').value=100;pintarAyuda();};
+function pintarDia(){const f=$('c-dia').value||hoy();$('c-dia-txt').textContent=f.split('-').reverse().join('/');const h=f===hoy();$('c-hoy').classList.toggle('on',h);$('c-hoy').setAttribute('aria-pressed',String(h));}
+$('c-dia').onclick=()=>{try{$('c-dia').showPicker();}catch(e){}};
+$('c-hoy').onclick=()=>{$('c-dia').value=hoy();$('c-dia').onchange();};
+$('bal-tog').onclick=()=>{const o=$('balance').hidden;$('balance').hidden=!o;$('bal-tog').setAttribute('aria-expanded',String(o));};
 
 
 const RD_COL=['#0A84FF','#BF5AF2','#30D158','#FF9F0A','#64D2FF','#FF375F'];
 function pintarComidas(){
   const f=$('c-dia').value||hoy(),lista=D.comidas[f]||[],el=$('resumen-dia');
+  pintarDia();
   if(!el)return;
   const m=metaKcal(),mc=macros();
   const t=lista.reduce((a,x)=>({kcal:a.kcal+(Number(x.kcal)||0),prot:a.prot+(Number(x.prot)||0),carb:a.carb+(Number(x.carb)||0),fat:a.fat+(Number(x.fat)||0)}),{kcal:0,prot:0,carb:0,fat:0});
@@ -5164,16 +5198,18 @@ document.addEventListener('click',e=>{
 });
 const ICO_IA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>';
 const agMenu=$('ag-menu');
-$('btn-comida').onclick=()=>{agMenu.hidden=!agMenu.hidden;$('btn-comida').setAttribute('aria-expanded',String(!agMenu.hidden));};
+const verMenuAg=()=>{agMenu.hidden=!agMenu.hidden;$('btn-comida').setAttribute('aria-expanded',String(!agMenu.hidden));if(!agMenu.hidden)agMenu.scrollIntoView({block:'nearest'});};
+$('btn-comida').onclick=()=>{if(nombreElegido()){agMenu.hidden=true;quitarFoto();calcularConIA();}else verMenuAg();};
+$('ag-chef').onclick=()=>{document.querySelector('[data-agtab="elegir"]').click();verMenuAg();};
 $('ag-camara').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');abrirCamara('c-foto-cam');};
 $('ag-galeria').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');$('c-foto-gal').value='';$('c-foto-gal').click();};
-$('ag-lista').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');quitarFoto();calcularConIA();};
+$('ag-lista').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');$('c-busca').value='';$('c-busca').focus();};
 $('ag-texto').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');document.querySelector('[data-agtab="escribir"]').click();$('e-texto').focus();};
 $('foto-re').onclick=()=>calcularConIA();
 function quitarFoto(){fotoComida=null;const im=$('foto-prev');im.style.display='none';im.removeAttribute('src');$('foto-est').textContent='';$('foto-re').hidden=true;$('c-foto-cam').value='';$('c-foto-gal').value='';}
 /* Si la IA no puede, la lista igual sirve: trae sus propios valores. */
 function valoresDeLista(){
-  const a=todosAlimentos()[Number($('c-alimento').value)],g=num('c-gramos');if(!a||!(g>0))return null;
+  const a=alimentoElegido(),g=gramosElegidos();if(!a||!(g>0))return null;
   const k=g/100;return {nombre:a.n,g,kcal:Math.round(a.kcal*k),prot:round1(a.prot*k),carb:round1(a.carb*k),fat:round1(a.fat*k),fib:0};
 }
 function usarLista(){
@@ -5188,10 +5224,8 @@ function verResultado(){const r=$('ia-res');if(!r.hidden)r.scrollIntoView({behav
   $('foto-est').textContent='';calcularConIA();
 });
 async function calcularConIA(){
-  const g=num('c-gramos')||100;
-  const a=todosAlimentos()[Number($('c-alimento').value)];
-  const nombreLista=a?a.n:'';
-  if(!fotoComida&&!valoresDeLista()){msg('msg-comida','Elegí un alimento y una cantidad en gramos.',true);return;}
+  const g=gramosElegidos()||0,nombreLista=fotoComida?'':nombreElegido();
+  if(!fotoComida&&(!nombreLista||!(num('c-gramos')>0))){msg('msg-comida',nombreLista?'Poné una cantidad mayor que cero.':'Poné un alimento.',true);return;}
   if($('btn-comida').disabled)return;
   $('foto-re').hidden=true;iaPend=null;iaTxt=null;pintarIA();
   let sample=null;
@@ -5201,13 +5235,13 @@ async function calcularConIA(){
   try{lim=(sample.limits?await sample.limits():{})||{};}catch(e){lim={};}
   if(fotoComida&&!lim.images){msg('msg-comida','La IA no puede leer fotos ahora. Usá la lista o Escribir.',true);return;}
   const usaFoto=!!fotoComida;
-  const pedido=usaFoto?'Mirá la foto y estimá el alimento o plato que se ve y la porción.':`Estimá el alimento "${nombreLista}" para ${g} g.`;
+  const pedido=usaFoto?'Mirá la foto y estimá el alimento o plato que se ve y la porción.':`Estimá el alimento "${nombreLista}" para ${cantidadTxt()}.`;
   const prompt=`Sos un nutricionista que estima valores nutricionales de comida. ${pedido} Respondé SOLO con JSON válido, sin texto extra, con esta forma: {"nombre":"nombre corto en español","gramos":número,"kcal":número,"prot":número,"carb":número,"fat":número,"nota":"explicación breve de la estimación"}. kcal, prot, carb y fat son totales para la porción (prot, carb y fat en gramos). No des consejos médicos.`;
   const opts={modelTier:'default',cache:false};
   if(usaFoto)opts.images=[fotoComida];
   $('btn-comida').disabled=true;msg('msg-comida','Calculando con IA…');
   try{
-    const gm=iaPropia?await iaComida(usaFoto?'':`${nombreLista}, ${g} g`,usaFoto?fotoComida:null):null;
+    const gm=iaPropia?await iaComida(usaFoto?'':`${nombreLista}, ${cantidadTxt()}`,usaFoto?fotoComida:null):null;
     if(gm){
       // Gemini separa los alimentos: se muestra con el mismo desglose que la comida escrita.
       const it=iaItems(gm);if(!it.length)throw iaError('sin_comida','No reconocí comida. Probá con otra foto o describila en Escribir.');
@@ -5247,7 +5281,7 @@ function pintarIA(){
   $('ia-agregar').onclick=()=>{
     const f=$('c-dia').value||hoy(),q=iaPend;
     (D.comidas[f]=D.comidas[f]||[]).push({n:q.nombre,g:q.g,kcal:q.kcal,prot:q.prot,carb:q.carb,fat:q.fat,hora:ahora()});
-    guardar();iaPend=null;fotoComida=null;
+    $('c-busca').value='';guardar();iaPend=null;fotoComida=null;
     const img=$('foto-prev');img.style.display='none';img.removeAttribute('src');$('foto-est').textContent='';
     $('c-foto-cam').value='';$('c-foto-gal').value='';
     pintarIA();refrescar();msg('msg-comida','Agregado al día.');
@@ -5304,6 +5338,7 @@ function pintarTxt(){
     <ul class="ag-desg">${p.items.map(x=>`<li><b>${esc(x.nombre)}</b>${x.g?` <span class="mut">· ${nf(x.g,0)} g</span>`:''}<small class="mut">${x.kcal} kcal · P ${nf(x.prot)} g · C ${nf(x.carb)} g · G ${nf(x.fat)} g${x.fib?` · F ${nf(x.fib)} g`:''}</small></li>`).join('')}</ul>
     <div class="fila"><button class="pri" id="tx-agregar" type="button">Agregar al día</button><button class="sec" id="tx-descartar" type="button">Descartar</button></div>`;
   $('tx-agregar').onclick=()=>{
+    $('c-busca').value='';pintarAyuda();
     const f=$('c-dia').value||hoy(),lista=D.comidas[f]=D.comidas[f]||[];
     p.items.forEach(x=>lista.push({n:x.nombre,g:x.g,kcal:x.kcal,prot:x.prot,carb:x.carb,fat:x.fat,fib:x.fib,hora:ahora()}));
     guardar();iaTxt=null;$('e-texto').value='';pintarTxt();
@@ -7155,6 +7190,99 @@ main:not(#_) #v-perfil #pf-pills .su-dias{grid-column:auto;margin:0;gap:0;overfl
 @media (max-width:374px){.neo-b{gap:3px;right:7px}.neo-b i{width:4px}.neo-cuerpo{right:-34px}html body nav.cuatro button svg{display:none}.hero .brand-pill span{white-space:normal}.neo-ot{padding-right:44px}}
 @media (min-width:600px){main:not(#_) .neo-hero{min-height:330px}.neo-min{margin-left:0}.neo-ot{padding-right:150px}.neo-cuerpo{right:0;height:190px;top:36px}}
 @media (prefers-reduced-motion:reduce){.neo-aro,.neo-gira,.neo-fig img,.neo-cuerpo,.neo-b i{animation:none}}
+</style>
+<style>
+/* ===================== COMIDAS según la imagen de referencia ===================== */
+[data-tema=oscuro] body:has(#v-comidas.on){--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
+[data-tema=oscuro] body:has(#v-comidas.on)::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
+#ag-card{padding:16px 13px 20px}
+#ag-card svg{width:20px;height:20px;fill:currentColor;flex:none}
+#ag-card svg.ln,#bal-tog svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ag-card .msg{color:var(--mut)}
+#ag-card [hidden]{display:none!important}
+#ag-card .oculto{display:none}
+.ag-cab{display:flex;align-items:center;gap:12px;padding:0 4px}
+main:not(#_) #ag-card .ag-cab h2{flex:1;margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;color:#fff}
+#ag-card .ag-manz{width:30px;height:30px;filter:drop-shadow(0 0 8px rgb(60 120 255/.6))}
+#ag-card .ag-chef{width:46px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;color:#DCE4FF}
+#ag-card .ag-chef svg{width:36px;height:36px}
+.ag-chef .g{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ag-chef .e{fill:#4DB6FF;animation:agBri 3s ease-in-out infinite}
+@keyframes agBri{50%{opacity:.35}}
+main:not(#_) #ag-card .ag-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;width:min(82%,290px);margin:12px auto 0;padding:0;border-radius:999px;border:1px solid rgb(120 140 255/.38);background:rgb(12 14 50/.72);overflow:visible}
+main:not(#_) #ag-card .ag-tabs::before{content:"";position:absolute;inset:-1px 50% -1px -1px;border-radius:999px;background:linear-gradient(100deg,#0FA9FF,#2453FF 58%,#A562F5);box-shadow:0 0 16px rgb(40 110 255/.6),inset 0 1px 0 rgb(255 255 255/.45);border:1px solid rgb(150 200 255/.6);transition:transform .42s cubic-bezier(.3,1.25,.4,1)}
+main:not(#_) #ag-card .ag-tabs:has([data-agtab=escribir].on)::before{transform:translateX(100%)}
+main:not(#_) #ag-card .ag-tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:none;box-shadow:none;font-size:15px;font-weight:600;color:#A9B6F2}
+main:not(#_) #ag-card .ag-tab.on{color:#fff}
+#ag-card .ag-tab svg{width:18px;height:18px}
+.ag-dias{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.ag-dia,#ag-card .ag-hoy{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:999px;font-size:14.500px}
+.ag-dia{border:1px solid rgb(120 140 255/.34);background:linear-gradient(160deg,rgb(60 70 150/.42),rgb(22 26 80/.5));cursor:pointer}
+.ag-dia span{color:#A9B6F2}.ag-dia b{font-weight:600;font-size:15.500px;font-variant-numeric:tabular-nums}
+main:not(#_) #ag-card .ag-dia input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.ag-dia:focus-within,.ag-c:focus-within{outline:2px solid #5AB8FF;outline-offset:1px}
+#ag-card .ag-ch{width:16px;height:16px;color:#A9B6F2}
+#ag-card .ag-hoy{border:1px solid rgb(140 110 255/.45);background:rgb(24 26 84/.6);color:#C9D2FF;font-weight:600}
+#ag-card .ag-hoy.on{color:#fff;border-color:#8E63FF;background:linear-gradient(115deg,#2A1B8F,#3A22D6);box-shadow:0 0 14px rgb(90 60 255/.5)}
+/* Bol con aro de luz que gira */
+.ag-info{position:relative;display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;gap:12px;min-height:106px;margin-top:10px;padding:8px 12px 8px 0;border-radius:24px;background:linear-gradient(90deg,transparent 22%,rgb(40 44 140/.40) 70%,rgb(48 40 150/.50));}
+.ag-info::before{content:"";position:absolute;top:0;left:30%;right:22px;height:1px;background:linear-gradient(90deg,transparent,rgb(90 160 255/.8) 70%,transparent)}
+.ag-info p{position:relative;margin:0;padding-left:23px;font-size:13px;line-height:1.42;color:#B7C2F6}
+.ag-info p em{position:absolute;left:-2px;top:-1px;font-style:normal;font-size:16px}
+.ag-bol{position:relative;display:grid;place-items:center;aspect-ratio:1.42}
+.ag-bol img{position:relative;width:76%;height:auto;margin-top:-4%;filter:drop-shadow(0 8px 10px rgb(0 0 20/.6));animation:agFlo 5s ease-in-out infinite}
+@keyframes agFlo{50%{transform:translateY(-3px)}}
+.ag-bol::before{content:"";position:absolute;inset:4% 0;border-radius:50%;background:radial-gradient(closest-side,rgb(20 90 255/.35),rgb(90 40 255/.16) 70%,transparent)}
+.ag-bol i{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%) scaleY(.63)}
+.ag-bol i::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#12C6FF,#1E7BFF 26%,rgb(50 60 255/.25) 42%,#5A35FF 58%,#A648FF 74%,rgb(80 50 255/.15) 88%,#12C6FF);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));animation:agGir 9s linear infinite}
+.ag-bol i{filter:drop-shadow(0 0 6px rgb(50 110 255/.9))}
+.ag-bol i.b{width:88%;left:6%;opacity:.5}
+.ag-bol i.b::before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.500px),#000 calc(100% - 1.500px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.500px),#000 calc(100% - 1.500px));animation-duration:14s;animation-direction:reverse}
+@keyframes agGir{to{transform:rotate(1turn)}}
+/* Alimento y cantidad */
+.ag-campos{display:grid;grid-template-columns:minmax(0,1.160fr) minmax(0,1fr);gap:9px;margin-top:10px}
+.ag-c{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;align-content:space-between;min-height:70px;padding:8px 10px 8px 11px;border-radius:18px;border:1px solid rgb(120 140 255/.36);background:linear-gradient(160deg,rgb(64 72 150/.46),rgb(28 30 92/.55));box-shadow:inset 0 1px 0 rgb(255 255 255/.10);cursor:text}
+#ag-card .ag-c>svg{grid-row:1/3;width:22px;height:22px;color:#8FA8FF;align-self:start;margin-top:1px}
+main:not(#_) #ag-card .ag-c>span:not(.ag-uni),main:not(#_) #ag-card .ag-c>label{margin:0;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:#B0BCF5}
+main:not(#_) #ag-card .ag-c input{width:100%;min-height:28px;height:28px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;font:600 16px/1.2 inherit;font-family:inherit;color:#fff;-webkit-text-fill-color:#fff;text-overflow:ellipsis}
+main:not(#_) #ag-card .ag-c input::placeholder{color:#8D9ADB;-webkit-text-fill-color:#8D9ADB;font-weight:400;font-size:13px;letter-spacing:-.02em;opacity:1}
+#c-gramos{-moz-appearance:textfield;appearance:textfield}#c-gramos::-webkit-inner-spin-button{display:none}
+.ag-cant{padding-right:10px}
+.ag-cant input{padding-right:58px!important}
+.ag-uni::before{content:"";position:absolute;inset:-7px;}
+.ag-uni{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;border-radius:999px;border:1px solid rgb(130 130 255/.36);background:rgb(34 30 110/.75)}
+main:not(#_) #ag-card .ag-uni select{appearance:none;-webkit-appearance:none;width:58px;min-height:30px;height:30px;margin:0;padding:0 22px 0 11px;border:0;border-radius:999px;background:none;box-shadow:none;font-family:inherit;font-size:14px;font-weight:600;color:#fff}
+#ag-card .ag-uni option{color:#101833;background:#fff}
+#ag-card .ag-uni svg{position:absolute;right:9px;width:14px;height:14px;pointer-events:none}
+.ag-sug{max-height:232px;margin-top:8px;padding:5px;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:1px solid rgb(120 140 255/.42);background:rgb(14 16 60/.94)}
+#ag-card .ag-sug button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 11px;border:0;border-radius:13px;background:none;text-align:left;font-size:14px}
+.ag-sug b{font-weight:600;min-width:0}.ag-sug small{flex:none;font-size:11.500px;color:#A9B6F2}
+#ag-card .ag-sug button:is(:hover,.foco,[aria-selected=true]){background:rgb(60 90 255/.30)}
+main:not(#_) #ag-card .ag-ayuda{margin:7px 4px 0;font-size:12.500px;line-height:1.400;color:#A9B6F2;text-align:center}
+#ag-card .ag-ayuda:empty{display:none}
+.ag-acc{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:16px;text-align:center}
+main:not(#_) #ag-card .ag-pri{display:flex;align-items:center;justify-content:center;gap:11px;width:88%;min-height:52px;padding:0 16px;border:1px solid rgb(160 190 255/.55);border-radius:999px;background:linear-gradient(100deg,#0AA6FF,#2348FF 45%,#5B32F2 74%,#B262F0);box-shadow:0 0 20px rgb(50 90 255/.6),inset 0 1px 0 rgb(255 255 255/.45);color:#fff;font-size:17px;font-weight:700;transition:transform .15s,filter .2s}
+main:not(#_) #ag-card .ag-pri:active{transform:scale(.97);filter:brightness(1.12)}
+main:not(#_) #ag-card .ag-pri:disabled{opacity:.65}
+#ag-card .ag-pri svg{width:21px;height:21px}#ag-card .ag-pri svg.ln{stroke-width:2.600}
+main:not(#_) #ag-card .ag-opc{border:1px solid rgb(120 140 255/.36);background:linear-gradient(160deg,rgb(64 72 150/.46),rgb(28 30 92/.55));color:#fff}
+main:not(#_) #ag-card .ag-opc small{color:#A9B6F2}
+main:not(#_) #ag-card #ag-escribir .mut{color:#A9B6F2;font-size:13px}
+main:not(#_) #ag-card .ag-texto{border:1px solid rgb(120 140 255/.40);background:rgb(20 22 74/.72);color:#fff;-webkit-text-fill-color:#fff}
+main:not(#_) #ag-card .ag-texto::placeholder{color:#8D9ADB;-webkit-text-fill-color:#8D9ADB;opacity:1}
+main:not(#_) #ag-card .sec{border:1px solid rgb(120 140 255/.4);background:rgb(30 32 100/.7);color:#fff}
+/* Las demás tarjetas de Comidas llevan el mismo borde de neón */
+[data-tema=oscuro] main:not(#_) #v-comidas>.card{border:1.500px solid transparent;border-radius:26px;background:linear-gradient(118deg,rgb(14 58 158) -14%,rgb(10 28 96) 22%,rgb(9 16 60) 52%,rgb(12 14 56) 76%,rgb(46 20 122) 112%) padding-box,linear-gradient(115deg,rgb(47 168 255/.75),rgb(42 98 255/.45) 45%,rgb(154 61 255/.70)) border-box;box-shadow:0 0 18px -6px rgb(40 100 255/.40),inset 0 0 22px rgb(50 110 255/.14)}
+main:not(#_) #v-comidas>.bal-card{padding:4px 14px}
+main:not(#_) #v-comidas>.bal-card>h2{margin:0}
+#bal-tog{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 2px;border:0;background:none;color:var(--tx);font:700 17px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer}
+#bal-tog svg{width:23px;height:23px;flex:none}#bal-tog>span{flex:1}
+#bal-tog em{font-style:normal;font-size:12.500px;font-weight:600;color:var(--mut);white-space:nowrap}
+#bal-tog .bal-ch{width:20px;height:20px;color:var(--mut);transition:transform .25s}
+#bal-tog[aria-expanded=true] .bal-ch{transform:rotate(90deg)}
+.bal-card #balance{padding:4px 0 14px}
+@media (max-width:350px){.ag-info p{font-size:12px}.ag-dia,#ag-card .ag-hoy{padding:0 10px;gap:6px}.ag-dia b{font-size:14px}.ag-c{padding-left:8px;column-gap:6px}}
+@media (prefers-reduced-motion:reduce){.ag-bol i::before,.ag-bol img,.ag-chef .e{animation:none}#ag-card .ag-tabs::before,#bal-tog .bal-ch{transition:none}}
 </style>
 </body>
 

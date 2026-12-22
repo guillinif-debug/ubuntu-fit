@@ -2207,14 +2207,14 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
     <div class="neo-fig" aria-hidden="true"><i class="neo-aro a1"></i><i class="neo-aro a2"></i><img src="img/neo-chico3.webp" alt="" width="861" height="1057"></div>
     <button type="button" class="neo-aj" id="neo-aj" aria-label="Ajustes, cuenta y datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 2.800h3.400l.6 2.500 1.700.7 2.200-1.300 2.400 2.400-1.300 2.200.7 1.700 2.500.6v3.400l-2.500.6-.7 1.700 1.300 2.200-2.400 2.400-2.200-1.300-1.700.7-.6 2.500h-3.400l-.6-2.500-1.700-.7-2.200 1.300-2.400-2.400 1.300-2.200-.7-1.700-2.500-.6v-3.400l2.500-.6.7-1.700-1.300-2.200 2.400-2.400 2.200 1.300 1.700-.7z" transform="translate(1.200 -.4) scale(.9)"/><circle cx="12" cy="12" r="3"/></svg></button>
     <div class="neo-txt">
-      <span class="neo-pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.500h18v2.300H3zM2.500 6.500l4.800 3.700L12 3.800l4.700 6.400 4.800-3.700-1.700 10.300H4.200z"/></svg>Miembro Pro</span>
+      <span class="neo-pro" id="neo-ins"></span>
       <div class="neo-nom"><h2 id="pf-saludo">Hola</h2><button type="button" id="neo-ed" aria-label="Editar tus datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.300 9.600-9.600 3.800 3.800L7.800 20.100 3.300 20.800zM15 5.300l1.700-1.700a1.600 1.600 0 0 1 2.300 0l1.500 1.500c.6.6.6 1.600 0 2.300l-1.700 1.700z"/></svg></button></div>
       <p id="pf-frase"></p>
-      <div class="neo-min">
+    </div>
+    <div class="neo-min">
         <button type="button" class="neo-t" id="neo-kc"></button>
         <button type="button" class="neo-t" id="neo-en"></button>
       </div>
-    </div>
   </div>
   <div hidden><button type="button" id="rd-pill" aria-expanded="false" aria-controls="rd-panel"><span id="rd-txt"></span></button><div id="pf-chips"></div></div>
     <div class="as-panel" id="rd-panel" role="dialog" aria-label="Registrar datos">
@@ -2628,7 +2628,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   <button type="button" data-g="rutina"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg></span>Rutinas</button>
   <button type="button" data-g="comidas"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5.6a3 3 0 0 0 2 2.8V20a1.5 1.5 0 0 0 3 0v-8.6a3 3 0 0 0 2-2.8V3H9.6v5H8.3V3H6.7v5H5.4V3zM18.8 3c-2.6.4-4.3 3-4.3 6.6 0 2.4.8 3.9 2 4.5V20a1.5 1.5 0 0 0 3 0V3.6c0-.4-.3-.7-.7-.6z"/></svg></span>Comidas</button>
   <button type="button" data-g="progreso"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12.5" width="4.4" height="8.5" rx="1.5"/><rect x="9.8" y="8" width="4.4" height="13" rx="1.5"/><rect x="16.6" y="3" width="4.4" height="18" rx="1.5"/></svg></span>Progreso</button>
-  <button type="button" data-g="registro"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.6"/><path d="M3.6 20c.5-4.2 3.9-6.6 8.4-6.6s7.900 2.400 8.400 6.600c.1.600-.4 1-1 1H4.600c-.600 0-1.100-.400-1-1z"/></svg></span>Perfil</button>
+  <button type="button" data-g="registro"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 1.800h6a1.600 1.600 0 0 1 1.600 1.400H18A2.500 2.500 0 0 1 20.500 5.700v14A2.500 2.500 0 0 1 18 22.200H6a2.500 2.500 0 0 1-2.500-2.500v-14A2.500 2.500 0 0 1 6 3.200h1.400A1.600 1.600 0 0 1 9 1.800zm1.900 8.400v2.700H8.200v2.200h2.700v2.700h2.200v-2.700h2.700v-2.200h-2.700v-2.700z"/></svg></span>Registro</button>
 </div>
 
 <div id="ver-aviso" role="status" hidden><span>Hay una versión nueva</span><button type="button" id="ver-ya">Actualizar</button></div>
@@ -3239,7 +3239,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 00:34';
+const APP_VER='22/12 · 00:42';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -6008,18 +6008,18 @@ function pintarPerfilResumen(){
 /* Perfil: tarjetas de la portada, siempre con datos reales */
 let neoMed='';
 const NEO_IC={fuerza:'<path fill="#FFB31A" d="M13.800 2 4.500 13.600h6L9.300 22l9.900-12.200h-6.300z"/>',hiit:'<g fill="#1FA8FF"><circle cx="15.300" cy="4" r="2.200"/><path d="M12.900 7.200 8.600 8a2 2 0 0 0-1.300.9L5.500 12l1.700 1 1.700-2.700 2-.4-1.700 4.600-1.500 3.200-4 .3.200 2 5-.4 2-4 2.500 2.200.6 4.300 2-.3-.7-5.100-2.600-2.700 1.100-3.200 1.300 1.700 3.700.4.200-2-2.800-.3-2-2.700a2.200 2.200 0 0 0-2.300-.7z"/></g>',cardio:'<path fill="#A9B4F5" fill-rule="evenodd" d="M9.500 1.500h5v2h-1.400v1.200a8.300 8.300 0 1 1-2.200 0V3.500H9.500zm1.600 7v5.200h1.800V8.500zM18.300 5l1.700 1.700 1.200-1.200-1.700-1.700z"/>',grasa:'<path fill="url(#neoGota)" d="M12 2.200c3.300 4.200 6.500 8 6.500 12.200a6.500 6.500 0 0 1-13 0c0-4.200 3.200-8 6.500-12.200z"/>',otro:'<path fill="#3DDC97" d="M5 12.500 10 17 19.500 6.500l2 1.800L10.200 20.800 3 14.400z"/>'};
-function neoBarras(v){
-  const hay=v.some(x=>x>0),mx=Math.max(1,...v);
-  return `<span class="neo-b${hay?'':' vac'}" aria-hidden="true">${v.map((x,i)=>`<i style="--h:${hay?Math.max(8,Math.round(x/mx*100)):[26,44,64,100,100][i]}%;--n:${i}"></i>`).join('')}</span>`;
-}
+const neoFecha=f=>{const x=new Date(f+'T12:00:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'short'}).replace(',','').replace('.','');return x.charAt(0).toUpperCase()+x.slice(1);};
 function pintarNeo(){
-  const h=hoy(),d5=[4,3,2,1,0].map(i=>sumarDias(h,-i)),rl=k=>(D.reloj||{})[k]||{};
-  const kc=d5.map(k=>Number(rl(k).kcal)||0),mi=d5.map(k=>(D.hiit||[]).filter(x=>x.f===k).reduce((a,x)=>a+(Number(x.min)||0),0));
-  const ej=k=>new Set((D.entrenos||[]).filter(x=>(x.f||x.fecha)===k).map(x=>x.ej)).size,ses=k=>(D.sesiones||[]).some(x=>x.f===k);
-  const en=d5.map((k,i)=>mi[i]+(ej(k)*8||(ses(k)?40:0))),e0=ej(h);
-  const tE=mi[4]?`${Math.round(mi[4])} min`:e0?`${e0} ejerc.`:ses(h)?'Hecho':'—';
-  $('neo-kc').innerHTML=`<span class="neo-tt"><em aria-hidden="true">🔥</em>Calorías</span><b>${kc[4]?miles(Math.round(kc[4])):'—'}</b><small>Hoy</small>${neoBarras(kc)}`;
-  $('neo-en').innerHTML=`<span class="neo-tt"><svg viewBox="0 5 24 14" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg>Entrenamiento</span><b>${tE}</b><small>Hoy</small>${neoBarras(en)}`;
+  const h=hoy(),p0=D.perfil||{},r=rachaDias();
+  $('neo-ins').innerHTML=r>1?`<em aria-hidden="true">🔥</em>${r} días seguidos`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zM5 9v10h14V9z"/></svg>${neoFecha(h)}`;
+  // Calorías: lo comido hoy contra la meta del día
+  const com=Math.round((D.comidas[h]||[]).reduce((a,x)=>a+(Number(x.kcal)||0),0)),mk=Math.round(metaKcal()||0),q=mk-com;
+  $('neo-kc').innerHTML=`<span class="neo-tt"><em aria-hidden="true">🔥</em>Calorías</span><b>${miles(com)}</b><small>${mk?`de ${miles(mk)} kcal`:'kcal comidas hoy'}</small><span class="neo-pg${q<0?' mas':''}" aria-hidden="true"><i style="width:${mk?Math.min(100,com/mk*100):0}%"></i></span><small class="neo-pie">${!com?'Anotar comida':q>=0?`Quedan ${miles(q)}`:`${miles(-q)} de más`}</small>`;
+  // Entrenamiento: días hechos de esta semana contra los del plan
+  const lu=sumarDias(h,-((new Date(h+'T12:00:00').getDay()+6)%7)),dias=Number(p0.dias||$('t-dias').value)||4;
+  const fue=k=>(D.sesiones||[]).some(x=>x.f===k)||(D.entrenos||[]).some(x=>(x.f||x.fecha)===k)||(D.hiit||[]).some(x=>x.f===k);
+  const L=[0,1,2,3,4,5,6].map(i=>sumarDias(lu,i)),n=L.filter(fue).length;
+  $('neo-en').innerHTML=`<span class="neo-tt"><svg viewBox="0 5 24 14" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg>Entrenamiento</span><b>${n}<u>/${dias}</u></b><small>días esta semana</small><span class="neo-se" aria-hidden="true">${L.map((k,i)=>`<i class="${fue(k)?'si':''}${k===h?' hoy':''}">${'LMXJVSD'[i]}</i>`).join('')}</span><small class="neo-pie">${fue(h)?'Hoy ya entrenaste':n>=dias?'Semana cumplida':'Ver rutina'}</small>`;
   const p=D.perfil||{},o=p.objetivo||'perder',s=serie('peso'),meta=Number(p.meta)||null;
   const sel=s.find(x=>x.f===neoMed)||s[s.length-1];let pct=0,txt='–',pie='registrá tu peso';
   if(s.length&&meta){const ini=s[0].v;pct=ini===meta?1:Math.max(0,Math.min(1,(ini-sel.v)/(ini-meta)));txt=Math.round(pct*100);pie='hacia la meta';}
@@ -6637,10 +6637,10 @@ const navB=v=>NAV.querySelector(`button[data-v="${v}"]`);
 function sincBarra(v){
   const g=Object.keys(GRUPOS).find(k=>GRUPOS[k].includes(v))||'inicio';ultGrupo[g]=v;
   document.querySelectorAll('#barra button').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
-  const arriba=GRUPOS[g].length>1?GRUPOS[g]:['perfil','plan','comidas','progreso'];
+  const arriba=GRUPOS[g].length>1?GRUPOS[g]:[];
   NAV.classList.toggle('cuatro',arriba.length===4);
   NAV.querySelectorAll('button').forEach(b=>{b.hidden=!arriba.includes(b.dataset.v);});
-  NAV.hidden=false;
+  NAV.hidden=!arriba.length;document.body.classList.toggle('sin-nav',NAV.hidden);
   moverLente(BARRA);if(!NAV.hidden)moverLente(NAV,navB(v));
 }
 NAV.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sincBarra(b.dataset.v);contar('v-'+b.dataset.v);}));
@@ -6657,7 +6657,7 @@ $('top-avisos').onclick=()=>{
   if(r.children.length)setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'center'}),350);
   else{const a=$('neo-nada');a.hidden=false;clearTimeout(a._t);a._t=setTimeout(()=>{a.hidden=true;},2600);}
 };
-$('neo-kc').onclick=()=>{semVer='comida';pintarTuProgreso();$('g-hoy').scrollIntoView({behavior:'smooth'});};
+$('neo-kc').onclick=()=>navB('comidas').click();
 $('neo-en').onclick=()=>navB('plan').click();
 $('neo-obj').addEventListener('change',e=>{if(e.target.id==='neo-med'){neoMed=e.target.value;pintarNeo();}});
 function aplicarTema(t){
@@ -7658,6 +7658,23 @@ main:not(#_) .neo .da-n{margin:6px 2px 0;font-size:12.500px;color:#A9B6F2}
 main:not(#_) #v-datos .da-z{padding:16px;margin:0}main:not(#_) .da-z p{margin:12px 0;font-size:14px;line-height:1.45;color:var(--mut)}
 main:not(#_) .da-del{width:100%;min-height:50px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);border-radius:99px;background:color-mix(in srgb,var(--bad) 12%,transparent);box-shadow:none;color:var(--bad);font-size:15px;font-weight:700}main:not(#_) .da-z .cu-link{display:block;min-height:44px;margin:4px auto 0;color:var(--bad)}main:not(#_) .da-z [hidden]{display:none}
 @media (max-width:350px){.ul-g b{font-size:15px}.ul-g small{font-size:11px}.ul-g small::before{display:none}.ci input{width:122px!important;font-size:46px!important}.rl-c b{font-size:21px}main:not(#_) :is(#v-registro,#v-datos) :is(.ag-pri,.pr-sec){font-size:14px;padding:0 9px;gap:7px}.hi-x dl{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===================== INICIO: sin menú repetido y tarjetas con datos ===================== */
+main:not(#_) .neo-pro em{font-style:normal;font-size:14px;line-height:1}
+main:not(#_) .neo-pro svg{fill:#A9C4FF}
+main:not(#_) .neo-hero{grid-template-columns:42% minmax(0,1fr);min-height:0;padding:0 12px 12px 0}
+main:not(#_) .neo-fig{min-height:212px;clip-path:inset(-40px -90px 0 0)}main:not(#_) .neo-fig img{bottom:-58px;height:calc(100% + 72px);transform:translateX(-23%);border-radius:0}
+main:not(#_) .neo-txt{padding:14px 0 18px 26px}
+main:not(#_) .neo-min{position:relative;z-index:2;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 0 12px}
+main:not(#_) .neo-t{min-height:128px;padding:12px 13px 11px;border-radius:20px;background:linear-gradient(135deg,rgb(20 28 92),rgb(17 14 66)) padding-box,linear-gradient(120deg,rgb(90 140 255/.75),rgb(90 80 230/.35)) border-box}
+main:not(#_) .neo-t b{margin-top:8px;font-size:25px;letter-spacing:-.025em}.neo-t u{font-size:16px;font-weight:600;color:#A9B6F2;text-decoration:none;letter-spacing:0}
+main:not(#_) .neo-t small{margin-top:1px;font-size:12.500px;white-space:nowrap}main:not(#_) .neo-t .neo-pie{margin-top:auto;padding-top:9px;font-weight:600;color:#D5DEFF}
+.neo-pg{display:block;height:7px;margin-top:13px;border-radius:9px;background:rgb(130 150 255/.22);overflow:hidden}.neo-pg i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FF9F2E,#FF5C7A)}.neo-pg.mas i{background:#FF5C7A}
+.neo-se{display:flex;justify-content:space-between;margin-top:8px}.neo-se i{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;font-size:10px;font-style:normal;font-weight:700;color:#A9B6F2;background:rgb(130 150 255/.16)}.neo-se .hoy{box-shadow:0 0 0 1.500px #5AC8FF}.neo-se .si{color:#fff;background:linear-gradient(135deg,#25A9FF,#6A3CFF)}
+body.sin-nav main{padding-top:14px}body.sin-nav main:not(#_) .neo-hero{margin-top:18px}
+@media (max-width:350px){main:not(#_) .neo-nom h2{font-size:24px}main:not(#_) .neo-txt{padding-left:20px}.neo-se i{width:15px;height:15px}main:not(#_) .neo-t{padding-inline:10px}main:not(#_) .neo-t small{font-size:11.500px}}
+main:not(#_) #pf-racha{display:none}
 </style>
 </body>
 

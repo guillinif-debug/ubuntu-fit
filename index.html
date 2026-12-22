@@ -3287,7 +3287,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 08:32';
+const APP_VER='22/12 · 08:49';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>T||leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -4904,9 +4904,17 @@ const luDe=f=>sumarDias(f,-((new Date(f+'T12:00:00').getDay()+6)%7));
 /* CAMBIAR UN EJERCICIO: alternativas del mismo grupo. Lo que elijas "siempre" queda en tu perfil y viaja a toda la app */
 const ALTS=[['Press de banca','Press inclinado con mancuernas','Aperturas en polea','Press en máquina','Flexiones de brazos'],['Press militar','Press de hombros con mancuernas','Vuelos laterales'],['Pájaros (aperturas inversas)','Vuelos posteriores en máquina','Remo en polea'],['Remo con barra','Remo con mancuerna','Remo en polea','Remo en máquina'],['Dominadas o jalón','Jalón al pecho','Remo en polea'],['Sentadilla','Prensa de piernas','Sentadilla búlgara','Extensión de cuádriceps','Estocadas'],['Peso muerto','Peso muerto rumano','Hip thrust','Curl femoral'],['Curl con barra','Curl de bíceps','Curl martillo'],['Extensión de tríceps','Press francés','Fondos en banco'],['Elevación de gemelos','Gemelos sentado'],['Plancha','Plancha lateral'],['Abdominales en polea','Abdominales en el piso','Elevación de piernas'],['Vuelos laterales','Vuelos laterales en polea','Press de hombros con mancuernas']];
 const altsDe=n=>[...new Set(ALTS.filter(g=>g.includes(n)).flat())].filter(x=>x!==n);
+/* Dos niveles: "siempre" (perfil.cambios) y "solo esta semana" (perfil.cambiosHoy, vence el lunes) */
+const exMapa=()=>{const h=D.perfil.cambiosHoy;return {...(D.perfil.cambios||{}),...(h&&h.f===luDe(hoy())?h.m:{})};};
+const exOrig=n=>(Object.entries(exMapa()).find(([k,v])=>v===n&&k!==n)||[n])[0];
 function planDe(dias){
-  const p=planBase(dias),c=D.perfil.cambios||{};if(!Object.values(c).some(Boolean))return p;
+  const p=planBase(dias),c=exMapa();if(!Object.values(c).some(Boolean))return p;
   return p.map(d=>({...d,e:d.e.map(e=>{const a=c[e[0]];return a&&!d.e.some(z=>z[0]===a)?[a,...e.slice(1)]:e;})}));
+}
+function exCambia(or,n,siempre){
+  const p=D.perfil,h=p.cambiosHoy&&p.cambiosHoy.f===luDe(hoy())?{...p.cambiosHoy.m}:{};
+  if(siempre){p.cambios={...(p.cambios||{}),[or]:n===or?'':n};delete h[or];}else h[or]=n;
+  p.cambiosHoy={f:luDe(hoy()),m:h};guardar();
 }
 /* SEMANA LIVIANA: una serie menos y cerca de 10 % menos de peso. Sus series no cuentan para sugerir subas */
 const esLiv=f=>!!(D.perfil.livs||{})[luDe(f)];
@@ -4966,7 +4974,7 @@ function pintarPlan(){
       h+=`<div class="ej">
         <div class="ej-thumb">${icono(nom)}</div>
         <div class="ej-body">
-        <div class="ej-top"><span class="ejn"><span>${esc(nom)}</span></span><span class="pill">${esquema(tipo,obj)}</span><button type="button" class="ej-demo" data-demo="${esc(nom)}">Cómo se hace</button></div>
+        <div class="ej-top"><span class="ejn"><span>${esc(nom)}</span></span><span class="pill">${esquema(tipo,obj)}</span><button type="button" class="ej-demo" data-demo="${esc(nom)}">Cómo se hace</button><button type="button" class="ej-demo" data-exd="${esc(nom)}" data-dia="${esc(d.n)}">Cambiar</button></div>
         <div class="ej-reg">
           <label class="ej-kg"><span>Peso (kg)</span><input type="number" inputmode="decimal" step="0.5" min="0" data-kg="${id}" value="${u?u.kg:''}" placeholder="0"></label>
           <div class="ej-series">${Array.from({length:n},(_,s)=>`<label><span>Serie ${s+1}</span><input type="number" inputmode="numeric" min="0" data-rep="${id}-${s}" value="${u&&u.reps[s]!=null?u.reps[s]:''}" placeholder="${unidad}"></label>`).join('')}</div>
@@ -6442,7 +6450,7 @@ function pintarHoyEntreno(){
   const hecho=S.H.has(d.n),fz=d.e.filter(e=>e[1]!=='h'&&e[1]!=='k'),min=Math.round(fz.reduce((a,e)=>a+trRango(e[1]).n*(trDur(e[1])+45),0)/60)+(d.e.some(e=>e[1]==='h')?hiitMin(b)+10:0)+(d.e.some(e=>e[1]==='k')?cardioMin(semanaActual()):0);
   el.innerHTML=`<p class="tr-k">${v?'Entreno en curso':hecho?`Hecho el ${fmt(S.H.get(d.n))}`:S.esHoy&&d===S.sig?'Hoy te toca':S.hoyHecho?'Hoy ya entrenaste. Sigue':'Próximo entreno'}</p>
     <h2>${esc(diaCorto(d.n))}</h2><p class="tr-m">${fz.length?`${d.e.length} ejercicios`:d.e[0][1]==='h'?`${b.n} vueltas de ${b.on} s fuerte y ${b.off} s suave`:'Ritmo en el que podés hablar'} · unos ${min} min</p>
-    ${fz.length?`<ul class="tr-l">${d.e.map(([n,t])=>{if(t==='h'||t==='k')return `<li><span>${esc(n)}</span><b>${t==='h'?hiitMin(b)+' min':cardioMin(semanaActual())+' min'}</b></li>`;const u=trUltima(n,hoy()),s=trSube(u,trRango(t));return `<li><span>${esc(n)}</span><b class="${s?'sube':''}">${s?`↑ ${kgT(s)} kg`:u&&u.kg?kgT(u.kg)+' kg':esquema(t,obj).replace(' x ',' × ')}</b></li>`;}).join('')}</ul>`:''}
+    ${fz.length?`<ul class="tr-l">${d.e.map(([n,t])=>{if(t==='h'||t==='k')return `<li><span>${esc(n)}</span><b>${t==='h'?hiitMin(b)+' min':cardioMin(semanaActual())+' min'}</b></li>`;const u=trUltima(n,hoy()),s=trSube(u,trRango(t));return `<li${v?'':' class="ex"'}>${v?`<span>${esc(n)}</span>`:`<button type="button" data-ex="${esc(n)}" aria-expanded="${exAb===n}" aria-label="Cambiar ${esc(n)}"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h14M14.500 5L18 8.500 14.500 12M20 15.500H6M9.500 12L6 15.500 9.500 19"/></svg><span>${esc(n)}</span></button>`}<b class="${s?'sube':''}">${s?`↑ ${kgT(s)} kg`:u&&u.kg?kgT(u.kg)+' kg':esquema(t,obj).replace(' x ',' × ')}</b>${!v&&exAb===n?exPanel(n,d):''}</li>`;}).join('')}</ul>${v?'':'<p class="ex-a">Tocá un ejercicio para cambiarlo por otro</p>'}`:''}
     <button type="button" class="ag-pri" id="tr-ya">${PLAYI}${v?'Seguir entreno':hecho?'Hacerlo de nuevo':'Empezar entreno'}</button>
     ${v?'<button type="button" class="tr-lk" data-trx="descartar">Descartar lo que falta</button>':hecho?'':'<button type="button" class="tr-lk" data-trx="marcar">Ya lo hice, marcar como hecho</button>'}${dias}<p class="tr-cu"><b>${S.H.size} de ${S.dias}</b> días hechos esta semana</p>`;
   $('tr-ya').onclick=()=>trAbrir(d);
@@ -6622,15 +6630,27 @@ $('ag-rap').onclick=e=>{
 };
 /* La burbuja del asistente se corre mientras se baja leyendo */
 let flY=0;addEventListener('scroll',()=>{const y=scrollY,f=$('as-flot');if(Math.abs(y-flY)<8)return;f.classList.toggle('lejos',y>flY&&y>90&&!document.querySelector('#as-panel.on,#as-pill[aria-expanded=true]'));flY=y;},{passive:true});
+/* Cambiar un ejercicio desde la lista de Rutinas, sin empezar el entreno */
+let exAb=null;
+function exPanel(n,d){
+  const or=exOrig(n),L=[...(or!==n?[or]:[]),...altsDe(n)].filter((x,i,a)=>a.indexOf(x)===i&&!d.e.some(e=>e[0]===x));
+  return `<div class="ex-p"><p>Cambiar <b>${esc(n)}</b> por:</p>${L.map(x=>{const u=trUltima(x,sumarDias(hoy(),1));return `<button type="button" data-exn="${esc(x)}"><b>${esc(x)}</b><small>${x===or?'El de tu plan original':u?`Última vez ${u.kg?kgT(u.kg)+' kg':u.S.map(s=>s.r).join(', ')}`:'Todavía no lo hiciste'}</small></button>`;}).join('')||'<p>No tengo alternativas para este.</p>'}
+    <label class="tr-chk"><input type="checkbox" id="ex-siem"><span>Usarlo siempre, no solo esta semana</span></label></div>`;
+}
+function exAbre(n,dia){exAb=exAb===n&&!dia?null:n;if(dia)trSel=dia;pintarHoyEntreno();const b=[...document.querySelectorAll('#tr-hoy [data-ex]')].find(x=>x.dataset.ex===n);if(b){b.focus({preventScroll:true});if(dia)b.scrollIntoView({behavior:'smooth',block:'center'});}}
+$('tr-hoy').addEventListener('click',e=>{
+  const a=e.target.closest('[data-ex]'),b=e.target.closest('[data-exn]');
+  if(a)exAbre(a.dataset.ex);else if(b){const n=b.dataset.exn;exCambia(exOrig(exAb),n,$('ex-siem').checked);exAb=null;refrescar();const q=[...document.querySelectorAll('#tr-hoy [data-ex]')].find(x=>x.dataset.ex===n);if(q)q.focus({preventScroll:true});}
+});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-exd]');if(!b)return;if(trLee()){trAbrir(planSemana().plan.find(d=>d.n===trLee().dia));return;}exAbre(b.dataset.exd,b.dataset.dia);});
 function trCambiar(x){
-  const u=n=>trUltima(n,T.f),L=altsDe(x.n).filter(n=>!T.ej.some(e=>e.n===n)),o=$('tr-c'),or=Object.entries(D.perfil.cambios||{}).find(([,v])=>v===x.n);
+  const u=n=>trUltima(n,T.f),L=altsDe(x.n).filter(n=>!T.ej.some(e=>e.n===n)),o=$('tr-c'),oo=exOrig(x.n),or=oo!==x.n?[oo]:null;
   o.innerHTML=`<p class="tr-k">En lugar de</p><h2>${esc(x.n)}</h2><div class="tr-alt">${or?`<button type="button" data-tralt="${esc(or[0])}"><b>${esc(or[0])}</b><small>El de tu plan original</small></button>`:''}${L.filter(n=>!or||n!==or[0]).map(n=>{const q=u(n);return `<button type="button" data-tralt="${esc(n)}"><b>${esc(n)}</b><small>${q?`Última vez ${q.kg?kgT(q.kg)+' kg':q.S.map(s=>s.r).join(', ')} · ${fmt(q.f).slice(0,5)}`:'Todavía no lo hiciste'}</small></button>`;}).join('')||'<p class="tr-cmp">No tengo alternativas para este ejercicio.</p>'}</div>
     <label class="tr-chk"><input type="checkbox" id="tr-siem"><span>Usarlo siempre desde ahora</span></label><button type="button" class="tr-lk" data-tra="noalt">Dejar ${esc(x.n)}</button>`;
   $('tr').scrollTop=0;const b=o.querySelector('button');if(b)b.focus({preventScroll:true});
 }
 function trPone(n){
-  const x=T.ej[T.i],siem=$('tr-siem').checked,c={...(D.perfil.cambios||{})},or=(Object.entries(c).find(([,v])=>v===x.n)||[x.n])[0];
-  if(siem){c[or]=n===or?'':n;D.perfil.cambios=c;guardar();}
+  const x=T.ej[T.i];if($('tr-siem').checked)exCambia(exOrig(x.n),n,true);
   const nu={n,t:x.t,ser:[],ok:false};if(x.ser.length){x.ok=true;T.ej.splice(T.i+1,0,nu);T.i++;}else T.ej[T.i]=nu;
   trPrep();trGuarda();trPinta();
 }
@@ -8419,6 +8439,9 @@ main:not(#_) .cq-l p{display:grid;grid-template-columns:12px 1fr auto 44px;align
 .tr-chk{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:12px;font-size:15px;cursor:pointer}.tr-chk input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:28px;height:28px;min-height:0;margin:0;padding:0;border:2px solid #7F92E8;border-radius:9px;background:rgb(12 14 56/.6);cursor:pointer}.tr-chk input[type=checkbox]:checked{border-color:#5AC8FF;background:#2F7BFF url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.500%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.500l4.500 4.500L19 7.500%27/%3E%3C/svg%3E") center/20px no-repeat}
 .tr-su.es{border-color:rgb(255 198 92/.5);background:rgb(70 48 12/.42)}.tr-su.es span{color:#FFC65C}.tr-su.es small{color:#FFE3AE}
 main:not(#_) #tr-liv{padding:16px;margin:0 0 14px}main:not(#_) :is(#tr-liv,#fz-est)[hidden]{display:none}main:not(#_) #tr-liv .pr-sec{min-height:48px;padding:0 10px;border:1px solid rgb(90 130 255/.45);border-radius:999px;background:rgb(60 110 255/.14);color:var(--tx);font-size:14px;font-weight:600}[data-tema=claro] main:not(#_) #tr-liv .tr-lk{color:#1C4FD8}
+.tr-l .ex{flex-wrap:wrap;align-items:center;padding:0}main:not(#_) .tr-l .ex>button{flex:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:4px 0;border:0;background:none;box-shadow:none;color:#E6EBFF;font-size:14.500px;font-weight:500;text-align:left}.tr-l .ex>button svg{flex:none;width:19px;height:19px;color:#7FA6FF}
+.ex-p{flex:0 0 100%;box-sizing:border-box;margin:4px 0 12px;padding:13px;border-radius:20px;border:1px solid rgb(90 170 255/.45);background:rgb(12 14 56/.8)}main:not(#_) .ex-p p{margin:0 2px 10px;font-size:14px;color:#C6D0FF}main:not(#_) .ex-p button{display:block;width:100%;min-height:54px;margin-top:7px;padding:8px 14px;border:1px solid rgb(120 140 255/.34);border-radius:16px;background:rgb(40 60 170/.32);box-shadow:none;color:#fff;text-align:left}.ex-p button b{display:block;font-size:15px;color:#fff;font-weight:700;white-space:normal}.ex-p button small{font-size:12.500px;color:#A9B6F2}main:not(#_) .ex-p .tr-chk{margin:8px 2px 0;min-height:44px;color:#E6EBFF;font-size:14px;font-weight:500}
+main:not(#_) .ex-a{margin:7px 0 0;text-align:center;font-size:12.500px;color:#A9B6F2}
 /* ===================== CÓDIGO DE BARRAS Y FOTO GUIADA ===================== */
 main:not(#_) .ag-cod{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin:10px 0 0;padding:0 14px;border:1px solid rgb(120 140 255/.40);border-radius:999px;background:rgb(24 28 92/.6);box-shadow:none;color:#fff;font-size:14.500px;font-weight:600}main:not(#_) .ag-cod[hidden]{display:none}.ag-cod svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main:not(#_) #cm-fotos .ft-gu{width:100%;margin-top:10px}

@@ -2745,6 +2745,11 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </section>
 
 </main>
+<dialog id="ses-dlg" class="ia-dlg" aria-labelledby="ses-tit">
+  <div class="ia-cab"><h2 id="ses-tit">Entrá a tu cuenta</h2><button type="button" class="ia-cerrar" id="ses-x" aria-label="Cerrar">✕</button></div>
+  <p>Hace falta una sola vez en este dispositivo. Así la IA responde acá mismo y tus datos quedan guardados en tu cuenta.</p>
+  <button type="button" class="ia-pri ses-btn" id="ses-google">Entrar con Google</button>
+</dialog>
 <dialog id="ia-dlg" class="ia-dlg" aria-labelledby="ia-tit">
   <div class="ia-cab"><h2 id="ia-tit">Consultar a Claude</h2><button type="button" id="ia-x" aria-label="Cancelar">✕</button></div>
   <p>Usa tu propia cuenta de Claude, sin costo extra.</p>
@@ -2761,11 +2766,12 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 .ia-dlg::backdrop{background:rgba(4,6,20,.72)}
 .ia-dlg .ia-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ia-dlg h2{margin:0;font-size:20px;color:inherit}
-.ia-dlg #ia-x{flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:inherit;font-size:17px;cursor:pointer}
+.ia-dlg #ia-x,.ia-dlg .ia-cerrar{flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:inherit;font-size:17px;cursor:pointer}
 .ia-dlg p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#c9d2f5}
 .ia-dlg ol{margin:16px 0 0;padding:0 0 0 20px;display:grid;gap:18px}
 .ia-dlg li span{display:block;font-size:15px;line-height:1.4}
-.ia-dlg li button{display:block;width:100%;min-height:48px;margin-top:8px;border-radius:16px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer}
+.ia-dlg .ses-btn{margin-top:18px!important}
+.ia-dlg li button,.ia-dlg .ses-btn{display:block;width:100%;min-height:48px;margin-top:8px;border-radius:16px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer}
 .ia-dlg .ia-pri{border:0;background:linear-gradient(90deg,#0b7fb0,#4c5ce6 55%,#8a45d6)}
 .ia-dlg .ia-sec{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
 .ia-dlg textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:#0e1436;color:#f1f3ff;font:inherit;font-size:16px;resize:vertical}
@@ -3254,6 +3260,12 @@ function cuConectar(){
     if(error){cuEstado(cuError(error),true);return;}
     $('cu-pass2').value='';$('cu-nueva').hidden=true;cuEstado('Contraseña cambiada.');
   };
+  $('ses-x').onclick=()=>$('ses-dlg').close();
+  $('ses-google').onclick=async()=>{
+    // Al volver de Google se retoma lo que estaba escribiendo.
+    try{const c=$('e-texto').value.trim();if(c)sessionStorage.setItem('gym-comida-pend',c);}catch(e){}
+    $('ses-dlg').close();$('cu-google').click();
+  };
   $('cu-ahora').onclick=cuSync;$('cu-salir').onclick=cuSalir;
   let conf=null;
   $('cu-eliminar').onclick=()=>{
@@ -3265,7 +3277,11 @@ function cuConectar(){
     const antes=sbUser&&sbUser.id;sbUser=s?s.user:null;
     cuPintar(ev==='PASSWORD_RECOVERY'?true:(sbUser?undefined:false));
     if(ev==='PASSWORD_RECOVERY')irDatos();
-    if(sbUser&&sbUser.id!==antes)setTimeout(cuSync,0);
+    if(sbUser&&sbUser.id!==antes)setTimeout(async()=>{
+      let c=null;try{c=sessionStorage.getItem('gym-comida-pend');sessionStorage.removeItem('gym-comida-pend');}catch(e){}
+      await cuSync();
+      if(c){const v=document.querySelector('nav button[data-v="comidas"]'),p=document.querySelector('[data-agtab="escribir"]');if(v)v.click();if(p)p.click();$('e-texto').value=c;analizarTexto();}
+    },0);
   });
   addEventListener('online',cuProgramar);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)cuProgramar();});
@@ -3296,7 +3312,6 @@ function iaPreguntar(prompt,o,quiereJson){
     $('ia-foto').textContent=n===1?'Compartir o guardar la foto':`Compartir o guardar las ${n} fotos`;
     $('ia-manual').hidden=true;$('ia-est').textContent='';$('ia-resp').value='';
     $('ia-dlg').showModal();
-    if(iaAviso){iaEst(iaAviso+' Podés seguir con Claude.',true);iaAviso='';}
   });
 }
 function iaEst(t,err){const e=$('ia-est');e.textContent=t;e.style.color=err?'var(--bad)':'var(--ok)';}
@@ -3309,19 +3324,24 @@ function iaUsar(t){
 }
 /* Comidas con Gemini gratuito, a través del servidor propio. Solo viaja la descripción o la foto de la comida,
    nunca los datos de la persona. Devuelve null si no se puede usar, y entonces se consulta a Claude. */
-const IA_AVISO={limite:'Llegaste al tope de Gemini por hoy.',ocupado:'Gemini gratis está al límite en este momento.',clave_invalida:'La clave de Gemini no es válida.',red:'No hay conexión con Gemini.',ia:'Gemini no respondió.'};
-let iaAviso='';
+const IA_AVISO={limite:'Llegaste al tope de consultas por hoy. Mañana se renueva.',ocupado:'Gemini gratis está al límite. Esperá un minuto y probá de nuevo.',clave_invalida:'La clave de Gemini no es válida. Hay que revisarla en Supabase.',red:'No hay conexión con Gemini. Revisá internet y probá de nuevo.',imagen:'No pude usar esa foto. Probá con otra.',muy_grande:'La foto pesa demasiado. Probá con otra.',ia:'Gemini no respondió. Probá de nuevo.'};
+/* Devuelve el texto, o null si esta cuenta no tiene Gemini (ahí se ofrece Claude). Cualquier otro problema se avisa en la misma pantalla. */
 async function iaServidor(pedido){
-  iaAviso='';
-  if(!supa||!sbUser)return null;
-  try{
-    const {data}=await supa.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return null;
-    const r=await fetch(SB_URL+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:JSON.stringify(pedido)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok){if(!['sin_clave','sin_permiso','sin_sesion'].includes(j.code))iaAviso=IA_AVISO[j.code]||IA_AVISO.ia;return null;}
-    return j.text||null;
-  }catch(e){iaAviso=IA_AVISO.red;return null;}
+  let tk=null;
+  if(supa){try{const {data}=await supa.auth.getSession();tk=data&&data.session&&data.session.access_token;}catch(e){}}
+  else throw iaError('red','No hay conexión. Revisá internet, cerrá la app y abrila de nuevo.');
+  if(!tk){pedirSesion();throw iaError('sin_sesion','Entrá a tu cuenta para usar la IA.');}
+  let r;
+  try{r=await fetch(SB_URL+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:JSON.stringify(pedido)});}
+  catch(e){throw iaError('red',IA_AVISO.red);}
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.text)return j.text;
+  if(j.code==='sin_permiso'||j.code==='sin_clave')return null;
+  if(j.code==='sin_sesion'){pedirSesion();throw iaError('sin_sesion','Tu sesión venció. Entrá de nuevo para usar la IA.');}
+  throw iaError(j.code||'ia',IA_AVISO[j.code]||IA_AVISO.ia);
 }
+/* Pide entrar una sola vez, sin perder lo escrito. */
+function pedirSesion(){const d=$('ses-dlg');if(!d.open)d.showModal();}
 async function iaComida(comida,foto){
   let f=null;
   if(foto){
@@ -3329,10 +3349,10 @@ async function iaComida(comida,foto){
       const j=await comprimirCaptura(foto);
       const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(j);});
       f={type:j.type||'image/jpeg',data:url.slice(url.indexOf(',')+1)};
-    }catch(e){return null;}
+    }catch(e){throw iaError('imagen',IA_AVISO.imagen);}
   }
   const text=await iaServidor({comida,foto:f});if(!text)return null;
-  const v=iaJson(text);if(!v||!Array.isArray(v.items)){iaAviso=IA_AVISO.ia;return null;}
+  const v=iaJson(text);if(!v||!Array.isArray(v.items))throw iaError('ia',IA_AVISO.ia);
   return v;
 }
 /* Asistente con Gemini: solo preguntas generales. Manda la pregunta, las últimas respuestas y las fuentes, nunca los registros. */
@@ -3466,7 +3486,7 @@ const fmt=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y;};
 const ahora=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes());};
 const num=id=>{const v=$(id).value;return v===''?null:Number(v);};
 const byFecha=(a,b)=>a.f<b.f?-1:a.f>b.f?1:0;
-function msg(id,t,err){const el=$(id);el.textContent=t;el.style.color=err?'var(--bad)':'var(--ok)';clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent='';},4000);}
+function msg(id,t,err){const el=$(id);el.textContent=t;el.style.color=err?'var(--bad)':'var(--ok)';clearTimeout(el._t);if(!/…$/.test(t))el._t=setTimeout(()=>{el.textContent='';},err?9000:4000);}
 
 const regs=()=>[...D.registros].sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0);
 const valor=(r,k)=>{const x=METRICAS[k].get(r);return (x==null||Number.isNaN(x))?null:x;};
@@ -6346,7 +6366,6 @@ async function asPreguntar(conDatos){
     if(iaPropia&&!usarDatos){
       const g=await asGemini(q);
       if(g){salida.textContent=g;return;}
-      if(iaAviso){salida.textContent=iaAviso+' Probá más tarde o tocá ✨ Gemini para preguntarle a Claude.';iaAviso='';return;}
     }
     const r=await sample(AS_INSTR+'\n\nCONTEXTO COMPLETO:\n'+asContexto()+'\n\nPREGUNTA: '+q,{modelTier:'default',cache:false,onText:({text})=>{salida.textContent=text;}});
     salida.textContent=(r&&r.text)||'(sin respuesta)';

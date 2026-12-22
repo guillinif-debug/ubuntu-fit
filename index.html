@@ -2457,9 +2457,9 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       <button type="button" class="sec" id="foto-re" style="margin-top:10px" hidden>Volver a calcular</button>
     </div>
     <div id="ag-escribir" role="tabpanel" hidden>
-      <p class="mut" style="margin-top:10px">Escribí lo que comiste, con cantidades si las sabés. La IA separa cada alimento y calcula calorías, proteínas, carbohidratos, grasas y fibra.</p>
+      <p class="mut" style="margin-top:10px">Escribí o dictá lo que comiste, con cantidades si las sabés. La IA separa cada alimento y calcula calorías, proteínas, carbohidratos, grasas y fibra.</p>
       <p class="mut" id="e-priv" style="margin-top:6px" hidden>Lo que escribas o la foto de la comida puede ir a Gemini, de Google, que lo usa para mejorar sus productos. No pongas datos personales.</p>
-      <textarea id="e-texto" class="ag-texto" rows="3" maxlength="600" placeholder="Ej: 2 huevos revueltos, una tostada integral con palta y un café con leche"></textarea>
+      <div class="vz-c vz-area"><textarea id="e-texto" class="ag-texto" rows="3" maxlength="600" placeholder="Ej: 2 huevos revueltos, una tostada integral con palta y un café con leche"></textarea><button type="button" class="vz-mic" data-voz="e-texto" data-vmsg="msg-escribir" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button></div>
       <div class="ag-acc"><button class="ag-pri" id="e-analizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.200 6.300 6.300 2.200-6.300 2.200L12 19.500l-2.200-6.300L3.500 11l6.300-2.200z"/></svg>Analizar con IA</button><span class="msg" id="msg-escribir"></span></div>
     </div>
   </div>
@@ -2642,9 +2642,17 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   <button type="button" data-g="progreso"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12.5" width="4.4" height="8.5" rx="1.5"/><rect x="9.8" y="8" width="4.4" height="13" rx="1.5"/><rect x="16.6" y="3" width="4.4" height="18" rx="1.5"/></svg></span>Progreso</button>
 </div>
 
+<dialog id="vz-dlg" class="ia-dlg vz-dlg" aria-labelledby="vz-dt">
+  <h2 id="vz-dt">Antes de dictar</h2>
+  <p>Para pasar tu voz a texto, el navegador la manda a su servicio (en Chrome, el de Google). Ubuntu Fit no graba ni guarda el audio, solo el texto.</p>
+  <p>El entreno, el sueño y las medidas se entienden en tu celular. Lo que comiste puede ir a Gemini para calcular las calorías.</p>
+  <button type="button" class="ia-pri" id="vz-si">Entendido, dictar</button><button type="button" class="ia-sec" id="vz-no">Prefiero escribir</button>
+</dialog>
 <dialog id="ms" class="ms" aria-labelledby="ms-t">
   <div class="ms-c"><div class="ms-h"><h2 id="ms-t">¿Qué querés cargar?</h2><button type="button" id="ms-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div id="ms-in"><label class="ag-pri ms-f" for="ms-f"><b>Subir captura o foto</b><small>Balanza, reloj, sueño o comida: yo la reconozco</small></label><input id="ms-f" class="oculto" type="file" accept="image/*" multiple>
+    <div id="ms-in"><div class="vz-c vz-pil"><textarea id="vz-t" rows="1" maxlength="1500" placeholder="Contame: entreno, comida, sueño…" aria-label="Contame qué hiciste"></textarea><button type="button" class="vz-mic" data-voz="vz-t" data-vmsg="vz-m" data-vfin="1" id="vz-b" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button><button type="button" id="vz-ir" aria-label="Entender lo que escribí"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg></button></div>
+      <p id="vz-m" class="vz-m" role="status"></p><div id="vz-r" hidden></div>
+      <label class="ag-pri ms-f" for="ms-f"><b>Subir captura o foto</b><small>Balanza, reloj, sueño o comida</small></label><input id="ms-f" class="oculto" type="file" accept="image/*" multiple>
       <div id="ms-g" hidden></div>
       <div class="ms-o"><button type="button" data-ms="com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v5a2 2 0 0 0 2 2v11M5 3v4M9 3v4M17 21V3c-2 .8-3 2.600-3 5.500 0 2 1 3.500 3 3.500"/></svg>Escribir comida</button><button type="button" data-ms="sie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>Siesta</button><button type="button" data-ms="pes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 9a5.500 5.500 0 0 1 8 0l-2 2h-4z"/></svg>Peso a mano</button><button type="button" data-ms="cin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21zM7.500 10.500l2 2M11 7l2 2"/></svg>Cintura</button><button type="button" data-ms="fot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z"/></svg>Foto del cuerpo</button><button type="button" data-ms="ent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500v11M17.500 6.500v11M3.500 9v6M20.500 9v6M6.500 12h11"/></svg>Entreno</button></div>
       <div class="ms-l"><button type="button" class="tr-lk" data-ms="ver">Ver mis registros</button><button type="button" class="tr-lk" data-ms="aju">Cuenta y ajustes</button></div></div>
@@ -2764,7 +2772,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       </div>
       <input type="file" id="as-archivo" accept="image/*" multiple class="oculto">
       <div id="as-form" class="as-form">
-        <input type="text" id="as-texto" aria-label="Tu pregunta" autocomplete="off">
+        <input type="text" id="as-texto" aria-label="Tu pregunta" autocomplete="off"><button type="button" class="vz-mic" data-voz="as-texto" data-vmsg="as-msg" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button>
         <button type="button" id="as-enviar" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <span class="msg" id="as-msg"></span>
@@ -3325,7 +3333,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 13:18';
+const APP_VER='22/12 · 13:37';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>T||leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -7285,6 +7293,208 @@ $('ms-in').onclick=e=>{
 };
 function irAjuste(id){navB('plan').click();$('aj-card').open=true;const e=$(id);if(e.tagName==='DETAILS')e.open=true;setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'center'}),60);}
 function irComp(){navB('progreso').click();irPr('cuerpo');$('mc-det').open=true;setTimeout(()=>$('mc-det').scrollIntoView({behavior:'smooth',block:'start'}),60);}
+/* DICTADO: transcribe en el mismo campo donde se escribe. La voz la convierte el navegador; la app no graba ni guarda audio */
+const VZ_OK='gym-voz-ok-v1',VzR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;let vz=null;
+const vzMsg=(b,t,m)=>{const e=b.id==='vz-m'?b:$(b.dataset.vmsg);if(e){e.textContent=t||'';e.classList.toggle('err',!!m);}};
+function vzUne(R){
+  // En Android cada resultado puede traer repetido lo anterior: se queda la versión más larga
+  const L=[];for(let i=0;i<R.length;i++){const t=String(R[i][0]&&R[i][0].transcript||'').replace(/\s+/g,' ').trim();if(!t)continue;const u=L[L.length-1];if(u&&t.toLowerCase().startsWith(u.toLowerCase()))L[L.length-1]=t;else if(!(u&&u.toLowerCase().endsWith(t.toLowerCase())&&R[i][0].confidence===0))L.push(t);}
+  return L.join(' ');
+}
+function vzPon(){const i=vz.inp,t=[vz.base,vz.ses].filter(Boolean).join(' '),m=Number(i.getAttribute('maxlength'))||2000;i.value=t.slice(0,m);i.dispatchEvent(new Event('input',{bubbles:true}));if(i.tagName==='TEXTAREA')i.scrollTop=i.scrollHeight;}
+function vzPara(aviso){
+  if(!vz)return;const v=vz;vz=null;clearTimeout(v.t);try{v.rec.onend=null;v.rec.onresult=null;v.rec.onerror=null;v.rec.stop();}catch(e){}
+  v.btn.classList.remove('oye');v.btn.setAttribute('aria-pressed','false');v.btn.setAttribute('aria-label','Dictar');v.inp.closest('.vz-c')?.classList.remove('oye');vzMsg(v.btn,aviso||'',!!aviso);if(!aviso&&v.fin&&v.inp.value.trim()!==v.b0)v.fin(v.inp.value.trim());
+}
+async function vzEmpieza(btn){
+  const inp=$(btn.dataset.voz),SR=VzR();
+  if(vz){const m=vz.btn===btn;vzPara();if(m)return;}
+  if(!SR){inp.focus();vzMsg(btn,'Este navegador no transcribe. Usá el micrófono del teclado.',true);return;}
+  let loc=false;try{if(SR.available)loc=await SR.available({langs:['es-AR'],processLocally:true})==='available';}catch(e){}
+  if(!loc&&!leerLS(VZ_OK,false)){const d=$('vz-dlg');d._b=btn;d.showModal();return;}
+  const rec=new SR();rec.lang='es-AR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;if(loc)try{rec.processLocally=true;}catch(e){}
+  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:null};
+  btn.classList.add('oye');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Terminar de dictar');inp.closest('.vz-c')?.classList.add('oye');vzMsg(btn,'Escuchando… tocá el micrófono para terminar.');
+  const yo=vz;
+  rec.onresult=e=>{if(vz!==yo)return;yo.ses=vzUne(e.results);yo.vac=0;vzPon();};
+  rec.onerror=e=>{if(vz!==yo)return;const c=e.error;if(c==='no-speech'||c==='aborted')return;
+    vzPara(c==='not-allowed'||c==='service-not-allowed'?'No tengo permiso para usar el micrófono. Permitilo en los ajustes de la app o del navegador.':c==='network'?'Para dictar hace falta internet.':c==='audio-capture'?'No encontré un micrófono.':'Se cortó el dictado. Probá de nuevo.');};
+  // El navegador corta en cada pausa: se sigue escuchando hasta que la persona termina o hay dos silencios seguidos
+  rec.onend=()=>{if(vz!==yo)return;if(yo.ses){yo.base=[yo.base,yo.ses].filter(Boolean).join(' ');yo.ses='';}else yo.vac++;if(yo.vac>1){vzPara();return;}yo.t=setTimeout(()=>{if(vz===yo)try{rec.start();}catch(e){vzPara();}},150);};
+  try{rec.start();if(navigator.vibrate)navigator.vibrate(30);}catch(e){vzPara('No pude abrir el micrófono. Probá de nuevo.');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-voz]');if(b){e.preventDefault();vzEmpieza(b);}});
+$('vz-si').onclick=()=>{const d=$('vz-dlg'),b=d._b;ponerLS(VZ_OK,true);d.close();vzEmpieza(b);};
+$('vz-no').onclick=()=>{const d=$('vz-dlg'),b=d._b;d.close();$(b.dataset.voz).focus();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vzPara();});
+
+/* ENTENDER LO DICHO: reglas propias, en el celular. Solo el pedacito de la comida va a la IA para calcular calorías */
+const VZ_N={dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,trescientos:300,quinientos:500};
+function vzNorm(s){
+  let n=' '+String(s||'').toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ').replace(/(\d)\.(\d{3})\b/g,'$1$2').replace(/(\d),(\d)(?!\d)/g,'$1.$2').replace(/(\d)(kg|kilos?|x|min|hs?|cm)\b/g,'$1 $2').replace(/(\d) ?x ?(\d)/g,'$1 x $2').replace(/([,;])/g,' , ').replace(/(\D)\.|\.(\D|$)/g,'$1 , $2').replace(/\s+/g,' ')+' ';
+  n=n.replace(/ una? (?=series?\b|horas?\b|hs?\b|minutos?\b)/g,' 1 ').replace(/ a la una /g,' a la 1 ');
+  const W=n.trim().split(' '),O=[];
+  for(let i=0;i<W.length;i++){
+    let v=VZ_N[W[i]];if(v==null){O.push(W[i]);continue;}
+    if(v===100&&W[i]==='ciento'||v>=200){const q=VZ_N[W[i+1]];if(q&&q<100){v+=q;i++;}}
+    if(v%100>=30&&v%10===0&&W[i+1]==='y'&&(VZ_N[W[i+2]]<10||W[i+2]==='uno')){v+=W[i+2]==='uno'?1:VZ_N[W[i+2]];i+=2;}
+    if(W[i+1]==='mil'){v*=1000;i++;if(VZ_N[W[i+1]]>=100){v+=VZ_N[W[i+1]];i++;}}
+    O.push(String(v));
+  }
+  return (' '+O.join(' ')+' ').replace(/ (\d+) (?:coma|punto) (\d) /g,' $1.$2 ').replace(/ (\d+) mil /g,(m,a)=>` ${a*1000} `).replace(/ (\d+) (kilos?|kg) y medio /g,(m,a,u)=>` ${a}.5 ${u} `).replace(/ (\d+) y medi[oa] /g,(m,a)=>` ${a}.5 `).replace(/ (\d+) y cuarto /g,(m,a)=>` ${a}.25 `);
+}
+const VZ_EX=[['press inclinado(?: con mancuernas?)?|banca inclinad[ao]|inclinado con mancuernas?','Press inclinado con mancuernas'],['press (?:de pecho )?en maquina|press de pecho','Press en máquina'],['press (?:de |en )?banca(?: plana)?|banca plana|pecho plano|press plano','Press de banca'],['aperturas inversas|pajaros','Pájaros (aperturas inversas)'],['aperturas(?: en (?:la )?polea)?|cruces? (?:de |en )(?:la )?poleas?|mariposa|peck deck','Aperturas en polea'],['flexiones(?: de brazos)?|lagartijas','Flexiones de brazos'],['press (?:de )?hombros? con mancuernas?','Press de hombros con mancuernas'],['press militar|press (?:de )?hombros?','Press militar'],['vuelos laterales en (?:la )?polea','Vuelos laterales en polea'],['(?:vuelos |elevaciones )laterales','Vuelos laterales'],['vuelos posteriores(?: en maquina)?','Vuelos posteriores en máquina'],['remo con barra','Remo con barra'],['remo con mancuernas?|remo a una mano','Remo con mancuerna'],['remo en (?:la )?polea|remo bajo|remo sentado','Remo en polea'],['remo en maquina','Remo en máquina'],['jalon(?:es)?(?: al pecho)?','Jalón al pecho'],['dominadas?','Dominadas o jalón'],['(?:sentadillas? )?bulgaras?','Sentadilla búlgara'],['sentadillas?','Sentadilla'],['prensa(?: de piernas?)?','Prensa de piernas'],['extension(?:es)? de cuadriceps|sillon de cuadriceps|cuadriceps en maquina','Extensión de cuádriceps'],['estocadas?|zancadas?','Estocadas'],['(?:peso muerto )?rumano','Peso muerto rumano'],['peso muerto','Peso muerto'],['hip thrust|empuje de cadera|puente de gluteos?','Hip thrust'],['curl femoral|camilla femoral|femorales?','Curl femoral'],['(?:curl )?martillo','Curl martillo'],['(?:curl|biceps) con barra','Curl con barra'],['curl(?: de biceps)?|biceps','Curl de bíceps'],['press frances','Press francés'],['extension(?:es)? de triceps|triceps(?: en (?:la )?polea)?','Extensión de tríceps'],['fondos(?: en banco)?','Fondos en banco'],['gemelos sentado','Gemelos sentado'],['(?:elevacion(?:es)? de )?(?:gemelos?|pantorrillas?)','Elevación de gemelos'],['plancha lateral','Plancha lateral'],['(?<!a la )planchas?','Plancha'],['elevacion(?:es)? de piernas','Elevación de piernas'],['abdominales en (?:el )?piso','Abdominales en el piso'],['abdominales(?: en (?:la )?polea)?','Abdominales en polea']];
+const vzEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const vzEjs=()=>[...new Set([...EJERCICIOS,...ALTS.flat(),...mqEjs().map(e=>e.n),...(D.entrenos||[]).map(x=>x.ej)])].filter(n=>n&&!/hiit/i.test(n)).sort((a,b)=>a.localeCompare(b,'es'));
+function vzAnclas(n){
+  const A=[],pon=(re,t,x)=>{for(const m of n.matchAll(new RegExp('(?<![a-zñ])(?:'+re+')(?![a-zñ])','g')))if(!(t==='ent'&&/ (?:a la|con|pan) $/.test(n.slice(0,m.index))&&/^(?:plancha|frances)/.test(m[0])))A.push({i:m.index,f:m.index+m[0].length,t,x});};
+  vzEjs().forEach(e=>pon(vzEsc(vzNorm(e).trim().replace(/ , /g,' ')),'ent',e));VZ_EX.forEach(([re,e])=>pon(re,'ent',exMapa()[e]&&!vzEjs().includes(e)?exMapa()[e]:e));
+  pon('remo','rem');pon('hiit|intervalos','car','hiit');pon('(?:la )?cinta(?! de lomo)','car','cinta');pon('bici(?:cleta)?(?: fija)?','car','bici');pon('corri|correr|corriendo|trote|trotar|trotando','car','correr');pon('camine|caminata|caminar|caminando','cam');pon('pasos','pas');
+  pon('dormi una siesta|siesta','sie');pon('dormi|me acoste|me dormi|me desperte|me levante','sue');
+  pon('comi|me comi|desayune|almorce|cene|merende|tome|(?:de|en el|en la|para el|para la) (?:desayuno|almuerzo|merienda|cena)|de colacion','com');
+  pon('me pese|pese(?= \\d)|mi peso|peso corporal','pes');pon('cintura','cin');
+  A.sort((a,b)=>a.i-b.i||b.f-a.f);const O=[];A.forEach(a=>{const u=O[O.length-1];if(!u||a.i>=u.f)O.push(a);});return O;
+}
+function vzSeries(s,seg){
+  // «8, 8 y 7 con 60» · «4 series de 8 con 60 kilos» · «una de 8 con 60 y otra de 6 con 70»
+  const K='(\\d+(?:\\.\\d+)?)',S=[],mu=(n,r,k)=>{for(let i=0;i<n;i++)S.push({r,kg:k});};let m;s=s.replace(/ series? (?:de )?(?=\d)/g,' series de ').replace(/ (?:repeticiones|reps?|segundos?|seg)\b/g,'').replace(/ (?:kilos?|kg)\b/g,' kg');
+  const min=seg&&/ (\d+(?:\.\d+)?) minutos?/.exec(s);if(min)s=s.replace(min[0],' '+Math.round(min[1]*60));
+  const L=/(?<![\d.])(\d{1,3}(?:(?: ,| y| , y)? \d{1,3}(?!\d|\.\d| kg| series| x | por ))+)(?: (?:con|a|de) (\d+(?:\.\d+)?)(?: kg)?)?/.exec(s);
+  if(L){const R=L[1].match(/\d+/g).map(Number),pre=/ (\d+) series de $/.exec(s.slice(0,L.index)+(s[L.index]===' '?' ':''))||/(\d+) series de ?$/.exec(s.slice(0,L.index));if(R.length>1&&R.every(r=>r>0&&r<=200)&&(!pre||Number(pre[1])===R.length||R.length>1)){const k=L[2]!=null?Number(L[2]):(m=new RegExp(K+' kg').exec(s))?Number(m[1]):null;R.forEach(r=>mu(1,r,k));return S;}}
+  const G=[...s.matchAll(/(?:(\d+)(?: series)?(?: de| x| por) )?(\d+) (?:con|a) (\d+(?:\.\d+)?)(?: kg)?/g)].filter(q=>+q[2]<=200&&(!q[1]||+q[1]<=15));
+  if(G.length){G.forEach(q=>mu(q[1]?+q[1]:1,+q[2],Number(q[3])));if(!(G.length===1&&S.length===1))return S;}
+  const kg=(m=new RegExp(K+' kg').exec(s)||/(?:mancuernas?|discos?|con|peso) (?:de )?(\d+(?:\.\d+)?)(?! series| x )/.exec(s))?Number(m[1]):null,sk=m?s.replace(m[0],' '):s;
+  const P=/(\d+) kg por (\d+)/.exec(s);if(P&&!/series/.test(s))return [{r:+P[2],kg:Number(P[1])}];
+  if(m=/(\d{1,2})(?: series)?(?: de| x| por)(?: a)? (\d{1,3})(?!\.)/.exec(sk)){if(+m[1]>0&&+m[1]<=15&&+m[2]>0){S.length=0;mu(+m[1],+m[2],kg);return S;}}
+  if(S.length)return S;
+  if(m=/(\d{1,2}) series/.exec(sk)){const r=/(\d{1,3})(?! ?series)/.exec(sk.replace(m[0],''));mu(Math.min(15,+m[1]),r?+r[1]:null,kg);return S;}
+  if(m=/(?:de |hice |por )?(\d{1,3})(?!\.)/.exec(sk))mu(1,+m[1],kg);else if(kg!=null)mu(1,null,kg);
+  return S;
+}
+const vzEsf=s=>/ (?:no (?:fue|me resulto|estuvo|era) facil)/.test(s)?2:/al limite|al fallo|no (?:daba|di|podia|pude) mas|(?:muy|re|super) (?:pesad|dificil|dur)|me costo (?:mucho|un monton|bastante|un huevo|una banda)|costaron mucho|durisim|pesadisim/.test(s)?3:/facil|livian|sobrad|comod|me sobro|no me costo/.test(s)?1:/ bien | just[ao]s? | normal | me cost(?:o|aron) | pesad/.test(s)?2:0;
+const VZ_SEM=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+function vzHora(s,re,noche){
+  const m=new RegExp('(?:'+re+')[^\\d]{0,24}(\\d{1,2})(?::(\\d{2})|\\.(5|25))?( de la noche| de la madrugada| de la mañana| de la tarde| pm| am)?').exec(s);if(!m)return null;
+  let h=+m[1];const mi=m[2]?+m[2]:m[3]==='5'?30:m[3]?15:0,q=m[4]||'';if(h>24||mi>59)return null;
+  if(/tarde|pm/.test(q)&&h<12||/noche/.test(q)&&h>=6&&h<12)h+=12;else if(h===12&&(noche===1&&!/mañana/.test(q)||/noche|madrugada/.test(q)))h=0;else if(!q&&noche===1&&h>=7&&h<12)h+=12;else if(!q&&noche===2&&h>=1&&h<=8)h+=12;
+  return rmPad(h%24)+':'+rmPad(mi);
+}
+function vzAnaliza(texto){
+  const n=vzNorm(texto),A=vzAnclas(n),I=[],h=hoy();
+  // el día vigente cambia con cada «ayer», «hoy» o día de la semana
+  const F=[{i:-1,f:h}];for(const m of n.matchAll(/ (anteayer|antes de ayer|ayer|hoy|esta mañana|(?:el )(domingo|lunes|martes|miercoles|jueves|viernes|sabado)) /g)){if(/^ (?:a la noche |en la noche |de noche )?(?:me acoste|me dormi|me fui a dormir)/.test(n.slice(m.index+m[0].length-1)))continue;let f=h;if(/^ante/.test(m[1]))f=sumarDias(h,-2);else if(m[1]==='ayer')f=sumarDias(h,-1);else if(m[2]){let d=(new Date(h+'T12:00:00').getDay()-VZ_SEM.indexOf(m[2])+7)%7;f=sumarDias(h,-d);}F.push({i:m.index,f});}
+  const dia=i=>{const L=F.filter(x=>x.i<=i);if(L.length===1&&F.length===2&&n.slice(F[1].i).length<14)return F[1].f;return L[L.length-1].f;};
+  const O={};String(texto||'').split(/[^\p{L}]+/u).forEach(w=>{const k=vzNorm(w).trim();if(k&&k!==w)O[k]=w.toLowerCase();});const S=A.map((a,k)=>({...a,k,pre:'',tx:n.slice(a.f,A[k+1]?A[k+1].i:n.length)})),ini=A.length?n.slice(0,A[0].i):n;
+  // «4 series de 8 de sentadilla»: los números que van antes del nombre le pertenecen
+  const TA=/(?: (?:y|,|despues|luego|hice|hago|mas|tambien|con))*((?: \d+(?: series?)?(?: de| x| por) \d+(?: repeticiones| reps?)?(?: con \d+(?:\.\d+)?(?: kilos?| kg)?)?| \d+(?: series?)| \d+(?:\.\d+)? (?:kilos?|kg)| (?:\d+(?:\.\d+)?|media) (?:minutos?|min|horas?|hs?)| \d+)(?: ,)?)( de| en| haciendo)?(?: el| la| los| las| un| una| press)? $/;
+  S.forEach((s,k)=>{
+    const p=k?S[k-1]:null,b=p?p.tx:ini,m=TA.exec(b);if(!m||/,$/.test(m[1]))return;const solo=/^ \d+$/.test(m[1]);
+    if(s.t==='pas'?!/\d/.test(m[1]):solo)return;
+    const resto=b.slice(0,m.index)+' ';if(p&&!m[2]&&s.t!=='pas'&&!/\d/.test(resto)&&p.t!=='com')return;
+    s.pre=m[1]+' ';if(p)p.tx=resto;
+  });
+  S.forEach(s=>{
+    const x=' '+(s.pre+s.tx).trim()+' ',f=dia(s.i),num=/(\d+(?:\.\d+)?)/.exec(x),mi=()=>{const a=/(\d+(?:\.\d+)?) (?:horas?|hs?)(?: y (media|(\d+)))?/.exec(x),b=/(\d+(?:\.\d+)?) (?:minutos?|min)\b/.exec(x);return a?Math.round(a[1]*60+(a[2]==='media'?30:Number(a[3]||0))):b?Math.round(b[1]):/media hora/.test(x)?30:null;};
+    let t=s.t;if(t==='rem')t=mi()!=null&&!/series|kilos|kg/.test(x)?'car':'ent';
+    if(t==='cam')t=/pasos/.test(n.slice(s.f,s.f+30))?'':mi()!=null?'car':'';
+    if(t==='ent'){const ej=s.t==='rem'?'Remo con barra':s.x,seg=tipoDe(ej)==='p'&&/plancha/i.test(ej),q=vzSeries(x,seg),e=vzEsf(x),G=[];q.forEach(z=>{const g=G[G.length-1];if(g&&g.kg===z.kg)g.r.push(z.r);else G.push({kg:z.kg,r:[z.r]});});(G.length?G:[{kg:null,r:[]}]).forEach(g=>I.push({t,f,ej,kg:g.kg,r:g.r,e,seg}));}
+    else if(t==='car'&&mi()==null&&I.length&&I[I.length-1].t==='car'&&I[I.length-1].k===s.k-1){if(I[I.length-1].tipo==='hiit')I[I.length-1].nota=TIPOS_CARDIO[s.t==='rem'?'remo':s.x]||'';}
+    else if(t==='car')I.push({t,f,tipo:s.t==='rem'?'remo':s.t==='cam'?'otro':s.x,nota:s.t==='cam'?'Caminata':'',min:mi(),e:vzEsf(x),k:s.k});
+    else if(t==='pas'){if(num&&num[1]>=100)I.push({t,f,v:Math.round(num[1])});}
+    else if(t==='sie'){const u=I[I.length-1];if(u&&u.t==='sue'&&u.k===s.k-1&&u.h==null&&!u.fin)I.pop();I.push({t,f,m:mi(),h:vzHora(x,'a las?|tipo|desde las',2)||''});}
+    else if(t==='sue'){
+      const w=n.slice(s.i,s.f)+x,u=I.find(z=>z.t==='sue'&&z.f===(/anoche/.test(w)?h:f)),d=u||{t,f:/anoche/.test(n)?h:f,h:null,ini:'',fin:'',k:s.k},H=mi();
+      if(/ ?dormi/.test(n.slice(s.i,s.f))&&H!=null&&H>=60)d.h=H/60;const a=vzHora(w,'me acoste|me dormi|dormi de|dormi desde|a dormir',1),z=vzHora(w,'me desperte|me levante|hasta las?| a las? (?=\\d+ de la mañana)',0);if(a)d.ini=a;if(z)d.fin=z;
+      const R=/ de (\d{1,2}(?:\.5)?) a (\d{1,2}(?:\.5)?) /.exec(x);if(R){d.ini=vzHora('z '+R[1],'z',1);d.fin=vzHora('z '+R[2],'z',0);}
+      if(d.ini&&d.fin)d.h=((suMi(d.fin)-suMi(d.ini)+1440)%1440)/60;d.k=s.k;if(!u)I.push(d);}
+    else if(t==='com'){const q=(/^(?:de|en|para)/.test(n.slice(s.i,s.f))?'':'')+x.replace(/(?: (?:y|e|,|despues|luego|hice|entrene|en el gym|en el gimnasio|hoy|ayer|anoche|tambien|fui al gimnasio|fui al gym))+ $/,' ').replace(/^(?: ,| y| hoy| ayer| de)+/,' ').replace(/ , /g,', ').trim().split(' ').map(w=>O[w]||w).join(' ');const u=I[I.length-1];if(q.length>2){if(u&&u.t==='com'&&u.f===f&&u.k===s.k-1&&u.x.length<3)u.x=q;else I.push({t,f,x:q,k:s.k,st:'',L:[]});}}
+    else if(t==='pes'){if(num&&num[1]>=30&&num[1]<=250)I.push({t,f,v:Number(num[1])});}
+    else if(t==='cin'){if(num&&num[1]>=40&&num[1]<=200)I.push({t,f,v:Number(num[1])});}
+  });
+  if(/ (?:todo|todos|en general) /.test(n)){const e=vzEsf(n.slice(n.search(/ (?:todo|todos|en general) /)));if(e)I.forEach(x=>{if(x.t==='ent'&&!x.e)x.e=e;});}
+  return I.filter(x=>x.t!=='sue'||x.h);
+}
+/* REVISIÓN: todo se puede corregir antes de guardar */
+let vzI=[],vzV=0,vzAntes=null;
+const VZ_T={ent:'Entreno',car:'Cardio',pas:'Pasos',sie:'Siesta',sue:'Sueño',com:'Comida',pes:'Peso',cin:'Cintura'};
+function vzLee(t){
+  t=(t==null?$('vz-t').value:t).trim();vzPara();if(t.length<3){vzMsg($('vz-m'),'Contame qué hiciste, escribiendo o con el micrófono.',true);return;}
+  vzMsg($('vz-m'),'');vzI=vzAnaliza(t);
+  if(!vzI.length){vzI=[{t:'nose',x:t,f:hoy()}];}
+  vzPinta();vzI.filter(x=>x.t==='com').forEach(vzComida);
+}
+async function vzComida(x){
+  const yo=vzV;x.st='calc';vzPinta();
+  try{
+    let v=null;if(iaPropia)v=await iaComida(x.x,null);
+    if(!v){const s=await(window.claude&&window.claude.use?window.claude.use('sample'):null);if(!s)throw iaError('ia','La IA no está disponible ahora.');v=await s.json(`Estimá los valores nutricionales de esta comida: """${x.x}""". Separá cada alimento. Si no hay cantidades, usá una porción típica. Respondé SOLO con JSON: {"items":[{"nombre":"nombre corto en español","gramos":número,"kcal":número,"prot":número,"carb":número,"fat":número,"fib":número}]}`,{modelTier:'default',cache:false});}
+    const L=iaItems(v);if(!L.length)throw iaError('ia','No pude separar la comida. Corregila y probá de nuevo.');x.L=L;x.st='ok';
+  }catch(e){x.st='mal';x.er=iaMotivo(e,'No se pudo calcular. Probá de nuevo.');}
+  if(yo===vzV&&vzI.includes(x)){vzGuardaCampos();vzPinta();}
+}
+function vzPinta(){
+  const el=$('vz-r'),hay=vzI.length>0;$('ms-in').classList.toggle('rev',hay);el.hidden=!hay;if(!hay){el.innerHTML='';return;}
+  if(vzI[0].t==='nose'){el.innerHTML='<p class="vz-p">No encontré un entreno, sueño ni medidas en lo que dijiste.</p><div class="vz-b"><button type="button" class="ag-pri" data-vz="comida">Es una comida</button><button type="button" class="pr-sec" data-vz="volver">Corregir el texto</button></div>';return;}
+  const E=vzEjs(),nd=f=>f===hoy()?'Hoy':f===sumarDias(hoy(),-1)?'Ayer':fmt(f),C=(i,k,l,v,o='')=>`<label class="vz-f${v===''||v==null?' duda':''}"><span>${l}</span><input data-vi="${i}.${k}" ${o||'type="number" inputmode="decimal" step="any"'} value="${v==null?'':esc(String(v))}"></label>`;
+  el.innerHTML=`<p class="vz-p">Esto entendí. Corregí lo que haga falta.</p>${vzI.map((x,i)=>`<div class="vz-i"><p class="vz-h"><b>${VZ_T[x.t]}</b><label><span class="oculto">Día</span><i>${nd(x.f)}</i><input type="date" data-vi="${i}.f" max="${hoy()}" value="${x.f}"></label><button type="button" data-vz="quita:${i}" aria-label="Quitar ${VZ_T[x.t].toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></p>${
+    x.t==='ent'?`<select data-vi="${i}.ej" aria-label="Ejercicio">${(E.includes(x.ej)?E:[x.ej,...E]).map(n=>`<option${n===x.ej?' selected':''}>${esc(n)}</option>`).join('')}</select><div class="vz-g">${x.seg?'':C(i,'kg','Kilos',x.kg)}${C(i,'r',x.seg?'Segundos por serie':'Repeticiones por serie',x.r.some(r=>r==null)?'':x.r.join(', '),'type="text" inputmode="text"')}</div><div class="vz-e" role="group" aria-label="Cómo te costó">${ESF.map(([k,n])=>`<button type="button" data-vz="esf:${i}:${k}" class="e${k}${x.e===k?' on':''}" aria-pressed="${x.e===k}">${n}</button>`).join('')}</div>`
+    :x.t==='car'?`<div class="vz-g"><label class="vz-f"><span>Qué hiciste</span><select data-vi="${i}.tipo">${Object.keys(TIPOS_CARDIO).map(k=>`<option value="${k}"${k===x.tipo?' selected':''}>${k==='otro'&&x.nota?x.nota:TIPOS_CARDIO[k]}</option>`).join('')}</select></label>${C(i,'min','Minutos',x.min)}</div>`
+    :x.t==='sue'?`<div class="vz-g tres">${C(i,'h','Horas',x.h==null?null:Math.round(x.h*100)/100)}${C(i,'ini','Me dormí',x.ini||'','type="time"').replace(' duda','')}${C(i,'fin','Me desperté',x.fin||'','type="time"').replace(' duda','')}</div>`
+    :x.t==='sie'?`<div class="vz-g">${C(i,'m','Minutos',x.m)}${C(i,'h','Empezó a las',x.h,'type="time"')}</div>`
+    :x.t==='com'?`<input data-vi="${i}.x" type="text" value="${esc(x.x)}" aria-label="Qué comiste">${x.st==='calc'?'<p class="vz-n" role="status">Calculando calorías…</p>':x.st==='mal'?`<p class="vz-n mal">${esc(x.er)}</p>`:`<div class="vz-l">${x.L.map(q=>`<p><span>${esc(q.nombre)}<small>${q.g?nf(q.g,0)+' g · ':''}${nf(q.prot,0)} g de proteína</small></span><b>${q.kcal} kcal</b></p>`).join('')}</div>`}${x.st==='calc'?'':`<button type="button" class="tr-lk" data-vz="calc:${i}">Calcular de nuevo</button>`}`
+    :`<div class="vz-g">${C(i,'v',{pas:'Pasos',pes:'Kilos',cin:'Centímetros'}[x.t],x.v)}</div>`}</div>`).join('')}
+    <p class="vz-n mal" id="vz-er" role="status"></p><div class="vz-b"><button type="button" class="ag-pri" data-vz="ok"${vzI.some(x=>x.st==='calc')?' disabled':''}>Guardar todo</button><button type="button" class="pr-sec" data-vz="volver">Corregir el texto</button></div>`;
+}
+function vzGuardaCampos(){
+  $('vz-r').querySelectorAll('[data-vi]').forEach(e=>{const [i,k]=e.dataset.vi.split('.'),x=vzI[i];if(!x)return;const v=e.value;
+    if(k==='r'){const R=(v.match(/\d+/g)||[]).map(Number).filter(n=>n>0);x.r=R;}else if(e.type==='number')x[k]=v===''?null:Number(v);else if(k==='f'){if(v)x.f=v;}else x[k]=v;});
+}
+function vzMalo(){
+  for(const x of vzI){
+    if(x.t==='ent'){if(!x.r.length||x.r.some(r=>!(r>0&&r<=600)))return `Faltan las ${x.seg?'series':'repeticiones'} de ${x.ej.toLowerCase()}.`;if(!x.seg&&x.kg==null)return `Falta el peso de ${x.ej.toLowerCase()}. Si fue sin peso, poné 0.`;if(x.kg<0||x.kg>500)return `Revisá el peso de ${x.ej.toLowerCase()}.`;}
+    if(x.t==='car'&&!(x.min>0&&x.min<=600))return 'Faltan los minutos del cardio.';
+    if(x.t==='sue'&&!(x.h>=.5&&x.h<=16))return 'Revisá las horas de sueño.';
+    if(x.t==='sie'){if(!(x.m>=5&&x.m<=300))return 'Faltan los minutos de la siesta.';if(suMi(x.h)==null)return 'Falta a qué hora fue la siesta.';}
+    if(x.t==='com'&&!x.L.length)return 'Falta calcular la comida. Tocá «Calcular de nuevo» o quitala.';
+    if(x.t==='pes'&&!(x.v>=30&&x.v<=250))return 'Revisá el peso.';if(x.t==='cin'&&!(x.v>=40&&x.v<=200))return 'Revisá la cintura.';if(x.t==='pas'&&!(x.v>0&&x.v<=100000))return 'Revisá los pasos.';
+  }
+  return '';
+}
+function vzGuarda(){
+  vzGuardaCampos();const er=vzMalo();if(er){$('vz-er').textContent=er;return;}
+  const antes=JSON.stringify(D),hizo={};
+  vzI.forEach(x=>{
+    const f=x.f;hizo[x.t]=(hizo[x.t]||0)+1;
+    if(x.t==='ent')D.entrenos.push({f,ej:x.ej,kg:x.seg?Number(x.kg)||0:x.kg,reps:x.r,...(x.e?{esf:x.r.map(()=>x.e)}:{})});
+    else if(x.t==='car'){D.hiit=Array.isArray(D.hiit)?D.hiit:[];D.hiit.push({f,sem:null,tipo:x.tipo,n:null,min:x.min,kcal:null,fc:null,esf:null,nota:x.nota||'',fuente:'voz'});}
+    else if(x.t==='com'){const L=D.comidas[f]=D.comidas[f]||[];x.L.forEach(q=>L.push({n:q.nombre,g:q.g,kcal:q.kcal,prot:q.prot,carb:q.carb,fat:q.fat,fib:q.fib,hora:ahora()}));}
+    else if(x.t==='pas')D.reloj[f]={...(D.reloj[f]||{}),pasos:Math.round(x.v)};
+    else if(x.t==='sue'){const o={...(D.reloj[f]||{})};o.sueno=Math.round(x.h*100)/100;const cu=suMi(x.ini)!=null&&suMi(x.fin)!=null&&Math.abs(((suMi(x.fin)-suMi(x.ini)+1440)%1440)/60-x.h)<.2;if(cu)o.noche={ini:x.ini,fin:x.fin};else delete o.noche;D.reloj[f]=o;}
+    else if(x.t==='sie')D.reloj[f]={...(D.reloj[f]||{}),siestas:[...suSies(f),{h:x.h,m:Math.round(x.m)}].sort((p,q)=>p.h<q.h?-1:1)};
+    else{const k=x.t==='pes'?'peso':'cintura',r=D.registros.find(r=>r.fecha===f);if(r)r[k]=x.v;else D.registros.push({fecha:f,[k]:x.v});}
+  });
+  if(!guardar()){D=JSON.parse(antes);$('vz-er').textContent='No se guardó: el almacenamiento está lleno.';return;}
+  vzAntes=antes;vzV++;const N=vzI.map(x=>x.t==='ent'?x.ej:VZ_T[x.t]);vzI=[];$('vz-t').value='';$('vz-t').style.height='';refrescar();
+  $('ms-in').classList.add('rev');$('vz-r').hidden=false;$('vz-r').innerHTML=`<div class="vz-ok"><span aria-hidden="true">✓</span><b>Listo, ya quedó guardado</b><p>${esc([...new Set(N)].join(', '))}.</p></div><div class="vz-b"><button type="button" class="ag-pri" data-vz="fin">Cerrar</button><button type="button" class="pr-sec" data-vz="deshace">Deshacer</button></div>`;
+}
+const vzLimpia=()=>{vzV++;vzI=[];vzPinta();};
+$('vz-r').onclick=e=>{
+  const b=e.target.closest('[data-vz]');if(!b)return;e.stopPropagation();const [k,i,v]=b.dataset.vz.split(':');
+  if(k==='fin'){vzLimpia();msCierra();return;}
+  if(k==='deshace'){if(vzAntes){D=JSON.parse(vzAntes);vzAntes=null;guardar();refrescar();}vzLimpia();vzMsg($('vz-m'),'Deshecho. No quedó nada guardado.');return;}
+  if(k==='volver'){vzLimpia();$('vz-t').focus();return;}
+  if(k==='comida'){const x={t:'com',f:hoy(),x:vzI[0].x,st:'',L:[]};vzI=[x];vzComida(x);return;}
+  vzGuardaCampos();
+  if(k==='ok'){vzGuarda();return;}
+  if(k==='quita')vzI.splice(Number(i),1);
+  if(k==='esf'){const x=vzI[i];x.e=x.e===Number(v)?0:Number(v);}
+  if(k==='calc'){vzComida(vzI[i]);return;}
+  vzPinta();if(k==='esf'){const q=$('vz-r').querySelector(`[data-vz="esf:${i}:${v}"]`);if(q)q.focus({preventScroll:true});}
+};
+$('vz-r').addEventListener('change',e=>{if(e.target.type==='date'){vzGuardaCampos();vzPinta();}});
+$('vz-ir').onclick=()=>vzLee();
+$('vz-t').addEventListener('input',()=>{const t=$('vz-t');t.style.height='auto';t.style.height=Math.max(44,Math.min(190,t.scrollHeight))+'px';});
+$('ms').addEventListener('close',()=>{vzPara();if(!vzI.length)vzLimpia();});
 function refrescar(){
   pintarTuProgreso();pintarProgresoNuevo();pintarObjetivo();pintarPerfilOculto();pintarRecordatorios();
   pintarCalorias();pintarRegistros();pintarGaleria();pintarCintura();pintarDatosRes();
@@ -9078,6 +9288,25 @@ main:not(#_):not(#_):not(#_):not(#_):not(#_) .aj>.card{border-top:1px solid rgb(
 main:not(#_){padding-bottom:6px}@media (max-width:345px){.hero .brand-pill h1{font-size:18px}.hero .neo-logo{width:32px}.top-acc{gap:3px}}
 main:not(#_) #cr-card .ds::before,main:not(#_) #cr-card .ds::after{display:none}
 </style>
-</body>
+<style>
+/* ===================== DICTADO ===================== */
+.vz-c{position:relative}.vz-mic{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:rgb(90 130 255/.18);color:#A9C6FF;cursor:pointer;box-shadow:none}.vz-mic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.vz-mic.oye{background:#FF5C5C;color:#fff;animation:vzLate 1.400s ease-out infinite}@keyframes vzLate{0%{box-shadow:0 0 0 0 rgb(255 92 92/.55)}80%,100%{box-shadow:0 0 0 14px rgb(255 92 92/0)}}@media (prefers-reduced-motion:reduce){.vz-mic.oye{animation:none;box-shadow:0 0 0 5px rgb(255 92 92/.35)}}
+main:not(#_) .vz-area .ag-texto{padding-right:62px}main:not(#_) .vz-area .vz-mic{position:absolute;right:9px;bottom:14px;width:44px;height:44px;background-color:rgb(90 130 255/.22);border:0}main:not(#_) .vz-area .vz-mic.oye{background:#FF5C5C}
+#as-panel .as-form .vz-mic{width:40px;height:40px}
+.vz-pil{display:flex;align-items:flex-end;gap:6px;padding:6px 6px 6px 17px;border:1px solid rgb(120 140 255/.42);border-radius:29px;background:rgb(6 9 38/.75)}.vz-pil:focus-within{border-color:#6FA0FF}.vz-pil.oye{border-color:#FF7A7A}.vz-pil textarea{flex:1;min-width:0;height:44px;max-height:190px;padding:11px 0;border:0;background:none;color:#fff;-webkit-text-fill-color:#fff;font:500 16px/22px inherit;font-family:inherit;resize:none;outline:0;box-shadow:none;box-sizing:border-box}.vz-pil textarea::placeholder{color:#A9B6F2;-webkit-text-fill-color:#A9B6F2}
+#vz-ir{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#2B62F0;color:#fff;cursor:pointer}#vz-ir svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.vz-pil:has(textarea:placeholder-shown) #vz-ir{display:none}
+.vz-m{min-height:0;margin:8px 6px 0;font-size:13.500px;line-height:1.4;color:#C6D0FF}.vz-m:empty{margin:12px 0 0}.vz-m.err{color:#FFB4A0}.vz-m+#vz-r+.ms-f{margin-top:12px}
+#ms-in.rev>:not(#vz-r){display:none}#vz-r{display:grid;gap:11px}#vz-r[hidden]{display:none}.vz-p{margin:0 2px;font-size:15px;color:#D5DEFF}
+.vz-i{display:grid;gap:10px;padding:13px 14px;border:1px solid rgb(120 140 255/.2);border-radius:20px;background:rgb(255 255 255/.045)}.vz-h{display:flex;align-items:center;gap:9px;margin:0;color:#A9B6F2;font-size:13.500px}.vz-h b{flex:1;color:#fff;font-size:15px}.vz-h label{position:relative;padding:6px 12px;border-radius:99px;background:rgb(120 140 255/.18);color:#DCE4FF;font-weight:600}.vz-h i{font-style:normal}.vz-h input{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}.vz-h input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.vz-h button{width:40px;height:40px;margin:-6px -8px -6px 0;padding:0;border:0;background:none;color:#A9B6F2;cursor:pointer}.vz-h button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vz-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.700fr);gap:9px}.vz-g.tres{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}.vz-g:has(>:only-child){grid-template-columns:1fr}.vz-f span{display:block;margin:0 3px 4px;font-size:12.500px;color:#A9B6F2}.vz-i :is(select,.vz-f input,input[type=text]){width:100%;min-width:0;min-height:46px;padding:0 12px;border:1px solid rgb(120 140 255/.3);border-radius:14px;background:rgb(6 9 38/.6);color:#fff;font:600 16px inherit;font-family:inherit;box-sizing:border-box;color-scheme:dark}.vz-i option{color:#101833;background:#fff}.vz-f.duda input{border-color:#FFB454;background:rgb(255 180 84/.12)}
+.vz-e{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.vz-e button{min-height:42px;padding:0 4px;border:1px solid rgb(130 150 255/.3);border-radius:99px;background:none;color:#E6EBFF;font:600 13.500px inherit;font-family:inherit;cursor:pointer}.vz-e .on{color:#08122E}.vz-e .e1.on{background:#36E0A0}.vz-e .e2.on{background:#7DB8FF}.vz-e .e3.on{background:#FFA45C}
+.vz-l p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:7px 2px;font-size:14.500px;color:#E6EBFF}.vz-l p+p{border-top:1px solid rgb(120 140 255/.15)}.vz-l small{display:block;font-size:12.500px;color:#A9B6F2}.vz-l b{white-space:nowrap}.vz-n{margin:0 2px;font-size:14px;color:#C6D0FF}.vz-n.mal{color:#FFB4A0}.vz-n:empty{display:none}
+.vz-b{display:grid;gap:9px;position:sticky;bottom:-20px;padding:10px 0 4px;background:linear-gradient(transparent,#0E1440 22%)}.ms .vz-b button{min-height:52px;border-radius:99px;font:700 16px inherit;font-family:inherit;cursor:pointer}.ms .vz-b .ag-pri{border:0;background:linear-gradient(100deg,#0FA9FF,#2453FF 58%,#7A4DF5);color:#fff}.ms .vz-b .ag-pri:disabled{opacity:.5}.ms .vz-b .pr-sec{border:1px solid rgb(120 140 255/.4);background:none;color:#fff;font-weight:600;font-size:15px}
+.vz-ok{padding:12px 0 6px;text-align:center}.vz-ok span{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#36E0A0;color:#06251A;font-size:30px;font-weight:800}.vz-ok b{font-size:19px;color:#fff}.vz-ok p{margin:6px 0 0;color:#C6D0FF;font-size:14.500px}
+.vz-dlg h2{margin:0 0 10px}.vz-dlg p{margin:0 0 12px}.vz-dlg button{width:100%;margin-top:8px}
+.ms .vz-pil textarea#vz-t{min-height:0;height:44px;border-radius:0;margin:0}.ms .vz-b{grid-template-columns:1.250fr 1fr}.ms .vz-b:has(.pr-sec[data-vz=volver]) .pr-sec{padding:0 8px}
+.vz-g.tres{grid-template-columns:1fr 1fr}.vz-g.tres>:first-child{grid-column:1/-1}
+#vz-dlg{padding:22px 20px;border:1px solid rgb(120 140 255/.3);border-radius:26px;background:#0E1440;color:#fff;max-width:min(400px,calc(100vw - 32px));box-sizing:border-box}#vz-dlg::backdrop{background:rgb(3 5 22/.75)}#vz-dlg h2{font-size:20px;font-weight:800}#vz-dlg p{font-size:14.500px;line-height:1.5;color:#D5DEFF}#vz-dlg button{display:block;width:100%;min-height:50px;margin:9px 0 0;padding:0 14px;border:0;border-radius:99px;background:#2B62F0;color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer}#vz-dlg #vz-no{border:1px solid rgb(120 140 255/.4);background:none;font-weight:600;font-size:15px}
+</style></body>
 
 </html>

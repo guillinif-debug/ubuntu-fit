@@ -3,9 +3,13 @@ android {
   namespace "io.github.guillinifdebug.ubuntufit"
   compileSdk 35
   defaultConfig { applicationId "io.github.guillinifdebug.ubuntufit"; minSdk 23; targetSdk 35; versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int); versionName "1.0" }
-  // Prueba: se firma con una clave temporal y se instala aparte, con otro nombre.
-  // La versión definitiva va a usar una clave propia, que nunca se guarda en este repositorio.
-  buildTypes { release { signingConfig signingConfigs.debug; applicationIdSuffix ".prueba"; resValue "string", "app_name", "Ubuntu Fit (prueba)" } }
+  // Con la clave propia (secretos de GitHub) sale la versión definitiva; sin ella, una de prueba que se instala aparte.
+  def clave = System.getenv("APK_ARCHIVO")
+  signingConfigs { if (clave) { propia { storeFile file(clave); storeType "PKCS12"; storePassword System.getenv("APK_PASS"); keyAlias "ubuntufit"; keyPassword System.getenv("APK_PASS") } } }
+  buildTypes { release {
+    if (clave) { signingConfig signingConfigs.propia; resValue "string", "app_name", "Ubuntu Fit" }
+    else { signingConfig signingConfigs.debug; applicationIdSuffix ".prueba"; resValue "string", "app_name", "Ubuntu Fit (prueba)" }
+  } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }

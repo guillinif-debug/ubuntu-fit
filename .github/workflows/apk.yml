@@ -1,9 +1,6 @@
 name: APK
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["android/**", ".github/workflows/apk.yml"]
 permissions:
   contents: write
 jobs:
@@ -16,15 +13,26 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
-      - run: gradle -p android :app:assembleRelease --no-daemon
-      - name: Verificar y publicar
+      - name: Compilar y publicar
         env:
           GH_TOKEN: ${{ github.token }}
+          APK_CLAVE: ${{ secrets.APK_CLAVE }}
+          APK_PASS: ${{ secrets.APK_PASS }}
         run: |
-          APK=ubuntu-fit-prueba.apk
+          set -euo pipefail
+          TIPO=prueba; APK=ubuntu-fit-prueba.apk; EXTRA=--prerelease
+          if [ -n "$APK_CLAVE" ] && [ -n "$APK_PASS" ]; then
+            export APK_ARCHIVO="$RUNNER_TEMP/clave.p12"
+            printf %s "$APK_CLAVE" | tr -d '[:space:]' | base64 -d > "$APK_ARCHIVO"
+            APK_PASS=$(printf %s "$APK_PASS" | tr -d '[:space:]'); export APK_PASS
+            TIPO=v1; APK=ubuntu-fit.apk; EXTRA=--latest
+          fi
+          unset APK_CLAVE
+          gradle -p android :app:assembleRelease --no-daemon
+          rm -f "$RUNNER_TEMP/clave.p12"
           cp android/app/build/outputs/apk/release/app-release.apk $APK
           H=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
-          "$H/apksigner" verify --verbose $APK | head -5 > ver.txt
-          "$H/aapt" dump badging $APK | grep -E "^package|sdkVersion|targetSdk|^application-label:|uses-permission|launchable" > info.txt
-          { echo "Versión de prueba de Ubuntu Fit para Android. Está firmada con una clave temporal."; echo; echo '```'; cat ver.txt info.txt; sha256sum $APK; ls -l $APK; echo '```'; } > notas.md
-          gh release create "prueba-$GITHUB_RUN_NUMBER" $APK --prerelease --title "Ubuntu Fit, APK de prueba $GITHUB_RUN_NUMBER" --notes-file notas.md
+          "$H/apksigner" verify --print-certs $APK | grep -i "SHA-256" > ver.txt
+          "$H/aapt" dump badging $APK | grep -E "^package|targetSdk|^application-label:" > info.txt
+          { echo "Ubuntu Fit para Android ($TIPO)."; echo; echo '```'; cat ver.txt info.txt; sha256sum $APK; echo '```'; } > notas.md
+          gh release create "$TIPO-$GITHUB_RUN_NUMBER" $APK $EXTRA --title "Ubuntu Fit para Android $TIPO.$GITHUB_RUN_NUMBER" --notes-file notas.md

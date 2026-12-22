@@ -3239,7 +3239,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 00:42';
+const APP_VER='22/12 · 00:45';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -4149,7 +4149,7 @@ let prAct='pasos',prDia=null;
 const PR_A={pasos:['Pasos','#36E0A0',''],kcal:['Calorías','#FFB31A','kcal'],sueno:['Sueño','#A78BFF','h'],fc:['Pulso','#FF6B8A','lpm']};
 function pintarReloj(){
   const el=$('reloj'),keys=Object.keys(D.reloj).sort();
-  if(!keys.length){el.innerHTML='<p class="pr-vacio">Cargá los datos del reloj en Perfil › Registro para ver tu semana.</p>';return;}
+  if(!keys.length){el.innerHTML='<p class="pr-vacio">Cargá los datos del reloj en Registro para ver tu semana.</p>';return;}
   const [nom,c,u]=PR_A[prAct],h=hoy(),d=[6,5,4,3,2,1,0].map(i=>{const f=sumarDias(h,-i),v=(D.reloj[f]||{})[prAct];return {f,v:v!=null?Number(v):null};});
   const con=d.filter(x=>x.v!=null),V=v=>v==null?'–':(prAct==='sueno'?nf(v):miles(Math.round(v)))+(u?' '+u:''),mx=Math.max(1,...con.map(x=>x.v)),tot=con.reduce((a,x)=>a+x.v,0),pm=con.length?tot/con.length:null;
   let k=d.findIndex(x=>x.f===prDia);if(k<0){k=6;while(k>0&&d[k].v==null)k--;}
@@ -5510,7 +5510,7 @@ function pintarPlanComidas(){
     <div class="comida-grid">
       ${REPARTO.map(([n,f])=>`<div class="comida"><span class="com-ico">${EMO[n]||'🍽️'}</span><div><b>${n}</b>${m.kcal?`<span class="kc">${Math.round(m.kcal*f)} kcal</span>`:''}<span class="mut">${mn[n]}</span></div></div>`).join('')}
     </div>
-    <div class="tip"><span>💡</span><p>${m.kcal?'Ajustá las porciones con la foto del plato y la balanza. Si el peso no cambia en 3 semanas, subí o bajá unas 100 kcal.':'Completá edad y altura en Perfil para calcular calorías y carbohidratos.'}</p></div>`;
+    <div class="tip"><span>💡</span><p>${m.kcal?'Ajustá las porciones con la foto del plato y la balanza. Si el peso no cambia en 3 semanas, subí o bajá unas 100 kcal.':'Completá edad y altura en Inicio (tocá el lápiz) para calcular calorías y carbohidratos.'}</p></div>`;
 }
 
 

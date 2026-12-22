@@ -2314,32 +2314,21 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       <div class="ios-msg" id="msg-an"></div>
     </div>
     </div>
-    <div id="an-resumen" hidden>
-      <section class="rg-card rs-card">
-        <div class="rs-head">
-          <div>
-            <h3 class="rs-titulo">Resumen de mediciones</h3>
-            <div class="rs-eyebrow"><span id="rs-objetivo"></span><span class="rs-sep">•</span><span class="rs-estado" id="rs-estado"></span></div>
-          </div>
-        </div>
-        <div class="rs-metricas" id="rs-metricas"></div>
-      </section>
-    </div>
-    <div hidden><div class="rs-tw"><table class="rs-tabla"><thead><tr><th>Fecha</th><th class="n">Peso</th><th class="n">Grasa</th><th class="n">Visceral</th><th class="n">Cambio</th></tr></thead><tbody id="rs-filas"></tbody></table></div><div id="an-vacio"></div></div>
+    <div class="neo pr-h ul" id="an-resumen" hidden></div>
+    <div hidden id="an-vacio"></div>
     <div class="card le-hist"><h2>Historial</h2>
-  <div class="ios-group"><div class="tw" id="lista-registros"></div></div>
+  <div id="lista-registros"></div>
     </div>
   </div>
 
-  <div class="cm-panel" id="cm-medidas" hidden>
-    <div class="card"><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 15.200 15.200 2.500l6.300 6.300L8.800 21.500zm4.200-1.400 1.900 1.900 1-1-1.900-1.900zm3-3 2.900 2.900 1-1-2.900-2.900zm3-3 1.900 1.900 1-1-1.900-1.900z" fill-rule="evenodd"/></svg></span><div><h2>Cintura</h2><p>Medila a la altura del ombligo, sin apretar</p></div></div>
-    <div class="ios-group">
-      <div class="ios-row"><label for="me-fecha">Fecha</label><input id="me-fecha" type="date"></div>
-      <div class="ios-row"><label for="me-cintura">Cintura (cm)</label><input id="me-cintura" type="number" step="0.1" placeholder="sin cargar"></div>
-    </div>
-    <p class="ios-foot">Se guardan en la fecha que elijas, sin cambiar el resto de la medición.</p>
-    <button class="ios-btn" id="me-guardar">Guardar medidas</button>
-    <div class="ios-msg" id="msg-me"></div></div>
+  <div class="cm-panel" id="cm-medidas" role="tabpanel" aria-labelledby="rgt-medidas" hidden>
+    <div class="neo pr-h"><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 15.200 15.200 2.500l6.300 6.300L8.800 21.500zm4.200-1.400 1.900 1.900 1-1-1.900-1.900zm3-3 2.900 2.900 1-1-2.900-2.900zm3-3 1.900 1.900 1-1-1.900-1.900z" fill-rule="evenodd"/></svg></span><div><h2>Tu cintura</h2><p>A la altura del ombligo, sin apretar</p></div></div>
+      <div class="ci"><button type="button" data-ci="-0.5" aria-label="Restar medio centímetro">−</button><label><input id="me-cintura" type="number" inputmode="decimal" step="0.1" min="40" max="200" placeholder="–" aria-label="Cintura en centímetros"><span>cm</span></label><button type="button" data-ci="0.5" aria-label="Sumar medio centímetro">+</button></div>
+      <div class="ci-r"><input id="me-regla" type="range" min="55" max="135" step="0.5" value="85" aria-label="Regla de cintura"></div>
+      <label class="fe"><span>Día</span><input id="me-fecha" type="date"></label>
+      <button class="ag-pri" id="me-guardar" type="button">Guardar cintura</button>
+      <div class="ios-msg le-msg" id="msg-me" role="status"></div></div>
+    <div class="neo pr-h" id="ci-evo" hidden><p class="ul-f"><b>Cómo viene tu cintura</b><span id="ci-txt"></span></p><div class="pr-g" id="ci-graf"></div></div>
   </div>
 
   <div class="cm-panel" id="cm-reloj" hidden>
@@ -2355,17 +2344,11 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       <div class="ios-msg le-msg" id="msg-rm" role="status"></div>
       <div class="le-pie"><span class="le-priv" hidden>🔒 Las capturas se leen en tu celular y no se envían a nadie.</span></div>
     </div>
-    <section class="rg-card rl-card">
-      <div class="seg rl-per" id="rl-per">
-        <button class="on" data-per="dia" type="button">Diaria</button>
-        <button data-per="sem" type="button">Semanal</button>
-        <button data-per="mes" type="button">Mensual</button>
-      </div>
-      <div class="rl-campos rl-campos-1">
-        <div class="rl-campo"><label for="rl-per-sel">Período</label><select id="rl-per-sel" aria-label="Período"></select></div>
-      </div>
+    <div class="neo pr-h">
+      <div class="ag-tabs3" id="rl-per" role="group" aria-label="Período"><button class="on" data-per="dia" type="button">Día</button><button data-per="sem" type="button">Semana</button><button data-per="mes" type="button">Mes</button></div>
+      <div class="rl-nav"><button type="button" id="rl-ant" aria-label="Período anterior"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5l-7 7 7 7"/></svg></button><select id="rl-per-sel" aria-label="Período"></select><button type="button" id="rl-sig" aria-label="Período siguiente"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5l7 7-7 7"/></svg></button></div>
       <div id="rl-per-cont"></div>
-    </section>
+    </div>
     <section class="rg-card rl-card">
       <div id="rm-resumen"></div>
     </section>
@@ -2400,30 +2383,19 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
     </details>
   </div>
 
-  <div class="cm-panel" id="cm-fotos" hidden>
-  <section class="fotos-card">
-    <div class="ft-hero" aria-hidden="true"><svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ftg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d6bff"/><stop offset="1" stop-color="#1fc2c9"/></linearGradient><radialGradient id="ftr" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="640" height="200" fill="url(#ftg)"/><rect width="640" height="200" fill="url(#ftr)"/><g fill="#ffffff" fill-opacity=".5"><circle cx="190" cy="66" r="22"/><path d="M158 104 Q190 88 222 104 L234 172 L146 172 Z"/></g><g fill="#ffffff"><circle cx="450" cy="66" r="22"/><path d="M414 104 Q450 88 486 104 L498 172 L402 172 Z"/></g><path d="M292 122 H348" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M336 108 L356 122 L336 136" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="190" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff" fill-opacity=".9" letter-spacing="2">ANTES</text><text x="450" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#ffffff" fill-opacity=".9" letter-spacing="2">DESPUÉS</text><rect x="578" y="22" width="40" height="28" rx="7" fill="#ffffff" fill-opacity=".9"/><circle cx="598" cy="36" r="7" fill="#6d6bff"/></svg></div>
-    <div class="fotos-head">
-      <h3>Fotos de progreso</h3>
-      <p>Sacalas de frente y con la misma luz para ver tu evolución.</p>
-    </div>
-    <div class="fotos-campos">
-      <label class="ft-campo" for="ft-fecha"><span>Fecha</span><input id="ft-fecha" type="date"></label>
-      <label class="ft-campo" for="ft-nota"><span>Nota</span><input id="ft-nota" placeholder="Frente, mañana"></label>
-    </div>
-    <label class="ft-drop" for="ft-files">
-      <span class="ft-drop-ico" aria-hidden="true">📷</span>
-      <b>Elegir fotos</b>
-      <small>Hasta 10 a la vez</small>
-    </label>
-    <input id="ft-files" class="oculto" type="file" accept="image/*" multiple>
-    <button class="ios-btn" id="ft-guardar">Subir fotos</button>
-    <div class="ios-msg" id="msg-fotos"></div>
-    <p class="ft-nota-pie">Se guardan comprimidas en este navegador y no entran en la copia de seguridad.</p>
-    <div id="ft-grid"></div>
-  </section>
+  <div class="cm-panel" id="cm-fotos" role="tabpanel" aria-labelledby="rgt-fotos" hidden>
+    <div class="neo pr-h"><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.500 4.500h7l1.500 2.200h2.500A2.500 2.500 0 0 1 22 9.200v8.300a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500V9.200a2.500 2.500 0 0 1 2.500-2.500H7zM12 9a4.200 4.200 0 1 0 0 8.400A4.200 4.200 0 0 0 12 9z"/></svg></span><div><h2>Fotos de progreso</h2><p>De frente y con la misma luz</p></div></div>
+      <label class="ag-pri" for="ft-files"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 4h15A2.500 2.500 0 0 1 22 6.500v11a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500v-11A2.500 2.500 0 0 1 4.500 4zM8 7.500a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600zM4.500 17.200h15l-5-6.500-3.600 4.300-2-2z"/></svg>Elegir fotos</label><input id="ft-files" class="oculto" type="file" accept="image/*" multiple>
+      <div id="ft-listo" hidden><div class="ft-pre" id="ft-pre"></div>
+        <div class="fe2"><label class="fe"><span>Día</span><input id="ft-fecha" type="date"></label><label class="fe"><span>Nota</span><input id="ft-nota" maxlength="80" placeholder="Opcional"></label></div>
+        <div class="le-acc"><button class="ag-pri" id="ft-guardar" type="button">Guardar fotos</button><button type="button" class="pr-sec" id="ft-no">Cancelar</button></div></div>
+      <p class="da-n" id="ft-vac">Con dos o más fotos vas a poder deslizar para comparar el antes y el después.</p>
+      <div class="ios-msg le-msg" id="msg-fotos" role="status"></div></div>
+    <div class="neo pr-h" id="ft-comp" hidden><p class="ul-f"><b>Antes y después</b><span id="ft-ctxt"></span></p>
+      <div class="co" id="co"><img id="co-b" alt=""><div class="co-a"><img id="co-a" alt=""></div><i aria-hidden="true"></i><input type="range" id="co-r" min="0" max="100" value="50" aria-label="Deslizá para comparar antes y después"></div>
+      <div class="fe2"><label class="fe"><span>Antes</span><select id="co-sa"></select></label><label class="fe"><span>Después</span><select id="co-sb"></select></label></div></div>
+    <div class="card" id="ft-gal"><h2>Tu galería</h2><div id="ft-grid"></div></div>
   </div>
-
 </section>
 
 <section id="v-progreso" class="vista">
@@ -2612,49 +2584,41 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </section>
 
 <section id="v-datos" class="vista">
-  <div class="card bk-card" id="inst-card" hidden>
-    <h2>Instalar la app</h2>
-    <p class="bk-txt">Ubuntu Fit queda con su ícono en tu celular, a pantalla completa, y abre aunque no tengas internet.</p>
-    <div class="fila bk-fila"><button class="pri" id="inst-btn" type="button">Instalar Ubuntu Fit</button></div>
-  </div>
-  <div class="card bk-card" id="cu-card" hidden>
-    <h2><svg class="bk-ico bk-ico-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Tu cuenta</h2>
+  <div class="neo pr-h" id="inst-card" hidden><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 1.500h9A2.500 2.500 0 0 1 19 4v16a2.500 2.500 0 0 1-2.500 2.500h-9A2.500 2.500 0 0 1 5 20V4a2.500 2.500 0 0 1 2.500-2.500zM11 6v5.700L9.200 10l-1.400 1.400 4.200 4.200 4.200-4.200L14.800 10 13 11.700V6z"/></svg></span><div><h2>Instalar la app</h2><p>A pantalla completa y también sin internet</p></div></div><button class="ag-pri" id="inst-btn" type="button">Instalar Ubuntu Fit</button></div>
+  <div class="neo pr-h" id="cu-card" hidden><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.400" r="4.600"/><path d="M3.600 20c.5-4.200 3.900-6.600 8.400-6.600s7.900 2.400 8.400 6.600c.1.600-.4 1-1 1H4.600c-.600 0-1.100-.400-1-1z"/></svg></span><div><h2>Tu cuenta</h2><p>Tus datos y fotos en todos tus dispositivos</p></div></div>
     <div id="cu-login">
-      <p class="bk-txt">Entrá para tener los mismos datos y fotos en todos tus dispositivos. Solo vos podés verlos.</p>
-      <form id="cu-form" class="cu-form">
+      
+      <button class="ag-pri" id="cu-google" type="button">Entrar con Google</button>
+      <details class="da-m"><summary>Entrar con correo</summary><form id="cu-form" class="cu-form">
         <label for="cu-mail">Correo</label><input id="cu-mail" type="email" autocomplete="email" required>
         <label for="cu-pass">Contraseña</label><input id="cu-pass" type="password" autocomplete="current-password" minlength="8" required>
-        <div class="fila bk-fila"><button class="pri" id="cu-entrar" type="submit">Entrar</button><button class="sec bk-b" id="cu-crear" type="button">Crear cuenta</button><button class="sec bk-b" id="cu-google" type="button">Entrar con Google</button></div>
+        <div class="da-b"><button class="pr-sec" id="cu-entrar" type="submit">Entrar</button><button class="pr-sec" id="cu-crear" type="button">Crear cuenta</button></div>
         <button class="cu-link" id="cu-olvide" type="button">Olvidé mi contraseña</button>
-      </form>
+      </form></details>
     </div>
     <div id="cu-sesion" hidden>
-      <p class="bk-txt">Sesión iniciada como <b id="cu-quien"></b>. Tus datos se guardan solos en tu cuenta.</p>
-      <form id="cu-nueva" class="cu-form" hidden><label for="cu-pass2">Contraseña nueva</label><input id="cu-pass2" type="password" autocomplete="new-password" minlength="8" required><div class="fila bk-fila"><button class="pri" type="submit">Cambiar contraseña</button></div></form>
-      <div class="fila bk-fila"><button class="sec bk-b" id="cu-ahora" type="button">Sincronizar ahora</button><button class="sec bk-b" id="cu-salir" type="button">Cerrar sesión</button></div>
-      <button class="cu-link cu-peligro" id="cu-eliminar" type="button">Eliminar mi cuenta</button>
+      <div class="da-u"><span id="cu-ini" aria-hidden="true"></span><div><b id="cu-quien"></b><small>Se guarda solo en tu cuenta</small></div></div>
+      <form id="cu-nueva" class="cu-form" hidden><label for="cu-pass2">Contraseña nueva</label><input id="cu-pass2" type="password" autocomplete="new-password" minlength="8" required><button class="ag-pri" type="submit">Cambiar contraseña</button></form>
+      <div class="da-b"><button class="ag-pri" id="cu-ahora" type="button">Sincronizar</button><button class="pr-sec" id="cu-salir" type="button">Cerrar sesión</button></div>
     </div>
     <p class="cu-estado" id="cu-estado" role="status"></p>
   </div>
-  <div class="card bk-card">
-    <h2><svg class="bk-ico bk-ico-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="11" cy="5" rx="7" ry="3"/><path d="M4 5v6c0 1.7 3.1 3 7 3"/><path d="M4 11v6c0 1.7 3.1 3 7 3"/><path d="M18 5v3"/><path d="M21 14a4.5 4.5 0 1 1-1.3-3.2"/><path d="M21 9.5v2.3h-2.3"/></svg>Copia de seguridad</h2>
-    <p class="bk-txt">Tus datos viven en este navegador. Generá una copia de vez en cuando y guardala. Para restaurarla, pegá el texto abajo y tocá Importar. La copia no incluye las fotos de progreso.</p>
-    <div class="bk-area">
-      <textarea id="d-texto" placeholder="El texto de la copia de seguridad aparecerá aquí al generarlo, o pegá tu código para restaurar..." aria-label="Texto de la copia de seguridad"></textarea>
-      <button type="button" class="bk-copy" aria-label="Copiar texto" onclick="document.getElementById('btn-copiar').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
-    </div>
-    <div class="fila bk-fila">
-      <button class="sec bk-b bk-b-main" id="btn-exportar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Generar copia</button>
-      <button class="sec bk-b" id="btn-copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar</button>
-      <button class="sec bk-b" id="btn-importar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Importar lo pegado</button>
-      <span class="msg" id="msg-datos"></span>
-    </div>
+  <div class="neo pr-h"><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.200l8 3v6.300c0 4.800-3.200 8.600-8 10.300-4.800-1.700-8-5.500-8-10.300V5.200zm4.500 6.500a1.100 1.100 0 0 0-1.600 0l-3.900 4-1.800-1.800a1.100 1.100 0 1 0-1.600 1.600l2.600 2.600c.4.400 1.100.4 1.600 0l4.700-4.800a1.100 1.100 0 0 0 0-1.600z"/></svg></span><div><h2>Copia de seguridad</h2><p>Guardala por si cambiás de celular</p></div></div>
+    <div class="da-r" id="da-r"></div>
+    <div class="da-b"><button class="ag-pri" id="da-bajar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.800 3h2.400v9.200l3-3 1.700 1.700L12 16.800l-5.900-5.900 1.700-1.700 3 3zM4 18.600h16V21H4z"/></svg>Guardar copia</button><label class="pr-sec" for="da-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.800 16.800h2.400V7.600l3 3 1.700-1.700L12 3 6.100 8.900l1.700 1.700 3-3zM4 18.600h16V21H4z"/></svg>Restaurar</label></div>
+    <input id="da-file" class="oculto" type="file" accept=".json,.txt,application/json,text/plain">
+    <div id="da-conf" hidden><p id="da-ctxt"></p><div class="le-acc"><button class="ag-pri" id="da-si" type="button">Reemplazar</button><button class="pr-sec" id="da-no" type="button">Cancelar</button></div></div>
+    <p class="ios-msg le-msg" id="msg-datos" role="status"></p>
+    <details class="da-m"><summary>Usar la copia como texto</summary>
+      <textarea id="d-texto" class="ag-texto" rows="4" placeholder="Acá aparece tu copia, o pegá una para restaurarla" aria-label="Texto de la copia de seguridad"></textarea>
+      <div class="da-b tres"><button class="pr-sec" id="btn-exportar" type="button">Generar</button><button class="pr-sec" id="btn-copiar" type="button">Copiar</button><button class="pr-sec" id="btn-importar" type="button">Restaurar</button></div></details>
+    <p class="da-n">La copia no incluye las fotos de progreso.</p>
   </div>
-  <div class="card bk-card">
-    <h2><svg class="bk-ico bk-ico-rojo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Borrar datos</h2>
-    <p class="bk-txt">Elimina el perfil, los registros, las series, las comidas, los datos del reloj y las fotos de este navegador.</p>
-    <div class="fila"><button class="peligro bk-borrar" id="btn-borrar">Borrar todos los datos</button></div>
-  </div>
+  <details class="card le-det da-z"><summary>Borrar datos</summary>
+    <p>Borra de este celular el perfil, las mediciones, las series, las comidas, el reloj y las fotos.</p>
+    <button class="da-del" id="btn-borrar" type="button">Borrar todos los datos</button>
+    <button class="cu-link cu-peligro" id="cu-eliminar" type="button" hidden>Eliminar mi cuenta</button>
+  </details>
   <p class="ver-num" id="ver-num"></p>
 </section>
 
@@ -3120,7 +3084,8 @@ const cuVolver=()=>location.href.split('#')[0].split('?')[0];
 function cuPintar(recuperar){
   $('cu-login').hidden=!!sbUser;$('cu-sesion').hidden=!sbUser;
   if(recuperar!==undefined)$('cu-nueva').hidden=!recuperar;
-  if(sbUser)$('cu-quien').textContent=sbUser.email||'tu cuenta';
+  $('cu-eliminar').hidden=!sbUser;
+  if(sbUser){$('cu-quien').textContent=sbUser.email||'Tu cuenta';$('cu-ini').textContent=(sbUser.email||'?').charAt(0).toUpperCase();}
 }
 async function cuEntrar(crear){
   const mail=$('cu-mail').value.trim(),pass=$('cu-pass').value;
@@ -3274,7 +3239,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 00:20';
+const APP_VER='22/12 · 00:34';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -3948,17 +3913,37 @@ $('ft-guardar').onclick=async()=>{
       ok++;
     }catch(e){fallos++;}
   }
-  if(ok){$('ft-files').value='';$('ft-nota').value='';msg('msg-fotos',`${ok} ${ok===1?'foto guardada':'fotos guardadas'}.`);}
+  if(ok){$('ft-files').value='';$('ft-nota').value='';ftPrevia();msg('msg-fotos','Listo: '+`${ok} ${ok===1?'foto guardada':'fotos guardadas'}.`);}
   else if(fallos)msg('msg-fotos','No pude procesar esas imágenes. Probá con JPG o PNG.',true);
   refrescar();
 };
+function pintarCompara(){
+  const L=D.fotos.map((x,i)=>({x,i})).filter(o=>o.x.src).sort((a,b)=>a.x.f<b.x.f?-1:a.x.f>b.x.f?1:0),c=$('ft-comp');c.hidden=L.length<2;$('ft-vac').hidden=!c.hidden;if(c.hidden)return;
+  const op=L.map(o=>`<option value="${o.i}">${fmt(o.x.f)}${o.x.nota?' · '+esc(o.x.nota):''}</option>`).join(''),A=$('co-sa'),B=$('co-sb'),va=A.value,vb=B.value,hay=v=>L.some(o=>String(o.i)===v);
+  A.innerHTML=B.innerHTML=op;A.value=hay(va)?va:L[0].i;B.value=hay(vb)&&vb!==A.value?vb:L[L.length-1].i;pintarCo();
+}
+function pintarCo(){
+  const a=D.fotos[Number($('co-sa').value)],b=D.fotos[Number($('co-sb').value)];if(!a||!b)return;
+  $('co-a').src=a.src;$('co-b').src=b.src;$('co-a').alt='Antes, '+fmt(a.f);$('co-b').alt='Después, '+fmt(b.f);
+  const d=Math.round(difDias(a.f,b.f)),p=f=>{const r=D.registros.filter(x=>x.peso!=null&&x.fecha<=f).sort((x,y)=>x.fecha<y.fecha?1:-1)[0];return r?r.peso:null;},x=p(a.f),y=p(b.f);
+  $('ft-ctxt').textContent=`${Math.abs(d)} ${Math.abs(d)===1?'día':'días'}${x!=null&&y!=null&&Math.abs(y-x)>=.05?` · ${y>x?'+':'−'}${nf(Math.abs(y-x))} kg`:''}`;
+}
+$('co-sa').onchange=$('co-sb').onchange=pintarCo;
+$('co-r').oninput=()=>$('co').style.setProperty('--p',$('co-r').value+'%');
+let ftUrls=[];
+function ftPrevia(){
+  ftUrls.forEach(u=>URL.revokeObjectURL(u));const f=[...$('ft-files').files].slice(0,10);ftUrls=f.map(x=>URL.createObjectURL(x));
+  $('ft-listo').hidden=!f.length;$('ft-pre').innerHTML=ftUrls.map(u=>`<img src="${u}" alt="">`).join('');if(f.length)msg('msg-fotos',$('ft-files').files.length>10?'Se guardan las primeras 10.':'');
+}
+$('ft-files').onchange=ftPrevia;$('ft-no').onclick=()=>{$('ft-files').value='';ftPrevia();msg('msg-fotos','');};
 function pintarGaleria(){
   const el=$('ft-grid');
-  if(!D.fotos.length){el.innerHTML='<p class="vacio">Todavía no subiste fotos de progreso.</p>';return;}
+  $('ft-gal').hidden=!D.fotos.length;pintarCompara();
+  if(!D.fotos.length){el.innerHTML='';return;}
   const orden=D.fotos.map((x,i)=>({x,i})).sort((a,b)=>a.x.f<b.x.f?1:a.x.f>b.x.f?-1:0);
   el.innerHTML=`<div class="ft-galeria">${orden.map(({x,i})=>`<figure class="ft-item"><button class="ft-ver" data-ver="${i}" aria-label="Ver foto del ${fmt(x.f)}"><img src="${x.src}" alt="Foto de progreso del ${fmt(x.f)}" loading="lazy"></button><figcaption><b>${fmt(x.f)}</b>${x.nota?`<span>${esc(x.nota)}</span>`:''}</figcaption><button class="ft-borrar" data-foto="${i}" aria-label="Borrar foto del ${fmt(x.f)}">×</button></figure>`).join('')}</div>`;
   el.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verFoto(D.fotos[Number(b.dataset.ver)]));
-  el.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>{D.fotos.splice(Number(b.dataset.foto),1);guardar();refrescar();});
+  el.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('seg')){b.classList.add('seg');b.textContent='¿Borrar?';setTimeout(()=>{if(b.isConnected){b.classList.remove('seg');b.textContent='×';}},4000);return;}D.fotos.splice(Number(b.dataset.foto),1);guardar();refrescar();});
 }
 function verFoto(x){
   if(!x)return;
@@ -3969,19 +3954,23 @@ function verFoto(x){
   document.body.appendChild(o);
 }
 
+let hiAb=null,hiTodo=false,hiBorra=null;
 function pintarRegistros(){
-  const r=regs(),el=$('lista-registros');
-  if(!r.length){el.innerHTML='<p class="vacio">Sin registros todavía.</p>';return;}
-  let h='<table class="tabla"><tr><th>Fecha</th><th>Peso</th><th>Cambio</th><th>Grasa</th><th>Músculo</th><th>Visceral</th><th>Cintura</th><th>Pasos</th><th></th></tr>';
-  for(let i=r.length-1;i>=0;i--){
-    const p=r[i],prev=i>0?r[i-1]:null,d=prev?p.peso-prev.peso:null;
-    h+=`<tr><td>${fmt(p.fecha)}</td><td>${nf(p.peso)} kg</td><td>${d===null?'–':(d>0?'+':'')+nf(d)}</td><td>${p.grasa!=null?nf(p.grasa)+' %':'–'}</td><td>${p.musculo!=null?nf(p.musculo)+' kg':'–'}</td><td>${p.visceral!=null?p.visceral:'–'}</td><td>${p.cintura!=null?nf(p.cintura)+' cm':'–'}</td><td>${p.pasos!=null?p.pasos:'–'}</td><td><button class="peligro" data-borrar="${p.fecha}">Borrar</button></td></tr>`;
-  }
-  el.innerHTML=h+'</table>';
-  el.querySelectorAll('[data-borrar]').forEach(b=>b.onclick=()=>{
-    D.registros=D.registros.filter(x=>x.fecha!==b.dataset.borrar);guardar();refrescar();
-  });
+  const r=regs().slice().reverse(),el=$('lista-registros');
+  if(!r.length){el.innerHTML='<p class="hi-vac">Todavía no hay mediciones. Subí la primera arriba.</p>';return;}
+  const v=hiTodo?r:r.slice(0,6),val=(k,x)=>k==='pasos'?miles(x):nf(x,Number.isInteger(Number(x))?0:(k==='icc'?2:1));
+  el.innerHTML=`<div class="hi">${v.map((p,i)=>{const a=r[i+1],d=a?p.peso-a.peso:null,ab=hiAb===p.fecha,c=d==null||Math.abs(d)<.05?'':estado('peso',d);
+    const ks=Object.keys(BL_CAMPOS).filter(k=>k!=='peso'&&p[k]!=null&&p[k]!=='');
+    return `<div class="hi-i${ab?' ab':''}"><button type="button" class="hi-b" data-hi="${p.fecha}" aria-expanded="${ab}"><span class="hi-d"><b>${p.fecha.slice(8)}</b><small>${mesCorto(p.fecha)}</small></span><span class="hi-t"><b>${nf(p.peso)} kg</b><small>${[p.grasa!=null?`Grasa ${nf(p.grasa)} %`:'',p.musculo!=null?`Músculo ${nf(p.musculo)} kg`:'',p.cintura!=null&&p.grasa==null?`Cintura ${nf(p.cintura)} cm`:''].filter(Boolean).join(' · ')||'Solo peso'}</small></span><em class="${c}">${d==null?'Inicio':Math.abs(d)<.05?'=':(d>0?'+':'−')+nf(Math.abs(d))}</em></button>
+      ${ab?`<div class="hi-x">${ks.length?`<dl>${ks.map(k=>`<div><dt>${BL_CAMPOS[k]}</dt><dd>${val(k,p[k])}</dd></div>`).join('')}</dl>`:''}${p.notas?`<p>${esc(p.notas)}</p>`:''}<div class="hi-a"><button type="button" data-ed="${p.fecha}">Editar</button><button type="button" class="pel" data-bo="${p.fecha}">${hiBorra===p.fecha?'Tocá otra vez para borrar':'Borrar'}</button></div></div>`:''}</div>`;}).join('')}</div>${r.length>6?`<button type="button" class="hi-mas" data-mas>${hiTodo?'Ver menos':`Ver las ${r.length} mediciones`}</button>`:''}`;
 }
+$('lista-registros').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.hi){hiAb=hiAb===x.hi?null:x.hi;hiBorra=null;pintarRegistros();const n=$('lista-registros').querySelector(`[data-hi="${x.hi}"]`);if(n)n.focus({preventScroll:true});}
+  else if('mas' in x){hiTodo=!hiTodo;pintarRegistros();}
+  else if(x.ed){const p=D.registros.find(q=>q.fecha===x.ed);if(!p)return;const v={};Object.keys(BL_CAMPOS).forEach(k=>{if(k!=='pasos'&&k!=='cintura'&&p[k]!=null&&p[k]!=='')v[k]=p[k];});pintarAnalisis(v,p.fecha);$('an-tit').textContent='Editar medición';$('an-sub').textContent='Cambiá lo que haga falta y guardá.';$('an-notas').value=p.notas||'';$('bl-card').scrollIntoView({block:'start'});}
+  else if(x.bo){if(hiBorra!==x.bo){hiBorra=x.bo;pintarRegistros();return;}hiBorra=hiAb=null;D.registros=D.registros.filter(q=>q.fecha!==x.bo);guardar();refrescar();msg('msg-bl','Medición borrada.');}
+};
 
 function pintarCalorias(){
   const el=$('resumen-calorias'),b=tmb();
@@ -4215,39 +4204,39 @@ function rvTarjetas(s,a){
   if(a.rai)T.push(card('⭐','RAI',`<div class="rv-v">${nf(a.rai.v)}${chip(a.rai.g)}</div>`));
   return T.join('');
 }
+const RL_IC={pasos:'<path d="M8.300 2.500c2 0 3.200 2 3.200 4.500 0 1.700-.6 2.700-.6 4H6.200c0-1.300-1.200-2.600-1.200-4.600 0-2.300 1.400-3.900 3.300-3.900zM6.300 12.500h4.500c0 1.900-.8 3-2.200 3s-2.300-1.100-2.300-3zM15.800 6.500c1.900 0 3.200 1.600 3.200 3.900 0 2-1.200 3.300-1.200 4.600h-4.700c0-1.300-.6-2.300-.6-4 0-2.500 1.300-4.500 3.300-4.500zM13.200 16.500h4.500c0 1.900-.9 3-2.300 3s-2.200-1.100-2.200-3z"/>',kcal:'<path d="M12.500 2c.5 3.500 5.500 5.300 5.500 11a6 6 0 0 1-12 0c0-2.500 1.200-4.200 2.500-5.500.1 1.700.7 2.700 1.700 3.200C9.600 7.300 10.500 4 12.500 2z"/>',sueno:'<path d="M20.500 14.200A8.500 8.500 0 0 1 9.800 3.500a8.500 8.500 0 1 0 10.700 10.700z"/>',fc:'<path d="M12 20.500S3 15.300 3 8.900A4.900 4.900 0 0 1 12 6.200a4.900 4.900 0 0 1 9 2.700c0 6.400-9 11.600-9 11.600z"/>'};
+const RL_N={pasos:['Pasos','#36E0A0'],kcal:['Calorías','#FF9F45'],sueno:['Sueño','#A78BFF'],fc:['Pulso','#FF6B8A']};
+const rlCaj=(L,pre)=>`<div class="rl-c">${L.map(([k,v,u])=>`<div class="${v==null?'no':''}" style="--c:${RL_N[k][1]}"><span><svg viewBox="0 0 24 24" aria-hidden="true">${RL_IC[k]}</svg>${RL_N[k][0]}${pre&&v!=null?` ${pre}`:''}</span><b>${v==null?'Sin dato':v}${v!=null&&u?`<i>${u}</i>`:''}</b></div>`).join('')}</div>`;
 function relojDia(f){
   const x=(D.reloj&&D.reloj[f])||{},r0=v=>v!=null?Math.round(v):'–';
-  const tiles=`<div class="tiles">
-    <div class="tile"><div class="k">Pasos</div><div class="v">${r0(x.pasos)}</div></div>
-    <div class="tile"><div class="k">Calorías (movimientos)</div><div class="v">${x.kcal!=null?r0(x.kcal)+' kcal':'–'}</div></div>
-    <div class="tile"><div class="k">FC promedio</div><div class="v">${x.fc!=null?r0(x.fc)+' ppm':'–'}</div></div>
-    <div class="tile"><div class="k">Sueño</div><div class="v">${x.sueno!=null?nf(x.sueno)+' h':'–'}</div></div>
-  </div>`;
+  const ho=x.sueno!=null?Math.floor(x.sueno+1e-6):0,mi=x.sueno!=null?Math.round((x.sueno-ho)*60):0;
+  const tiles=rlCaj([['pasos',x.pasos!=null?miles(Math.round(x.pasos)):null,''],['kcal',x.kcal!=null?miles(Math.round(x.kcal)):null,'kcal'],['sueno',x.sueno!=null?`${ho} h${mi?` ${mi}`:''}`:null,mi?'min':''],['fc',x.fc!=null?r0(x.fc):null,'lpm']]);
   const sal=rvParsearSalud(x.salud),ana=rvParsearAnalisis(x.analisis);
   const hayGraf=Object.keys(sal).length||Object.keys(ana).length;
   const notas=[['Resumen de salud',x.salud],['Análisis del reloj',x.analisis]].filter(n=>n[1]).map(([t,v])=>`<div class="rl-nota"><b>${t}</b><p>${esc(String(v))}</p></div>`).join('');
   const tabs='<div class="rv-tabs"><button type="button" class="on" data-rv="graf">Gráficas</button><button type="button" data-rv="det">Detalle</button></div>';
   const graf=`<div class="rv-pane" data-pane="graf">${hayGraf?`<div class="rv-grid">${rvTarjetas(sal,ana)}</div>`:'<p class="mut" style="margin-top:12px">Este día no trae resumen de salud ni análisis que se puedan graficar. Mirá la pestaña Detalle.</p>'}</div>`;
   const det=`<div class="rv-pane" data-pane="det" hidden>${notas||'<p class="mut" style="margin-top:12px">Este día no trae resumen de salud ni análisis. Podés subirlos en el archivo CSV o con capturas.</p>'}</div>`;
-  return tiles+tabs+graf+det;
+  return tiles+(hayGraf&&notas?tabs+graf+det:hayGraf?graf:notas?`<div class="rv-pane">${notas}</div>`:'');
 }
 let RL_PER='dia';
 const lunesDe=f=>sumarDias(f,-((new Date(f+'T12:00:00').getDay()+6)%7));
 function opcionesPeriodo(){
   const keys=Object.keys(D.reloj||{}).sort();
   if(RL_PER==='dia')return keys.slice().reverse().map(f=>[f,fmt(f)]);
-  if(RL_PER==='sem'){const ls=[...new Set(keys.map(f=>lunesDe(f)))].sort().reverse();return ls.map(l=>[l,'Semana del '+fmt(l)+' al '+fmt(sumarDias(l,6))]);}
+  if(RL_PER==='sem'){const ls=[...new Set(keys.map(f=>lunesDe(f)))].sort().reverse();return ls.map(l=>[l,fmt(l).slice(0,5)+' al '+fmt(sumarDias(l,6)).slice(0,5)]);}
   const ms=[...new Set([...keys.map(f=>f.slice(0,7)),...(D.relojMes||[]).map(r=>r&&r.mes),...Object.keys(D.reportesMes||{})])].filter(m=>/^\d{4}-\d{2}$/.test(String(m))).sort().reverse();
   return ms.map(m=>[m,rmNombre(m)]);
 }
 function pintarRelojPeriodo(){
   const sel=$('rl-per-sel'),cont=$('rl-per-cont'),ops=opcionesPeriodo();
-  if(!ops.length){sel.innerHTML='';sel.disabled=true;cont.innerHTML='<p class="vacio">Todavía no hay datos del reloj. Pegá un día, una semana o el mes en el reporte de abajo, o subí el CSV.</p>';return;}
+  const nav=document.querySelector('.rl-nav');nav.hidden=!ops.length;
+  if(!ops.length){sel.innerHTML='';sel.disabled=true;cont.innerHTML='<p class="pr-vacio">Todavía no hay datos del reloj. Subí una captura arriba.</p>';return;}
   const cur=sel.value;
   sel.disabled=false;
   sel.innerHTML=ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
   sel.value=ops.some(o=>o[0]===cur)?cur:ops[0][0];
-  const v=sel.value;
+  const v=sel.value,ix=ops.findIndex(o=>o[0]===v);$('rl-ant').disabled=ix>=ops.length-1;$('rl-sig').disabled=ix<=0;
   cont.innerHTML=RL_PER==='dia'?relojDia(v):RL_PER==='sem'?relojSemana(v):relojMesVista(v);
 }
 function relojSemana(l){
@@ -4260,13 +4249,7 @@ function relojSemana(l){
   const barras=dias.map(d=>{const p=d.x.pasos;return `<div class="sl-col ${p==null?'vac':''}"><div class="sl-barra"><i style="height:${p!=null?Math.max(6,Math.round(p/max*100)):0}%"></i></div><small>${L[new Date(d.f+'T12:00:00').getDay()]}</small><b>${p!=null?miles(p):'–'}</b></div>`;}).join('');
   const pp=prom('pasos'),pk=prom('kcal'),pf=prom('fc'),ps=prom('sueno');
   return `<div class="sl-semana">${barras}</div>
-    <div class="tiles sl-tiles">
-      <div class="tile"><div class="k">Pasos por día</div><div class="v">${pp!=null?miles(pp):'–'}</div></div>
-      <div class="tile"><div class="k">Calorías por día (movimientos)</div><div class="v">${pk!=null?miles(pk)+' kcal':'–'}</div></div>
-      <div class="tile"><div class="k">FC promedio</div><div class="v">${pf!=null?Math.round(pf)+' ppm':'–'}</div></div>
-      <div class="tile"><div class="k">Sueño promedio</div><div class="v">${ps!=null?nf(ps)+' h':'–'}</div></div>
-    </div>
-    <p class="mut" style="margin-top:12px">Días con datos: ${con.length} de 7.</p>`;
+${rlCaj([['pasos',pp!=null?miles(Math.round(pp)):null,''],['kcal',pk!=null?miles(Math.round(pk)):null,'kcal'],['sueno',ps!=null?nf(ps):null,'h'],['fc',pf!=null?Math.round(pf):null,'lpm']],'por día')}`;
 }
 function balanceMeses(){
   const meses=new Set();
@@ -5036,6 +5019,16 @@ $('an-guardar').onclick=()=>{
   if(err){msg('msg-an','No se guardó: '+err+'.',true);return;}
   $('an-cuerpo').hidden=true;$('an-notas').value='';msg('msg-bl',`Listo: guardé la medición del ${fmt(f)}.`);
 };
+function pintarCintura(){
+  const s=serie('cintura'),n=s.length;$('ci-evo').hidden=!n;
+  if(document.activeElement!==$('me-cintura')&&!$('me-cintura').value&&n){$('me-cintura').placeholder=nf(s[n-1].v);$('me-regla').value=s[n-1].v;}
+  if(!n)return;const d=n>1?s[n-1].v-s[0].v:null;
+  $('ci-txt').textContent=d==null?'Una medida. Con la próxima vas a ver el cambio.':Math.abs(d)<.05?`Igual que el ${fmt(s[0].f)}`:`${d>0?'+':'−'}${nf(Math.abs(d))} cm desde el ${fmt(s[0].f)}`;
+  grafNeo($('ci-graf'),s,{color:'#5AC8FF',nombre:'Cintura',dec:1,u:' cm'});
+}
+$('me-regla').oninput=()=>{$('me-cintura').value=$('me-regla').value;};
+$('me-cintura').oninput=()=>{const v=Number($('me-cintura').value);if(v)$('me-regla').value=v;};
+document.querySelector('.ci').onclick=e=>{const b=e.target.closest('[data-ci]');if(!b)return;const v=Number($('me-cintura').value||$('me-regla').value)+Number(b.dataset.ci);$('me-cintura').value=$('me-regla').value=Math.max(40,Math.min(200,Math.round(v*10)/10));};
 $('me-guardar').onclick=()=>{
   const f=$('me-fecha').value||hoy(),c=$('me-cintura').value;
   if(c===''){msg('msg-me','Cargá la cintura.',true);return;}
@@ -5045,7 +5038,7 @@ $('me-guardar').onclick=()=>{
   if(!guardar()){if(nuevo)D.registros.pop();msg('msg-me','No se guardó: el almacenamiento del navegador está lleno.',true);return;}
   refrescar();
   $('me-cintura').value='';
-  msg('msg-me',`Medidas guardadas del ${fmt(f)}.`);
+  msg('msg-me',`Listo: guardé tu cintura del ${fmt(f)}.`);
 };
 /* ===== Composición corporal ===== */
 const COMP_TILES=[['grasa','Grasa corporal','%',1],['musculo','Masa muscular','kg',1],['musculoPct','Músculo','%',1],['agua','Agua corporal','%',1],['proteinaPct','Proteína','%',1],['osea','Masa ósea','kg',1],['oseaPct','Minerales óseos','%',1],['musculoEsq','Músculo esquelético','kg',1],['sinGrasa','Peso sin grasa','kg',1],['kcal','Metabolismo basal','kcal',0],['imc','IMC','',1],['edadCorp','Edad corporal','años',0],['icc','Cintura / cadera','',2],['fc','Frecuencia cardíaca','lpm',0]];
@@ -5183,37 +5176,16 @@ function rsSpark(pts){
   return `<svg class="rs-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución en el tiempo"><polyline points="${linea}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${puntos}</svg>`;
 }
 function pintarResumenAnalisis(){
-  const RS_COL={visceral:'#FF6B6B',grasa:'#0A84FF',musculo:'#30D158',peso:'#FFD60A'};
-  const RS_IC={visceral:'<path d="M5 6c2.5-2 4.5 2 7 0s4.5 2 7 0M5 11.5c2.5-2 4.5 2 7 0s4.5 2 7 0M5 17c2.5-2 4.5 2 7 0s4.5 2 7 0"/>',grasa:'<path d="M17 7L7 17"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/>',musculo:'<path d="M6 8v8M18 8v8M3.5 10v4M20.5 10v4M6 12h12"/>',peso:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/>'};
-  const regs=D.registros.filter(r=>RS_ORDEN.some(k=>r[k]!=null)).sort((a,b)=>a.fecha<b.fecha?-1:1);
-  $('an-resumen').hidden=!regs.length;
-  $('an-vacio').hidden=regs.length>0||!$('an-cuerpo').hidden;
-  if(!regs.length)return;
-  const o=D.perfil.objetivo||'perder',ult=regs[regs.length-1];
-  $('rs-objetivo').textContent='Objetivo: '+OBJ[o];
-  $('rs-estado').textContent=`${regs.length} ${regs.length>1?'mediciones':'medición'} · última ${fmt(ult.fecha)}`;
-  $('rs-metricas').innerHTML=RS_ORDEN.map(k=>{
-    const M=METRICAS[k],pts=regs.filter(r=>r[k]!=null).map(r=>({f:r.fecha,v:Number(r[k])}));
-    if(!pts.length)return '';
-    const actual=pts[pts.length-1].v,d=pts.length>1?actual-pts[0].v:null,e=d===null?'':estado(k,d);
-    const u=M.u==='nivel'?'':' '+M.u;
-    const chip=d===null?'<span class="rs-chip">Inicio</span>':Math.abs(d)<1e-9?'<span class="rs-chip">Sin cambios</span>'
-      :`<span class="rs-chip ${e}">${d>0?'+':'−'}${nf(Math.abs(d),M.dec)}${u}</span>`;
-    return `<article class="rs-met${k==='visceral'?' clave':''}" style="--k:${RS_COL[k]}"><div class="rs-top"><span class="rs-ico-m"><svg viewBox="0 0 24 24" aria-hidden="true">${RS_IC[k]}</svg></span><span class="rs-label">${M.n}</span>${chip}</div>`
-      +`<div class="rs-val">${nf(actual,M.dec)}<small>${u.trim()}</small></div>${rsSpark(pts)}`
-      +`<div class="rs-sub">Desde el ${fmt(pts[0].f)}</div></article>`;
-  }).join('');
-  let prevP=null;
-  const valU=(k,v)=>{const M=METRICAS[k],u=M.u==='nivel'?'':' '+M.u;return nf(Number(v),M.dec)+u;};
-  const filas=regs.map(r=>{
-    const pv=r.peso!=null?Number(r.peso):null;
-    let cam='—';
-    if(pv!=null&&prevP!=null){const d=pv-prevP;if(Math.abs(d)>1e-9)cam=`<span class="rs-chg ${estado('peso',d)}">${d>0?'+':'−'}${nf(Math.abs(d),METRICAS.peso.dec)}</span>`;}
-    if(pv!=null)prevP=pv;
-    const cel=k=>r[k]==null?'—':valU(k,r[k]);
-    return `<tr class="${r===ult?'ult':''}"><td><b>${fmt(r.fecha)}</b>${r.notas?`<small class="rs-notas">${esc(r.notas)}</small>`:''}</td><td class="n">${cel('peso')}</td><td class="n">${cel('grasa')}</td><td class="n">${cel('visceral')}</td><td class="n">${cam}</td></tr>`;
-  });
-  $('rs-filas').innerHTML=filas.reverse().join('');
+  const el=$('an-resumen'),L=D.registros.filter(r=>r.peso!=null||r.grasa!=null).sort((a,b)=>a.fecha<b.fecha?-1:1);el.hidden=!L.length;if(!L.length)return;
+  const u=L[L.length-1],prev=k=>{for(let i=L.length-2;i>=0;i--)if(L[i][k]!=null)return Number(L[i][k]);return null;};
+  const dif=(k,dec,un)=>{const p=prev(k);if(p==null||u[k]==null)return ['','Primera'];const d=Number(u[k])-p;return [METRICAS[k]&&Math.abs(d)>=.5*10**-dec?estado(k,d):'',prDif(d,dec,un)];};
+  const dias=Math.round(difDias(u.fecha,hoy())),cu=dias<=0?'Hoy':dias===1?'Ayer':`Hace ${dias} días`,[cp,tp]=dif('peso',1,' kg');
+  const C=[['grasa','Grasa','%',1,'#FFB31A'],['musculo','Músculo','kg',1,'#36E0A0'],['visceral','Visceral','',0,'#FF6B8A'],['agua','Agua','%',1,'#3DD9E8']].filter(([k])=>u[k]!=null);
+  el.innerHTML=`<img class="ul-fig" src="img/neo-cuerpo.webp" alt="" aria-hidden="true"><p class="ul-f"><b>Última medición</b>${fmt(u.fecha)} · ${cu}</p>
+    <div class="ul-p"><b>${u.peso!=null?nf(u.peso):'–'}<i>kg</i></b><em class="${cp}">${tp==='Primera'?'Primera medición':tp==='Sin cambio'?'Igual que la anterior':tp+' desde la anterior'}</em></div>
+    <div class="ul-g">${C.map(([k,n,un,dec,c])=>{const [q,x]=dif(k,dec,un?' '+un:'');return `<div style="--c:${c}"><small>${n}</small><b>${nf(u[k],dec)}<i>${un}</i></b><em class="${q}">${x}</em></div>`;}).join('')}</div>
+    <button type="button" class="ul-ver" id="ul-ver"><span>Ver la medición completa</span><i aria-hidden="true">›</i></button>`;
+  $('ul-ver').onclick=()=>{compFecha=u.fecha;pintarComposicion();document.querySelector('nav button[data-v="composicion"]').click();scrollTo(0,0);};
 }
 $('an-manual').onclick=()=>{msg('msg-bl','');pintarAnalisis({},hoy());$('an-peso').focus();};
 $('plan').addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.ico');if(!i)return;i.classList.remove('gira');void i.getBoundingClientRect();i.classList.add('gira');});
@@ -5231,16 +5203,28 @@ $('btn-copiar').onclick=async()=>{
   try{await navigator.clipboard.writeText(t.value);msg('msg-datos','Copiado al portapapeles.');}
   catch(e){msg('msg-datos','No se pudo copiar. Seleccioná el texto y copialo a mano.',true);}
 };
-$('btn-importar').onclick=()=>{
-  try{
-    const x=JSON.parse($('d-texto').value);
-    if(!x||typeof x!=='object'||(!x.perfil&&!x.registros))throw new Error('formato');
-    const fotos=D.fotos;
-    D=normalizar(x);D.fotos=fotos;localStorage.removeItem(BASE_KEY);guardar();cargarTodo();
-    msg('msg-datos','Datos importados.');
-  }catch(e){msg('msg-datos','El texto no es una copia válida.',true);}
+/* Restaurar reemplaza todo, así que primero se muestra qué trae la copia y se confirma */
+let daPend=null;
+const daCuenta=x=>[['registros','medición','mediciones'],['entrenos','serie','series'],['reloj','día del reloj','días del reloj'],['comidas','día de comidas','días de comidas']].map(([k,a,b])=>{const n=x[k]?(Array.isArray(x[k])?x[k].length:Object.keys(x[k]).length):0;return [n,n===1?a:b];});
+function pintarDatosRes(){$('da-r').innerHTML=daCuenta(D).map(([n,x])=>`<div><b>${miles(n)}</b><small>${x}</small></div>`).join('');}
+function daRevisar(txt){
+  try{const x=JSON.parse(txt);if(!x||typeof x!=='object'||(!x.perfil&&!x.registros))throw 0;daPend=x;
+    const q=daCuenta(x).filter(c=>c[0]).map(c=>`${miles(c[0])} ${c[1]}`).join(', ');
+    $('da-ctxt').textContent=`Esta copia tiene ${q||'solo el perfil'}. Va a reemplazar lo que tenés ahora.`;$('da-conf').hidden=false;msg('msg-datos','');}
+  catch(e){daPend=null;$('da-conf').hidden=true;msg('msg-datos','Eso no es una copia de Ubuntu Fit.',true);}
+}
+$('btn-importar').onclick=()=>daRevisar($('d-texto').value);
+$('da-file').onchange=async()=>{const f=$('da-file').files[0];if(!f)return;const x=await f.text().catch(()=>'');$('da-file').value='';daRevisar(x);};
+$('da-no').onclick=()=>{daPend=null;$('da-conf').hidden=true;};
+$('da-si').onclick=()=>{if(!daPend)return;const fotos=D.fotos;D=normalizar(daPend);D.fotos=fotos;daPend=null;$('da-conf').hidden=true;localStorage.removeItem(BASE_KEY);guardar();cargarTodo();$('d-texto').value='';msg('msg-datos','Listo: restauré la copia.');};
+$('da-bajar').onclick=()=>{
+  const x=exportarTexto();
+  if(!iaPropia){$('d-texto').value=x;$('d-texto').closest('details').open=true;msg('msg-datos','Copia generada abajo: tocá Copiar y guardala.');return;}
+  const u=URL.createObjectURL(new Blob([x],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`ubuntu-fit-copia-${hoy()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),8000);
+  msg('msg-datos','Copia guardada en Descargas.');
 };
 $('rl-per-sel').onchange=()=>pintarRelojPeriodo();
+[['rl-ant',1],['rl-sig',-1]].forEach(([id,d])=>$(id).onclick=()=>{const s=$('rl-per-sel'),i=s.selectedIndex+d;if(i>=0&&i<s.options.length){s.selectedIndex=i;pintarRelojPeriodo();}});
 $('rl-per').addEventListener('click',e=>{const b=e.target.closest('button[data-per]');if(!b)return;RL_PER=b.dataset.per;document.querySelectorAll('#rl-per button').forEach(x=>x.classList.toggle('on',x===b));pintarRelojPeriodo();});
 $('rl-per-cont').addEventListener('click',e=>{if(e.target.closest('#rl-rep-gen'))generarReporteMes($('rl-per-sel').value);});
 $('rl-per-cont').addEventListener('click',e=>{const b=e.target.closest('.rv-tabs button');if(!b)return;const c=$('rl-per-cont');c.querySelectorAll('.rv-tabs button').forEach(x=>x.classList.toggle('on',x===b));c.querySelectorAll('.rv-pane').forEach(p=>{p.hidden=p.dataset.pane!==b.dataset.rv;});});
@@ -5822,7 +5806,7 @@ const rmDif=(d,u)=>`${d>0?'+':d<0?'−':''}${miles(Math.abs(d))} ${u}`;
 function pintarRelojMes(){
   const el=$('rm-resumen');if(!el)return;
   const lista=(D.relojMes||[]).filter(r=>r&&/^\d{4}-\d{2}$/.test(r.mes)).sort((a,b)=>a.mes<b.mes?1:a.mes>b.mes?-1:0);
-  if(!lista.length){el.innerHTML='<p class="vacio">Todavía no cargaste ningún reporte mensual del reloj.</p>';return;}
+  el.parentNode.hidden=!lista.length;if(!lista.length){el.innerHTML='';return;}
   const m=lista[0],[y,mo]=m.mes.split('-').map(Number),dias=new Date(y,mo,0).getDate();
   const I=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${RM_IC[d]}</svg>`;
   const T=(clase,ic,titulo,valor,sub,extra='')=>valor==null?'':`<div class="rm-t ${clase}"><div class="rm-top"><span class="rm-ic rm-ic-${ic}">${I(ic)}</span><span class="rm-tit">${titulo}</span></div><b>${valor}</b>${extra}${sub?`<small>${sub}</small>`:''}</div>`;
@@ -6265,7 +6249,7 @@ $('hiit-prog-cuerpo').addEventListener('click',e=>{
 });
 function refrescar(){
   pintarTuProgreso();pintarProgresoNuevo();pintarObjetivo();pintarPerfilOculto();pintarRecordatorios();
-  pintarCalorias();pintarRegistros();pintarGaleria();
+  pintarCalorias();pintarRegistros();pintarGaleria();pintarCintura();pintarDatosRes();
   pintarEvolucion();pintarProgreso();pintarObjetivosProgreso();pintarPasosMes();pintarFuerza();pintarReloj();pintarRelojPeriodo();pintarRelojMes();pintarPerfilResumen();pintarPerfilPills();pintarPillsSueno();pintarMet('pasos');pintarMet('kcal');proyeccion();consejos();
   pintarSelectAlimentos();pintarComidas();pintarBalance();
   pintarPlan();pintarHistorial();
@@ -7589,6 +7573,91 @@ main:not(#_) .le-det .rl-card{padding:0;margin:0;border:0;background:none;box-sh
 #ver-aviso{position:fixed;z-index:9000;left:14px;right:14px;top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:430px;margin:0 auto;padding:9px 9px 9px 20px;border-radius:999px;border:1px solid rgb(130 170 255/.7);background:#14205E;color:#fff;font-size:15px;font-weight:600;box-shadow:0 12px 34px rgb(0 0 30/.55)}
 #ver-aviso[hidden]{display:none}#ver-ya{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(100deg,#0AA6FF,#2348FF 60%,#7A45F2);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .ver-num{margin:18px 0 0;text-align:center;font-size:12.500px;color:var(--mut)}
+</style>
+<style>
+/* ===================== REGISTRO Y DATOS: piezas nuevas ===================== */
+.oculto{display:none!important}
+main:not(#_) :is(#v-registro,#v-datos) .neo{margin:0 0 14px;background:linear-gradient(118deg,rgb(16 84 214) -8%,rgb(10 38 124) 24%,rgb(8 18 66) 52%,rgb(11 14 58) 74%,rgb(62 22 150) 108%) padding-box,var(--neon) border-box;border:1.500px solid transparent;color:#fff}
+main:not(#_) :is(#v-registro,#v-datos) .neo [hidden],main:not(#_) :is(#v-registro,#v-datos) .neo[hidden]{display:none!important}
+main:not(#_) :is(#v-registro,#v-datos) .ag-pri{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:0;padding:0 14px;border:1px solid rgb(160 190 255/.55);border-radius:999px;background:linear-gradient(100deg,#0AA6FF,#2348FF 45%,#5B32F2 74%,#B262F0);box-shadow:0 0 18px rgb(50 90 255/.5),inset 0 1px 0 rgb(255 255 255/.45);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s}
+main:not(#_) :is(#v-registro,#v-datos) .pr-sec{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:52px;margin:0;padding:0 12px;border:1px solid rgb(120 140 255/.40);border-radius:999px;background:linear-gradient(160deg,rgb(52 62 146/.5),rgb(18 20 72/.7));color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s;box-sizing:border-box}
+main:not(#_) :is(#v-registro,#v-datos) :is(.ag-pri,.pr-sec):active{transform:scale(.97)}
+:is(#v-registro,#v-datos) :is(.ag-pri,.pr-sec) svg{width:20px;height:20px;fill:currentColor;flex:none}
+main:not(#_) .neo .ul-f{display:flex;flex-direction:column;gap:2px;margin:0;font-size:13px;color:#A9B6F2}.ul-f b{font-size:17px;color:#fff}
+/* Última medición */
+.ul{overflow:hidden}.ul>*{position:relative}
+.ul>.ul-fig{position:absolute;right:-6px;top:10px;height:142px;width:auto;opacity:.95;pointer-events:none}
+.ul-p{margin-top:13px}.ul-p b{display:block;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.ul-p i{margin-left:5px;font-size:18px;font-style:normal;font-weight:600;letter-spacing:0;color:#A9B6F2}.ul-p em{display:block;margin-top:7px;font-size:13px;font-style:normal;color:#C6D0FF}
+.ul-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-radius:18px;border:1px solid rgb(120 140 255/.28);background:rgb(12 14 56/.72)}
+.ul-g>div{min-width:0;padding:11px 3px;text-align:center}.ul-g>div+div{border-left:1px solid rgb(130 150 255/.18)}
+.ul-g small{display:block;font-size:12px;color:#B7C2F6}.ul-g small::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c);vertical-align:1px}
+.ul-g b{display:block;margin-top:4px;font-size:17px;font-weight:800;white-space:nowrap}.ul-g i{margin-left:2px;font-size:11.500px;font-style:normal;font-weight:600;color:#A9B6F2}.ul-g em{display:block;margin-top:2px;font-size:11.500px;font-style:normal;color:#A9B6F2;white-space:nowrap}
+.neo :is(.ul-g,.ul-p) em.ok{color:#5FE8B4}.neo :is(.ul-g,.ul-p) em.bad{color:#FF9DB2}.neo :is(.ul-g,.ul-p) em.warn{color:#FFC65C}
+main:not(#_) .ul-ver{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin:9px 0 -5px;padding:0 6px;border:0;background:none;box-shadow:none;color:#CFE0FF;font-size:14.500px;font-weight:600}.ul-ver i{font-style:normal;font-size:23px;color:#A9B6F2}
+/* Historial */
+main:not(#_) .hi-vac{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.hi{margin-top:6px}.hi-i+.hi-i{border-top:1px solid rgb(var(--v)/.10)}
+main:not(#_) .hi-b{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx);text-align:left}
+.hi-d{display:grid;place-content:center;width:42px;height:46px;border-radius:13px;border:1px solid rgb(90 130 255/.45);background:rgb(60 110 255/.14);text-align:center}.hi-d b{font-size:17px;line-height:1;font-weight:800}.hi-d small{margin-top:3px;font-size:11px;color:var(--mut)}
+.hi-t b{display:block;font-size:16.500px;font-weight:700}.hi-t small{display:block;margin-top:2px;font-size:12.500px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi-b em{min-width:44px;padding:5px 9px;border-radius:99px;background:rgb(var(--v)/.08);font-size:13px;font-style:normal;font-weight:700;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}.hi-b em.ok{color:var(--ok)}.hi-b em.bad{color:var(--bad)}.hi-b em.warn{color:var(--warn)}
+.hi-x{padding:2px 0 14px}.hi-x dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0}.hi-x dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-top:1px solid rgb(var(--v)/.08)}.hi-x dt{font-size:12.500px;color:var(--mut)}.hi-x dd{margin:0;font-size:14px;font-weight:700}.hi-x p{margin:10px 0 0;font-size:13.500px;color:var(--mut)}
+.hi-a{display:flex;gap:9px;margin-top:12px}
+main:not(#_) :is(.hi-a button,.hi-mas){flex:1;min-height:44px;padding:0 14px;border:1px solid rgb(var(--v)/.20);border-radius:99px;background:rgb(var(--v)/.05);box-shadow:none;color:var(--tx);font-size:14px;font-weight:600}main:not(#_) .hi-a .pel{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}main:not(#_) .hi-mas{width:100%;margin-top:8px}
+/* Cintura */
+.ci{display:grid;grid-template-columns:54px 1fr 54px;align-items:center;gap:8px;margin-top:20px}
+main:not(#_) .ci button{width:54px;height:54px;min-height:0;padding:0;border:1px solid rgb(120 150 255/.5);border-radius:50%;background:linear-gradient(160deg,rgb(52 70 170/.6),rgb(16 18 66/.8));color:#fff;font-size:27px;font-weight:500;line-height:1}
+.ci label{display:flex;align-items:baseline;justify-content:center;gap:6px}.ci span{font-size:18px;font-weight:600;color:#A9B6F2}
+main:not(#_) .ci input{width:148px;height:66px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff;-webkit-text-fill-color:#fff;font-family:inherit;font-size:54px;font-weight:800;letter-spacing:-.03em;text-align:right;-moz-appearance:textfield;appearance:textfield}.ci input::-webkit-inner-spin-button{display:none}
+main:not(#_) .ci input::placeholder{color:rgb(255 255 255/.34);-webkit-text-fill-color:rgb(255 255 255/.34);opacity:1}
+.ci-r{position:relative;margin:12px 0 16px;height:44px}
+.ci-r::before{content:"";position:absolute;inset:8px 12px 8px;background:repeating-linear-gradient(90deg,rgb(170 190 255/.55) 0 1px,transparent 1px 2.500%) bottom/100% 11px no-repeat,repeating-linear-gradient(90deg,rgb(200 215 255/.9) 0 1.500px,transparent 1.500px 12.500%) bottom/100% 20px no-repeat;pointer-events:none}
+main:not(#_) .ci-r input{position:absolute;inset:0;width:100%;height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y}
+.ci-r input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:44px;border:0;background:radial-gradient(circle at 50% 8px,#fff 0 5px,#1E9BFF 5.500px 8px,transparent 8.500px),linear-gradient(#5AC8FF,#7A5CFF) 50% 16px/3px 28px no-repeat;filter:drop-shadow(0 0 6px rgb(60 150 255/.9))}
+.ci-r input::-moz-range-thumb{width:18px;height:18px;border:3px solid #1E9BFF;border-radius:50%;background:#fff}
+.fe{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:50px;margin:0 0 12px;padding:0 15px;border-radius:18px;border:1px solid rgb(120 140 255/.30);background:rgb(12 14 56/.55)}
+main:not(#_) .fe span{margin:0;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#A9B6F2}
+main:not(#_) .fe :is(input,select){flex:1;min-width:0;min-height:44px;height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#fff;-webkit-text-fill-color:#fff;color-scheme:dark;font-family:inherit;font-size:15px;font-weight:600;text-align:right;text-align-last:right;text-overflow:ellipsis}.fe option{color:#101833;background:#fff}main:not(#_) .fe input::placeholder{color:#8D9ADB;-webkit-text-fill-color:#8D9ADB;font-weight:400}
+.fe:focus-within{border-color:#5AB8FF}
+/* Reloj */
+.ag-tabs3{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:999px;border:1px solid rgb(120 140 255/.38);background:rgb(12 14 50/.72)}
+main:not(#_) #v-registro #rl-per.ag-tabs3 button{min-height:42px;padding:0;border:1px solid transparent;border-radius:999px;background:none;box-shadow:none;color:#A9B6F2;font-size:14.500px;font-weight:600}
+main:not(#_) #v-registro #rl-per.ag-tabs3 .on{color:#fff;border-color:rgb(150 200 255/.6);background:linear-gradient(100deg,#0FA9FF,#2453FF 58%,#A562F5);box-shadow:0 0 14px rgb(40 110 255/.5)}
+.rl-nav{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:6px;margin:12px 0}
+main:not(#_) .rl-nav button{display:grid;place-items:center;width:46px;height:46px;min-height:0;padding:0;border:1px solid rgb(120 140 255/.36);border-radius:50%;background:rgb(24 28 92/.6);color:#fff}main:not(#_) .rl-nav button:disabled{opacity:.3}
+.rl-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+main:not(#_) #cm-reloj #rl-per-sel{width:100%;min-width:0;min-height:46px;padding:0;border:0;background:none;box-shadow:none;appearance:none;-webkit-appearance:none;color:#fff;font-family:inherit;font-size:16px;font-weight:700;text-align:center;text-align-last:center}#rl-per-sel option{color:#101833;background:#fff}
+.rl-c{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rl-c>div{min-width:0;padding:13px 14px;border-radius:19px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,transparent),rgb(12 14 56/.45) 70%)}
+.rl-c span{display:flex;align-items:center;gap:7px;font-size:12.500px;color:#C6D0FF;white-space:nowrap}.rl-c svg{width:17px;height:17px;fill:var(--c);flex:none;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent))}
+.rl-c b{display:block;margin-top:7px;font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.025em;color:#fff;font-variant-numeric:tabular-nums}.rl-c i{margin-left:4px;font-size:13px;font-style:normal;font-weight:600;letter-spacing:0;color:#A9B6F2}
+.rl-c .no{border-color:rgb(120 140 255/.2);background:rgb(12 14 56/.4)}.rl-c .no b{font-size:14.500px;font-weight:500;letter-spacing:0;color:#8D9ADB}.rl-c .no svg{opacity:.5;filter:none}
+#rl-per-cont{--tx:#fff;--mut:#A9B6F2;--v:255 255 255}.neo .sl-semana{margin-bottom:12px}
+/* Fotos */
+main:not(#_) #cm-fotos .neo>.ag-pri{margin-top:15px}
+.ft-pre{display:flex;gap:8px;margin:13px 0;overflow-x:auto;scrollbar-width:none}.ft-pre img{flex:none;width:84px;height:112px;object-fit:cover;border-radius:15px;border:1px solid rgb(120 150 255/.5)}
+.fe2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fe2 .fe{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:7px 13px 4px}main:not(#_) .fe2 .fe :is(input,select){width:100%;flex:none;height:30px;min-height:30px;text-align:left;text-align-last:left}main:not(#_) .fe :is(input,select):focus{outline:0;box-shadow:none}
+.co{--p:50%;position:relative;aspect-ratio:3/4;max-height:440px;width:100%;margin:12px 0;border-radius:22px;overflow:hidden;border:1px solid rgb(120 150 255/.5);background:#060a2a}
+.co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.co-a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.co>i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.500px;background:linear-gradient(#5AC8FF,#fff 50%,#A562F5);box-shadow:0 0 12px rgb(80 150 255/.9);pointer-events:none}
+.co>i::after{content:"‹ ›";position:absolute;top:50%;left:50%;display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#1B3BD6;font-size:19px;font-style:normal;font-weight:800;letter-spacing:1px}
+.co::before,.co::after{position:absolute;z-index:1;bottom:11px;padding:4px 11px;border-radius:99px;background:rgb(6 10 42/.72);color:#fff;font-size:12.500px;font-weight:600;pointer-events:none}.co::before{content:"Antes";left:11px}.co::after{content:"Después";right:11px}
+main:not(#_) .co input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.co:focus-within{outline:2px solid #5AB8FF;outline-offset:2px}
+main:not(#_) .ft-borrar.seg{width:auto;padding:0 12px;border-radius:99px;font-size:13px;background:#B4233F;color:#fff}
+main:not(#_) #ft-vac{margin:12px 6px 0;text-align:center;line-height:1.45}
+/* Datos */
+.da-u{display:flex;align-items:center;gap:12px;margin-top:15px;padding:11px 14px;border-radius:18px;border:1px solid rgb(120 140 255/.28);background:rgb(12 14 56/.55)}.da-u>span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#12B5FF,#5B32F2 60%,#B262F0);font-size:19px;font-weight:800}.da-u div{min-width:0}.da-u b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.da-u small{font-size:12.500px;color:#5FE8B4}
+main:not(#_) #v-datos .neo>.ag-pri,main:not(#_) #cu-login>.ag-pri{margin-top:15px}
+.da-b{display:grid;grid-template-columns:1.250fr 1fr;gap:9px;margin-top:13px}.da-b.tres{grid-template-columns:repeat(3,1fr);margin-top:0}main:not(#_) #v-datos .da-b.tres .pr-sec{min-height:46px;font-size:14px;padding:0 6px}#cu-form .da-b{grid-template-columns:1fr 1fr}
+.da-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:15px;border-radius:18px;border:1px solid rgb(120 140 255/.28);background:rgb(12 14 56/.55)}.da-r>div{padding:11px 4px;text-align:center}.da-r>div+div{border-left:1px solid rgb(130 150 255/.18)}.da-r b{display:block;font-size:20px;font-weight:800}.da-r small{display:block;margin-top:2px;font-size:11.500px;line-height:1.25;color:#A9B6F2}
+main:not(#_) .cu-estado{margin:11px 2px 0;font-size:13.500px;line-height:1.4;color:#C6D0FF}.cu-estado:empty{display:none}
+.da-m{margin-top:8px}.da-m summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#9CC4FF;cursor:pointer}
+main:not(#_) .da-m .ag-texto{display:block;box-sizing:border-box;width:100%;margin:2px 0 10px;padding:12px 14px;border:1px solid rgb(120 140 255/.40);border-radius:18px;background:rgb(20 22 74/.72);color:#fff;-webkit-text-fill-color:#fff;font-family:inherit;font-size:16px}main:not(#_) .da-m .ag-texto::placeholder{color:#8D9ADB;-webkit-text-fill-color:#8D9ADB}
+main:not(#_) .neo .cu-form label{color:#A9B6F2;font-size:13.500px}main:not(#_) .neo .cu-form input{border:1px solid rgb(120 140 255/.40);border-radius:16px;background:rgb(20 22 74/.72);color:#fff;-webkit-text-fill-color:#fff}main:not(#_) .neo .cu-link{min-height:44px;color:#9CC4FF}
+main:not(#_) .neo .da-n{margin:6px 2px 0;font-size:12.500px;color:#A9B6F2}
+#da-conf{margin-top:13px;padding:14px;border-radius:18px;border:1px solid #FFC65C;background:rgb(60 40 10/.45)}main:not(#_) #da-conf p{margin:0;font-size:14.500px;line-height:1.45;color:#fff}
+main:not(#_) #v-datos .da-z{padding:16px;margin:0}main:not(#_) .da-z p{margin:12px 0;font-size:14px;line-height:1.45;color:var(--mut)}
+main:not(#_) .da-del{width:100%;min-height:50px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);border-radius:99px;background:color-mix(in srgb,var(--bad) 12%,transparent);box-shadow:none;color:var(--bad);font-size:15px;font-weight:700}main:not(#_) .da-z .cu-link{display:block;min-height:44px;margin:4px auto 0;color:var(--bad)}main:not(#_) .da-z [hidden]{display:none}
+@media (max-width:350px){.ul-g b{font-size:15px}.ul-g small{font-size:11px}.ul-g small::before{display:none}.ci input{width:122px!important;font-size:46px!important}.rl-c b{font-size:21px}main:not(#_) :is(#v-registro,#v-datos) :is(.ag-pri,.pr-sec){font-size:14px;padding:0 9px;gap:7px}.hi-x dl{grid-template-columns:1fr}}
 </style>
 </body>
 

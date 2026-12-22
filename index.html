@@ -2170,6 +2170,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   <button data-v="progreso"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.500 9.200 11l3.900 3.700L20.300 7M14.800 6.500h6v6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Progreso</span></button>
   <button data-v="composicion">Composición</button>
   <button data-v="objetivo">Objetivo</button>
+  <button data-v="sueno">Sueño</button>
   <button data-v="datos">Datos</button>
 </nav>
 
@@ -2518,6 +2519,16 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
     </ul>
     <p class="mut">La app no reemplaza una evaluación profesional.</p>
   </details>
+</section>
+
+<section id="v-sueno" class="vista">
+  <div class="neo pr-h"><div class="rl-nav"><button type="button" id="su-ant" aria-label="Día anterior"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5l-7 7 7 7"/></svg></button><p id="su-fe"></p><button type="button" id="su-sig" aria-label="Día siguiente"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5l7 7-7 7"/></svg></button></div><div id="su-dia"></div></div>
+  <div class="neo pr-h"><p class="ul-f"><b>Agregar siesta</b><span id="su-sd"></span></p>
+    <div class="su-m" role="group" aria-label="Cuánto dormiste"><button type="button" data-sum="20" aria-pressed="false" class="">20 min</button><button type="button" data-sum="30" aria-pressed="true" class="on">30 min</button><button type="button" data-sum="60" aria-pressed="false" class="">1 h</button><button type="button" data-sum="90" aria-pressed="false" class="">1 h 30</button></div>
+    <div class="fe2"><label class="fe"><span>Minutos</span><input id="su-min" type="number" inputmode="numeric" min="5" max="300" value="30"></label><label class="fe"><span>Empezó a las</span><input id="su-hor" type="time"></label></div>
+    <button type="button" class="ag-pri" id="su-ok">Agregar siesta</button><p class="ios-msg le-msg" id="msg-su" role="status"></p><div id="su-lis" class="cd-l"></div></div>
+  <div class="neo pr-h" id="su-sem"></div>
+  <details class="card le-det tr-d" id="su-no-det"><summary>Cargar la noche a mano</summary><div class="su-man"><label><span>Me dormí</span><input type="time" id="su-ini"></label><label><span>Me desperté</span><input type="time" id="su-fin"></label></div><button type="button" class="ag-pri" id="su-no-ok">Guardar noche</button><p class="ios-msg le-msg" id="msg-su-n" role="status"></p></details>
 </section>
 
 <section id="v-objetivo" class="vista">
@@ -2972,7 +2983,7 @@ const tieneContenido=x=>!!x&&(['registros','relojMes','entrenos','sesiones','pro
 const esObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>JSON.stringify(x,(k,v)=>esObj(v)?Object.keys(v).sort().reduce((a,c)=>{a[c]=v[c];return a;},{}):v)||'';
 const igual=(a,b)=>canon(a)===canon(b);
-const claveLista=ruta=>({registros:x=>x.fecha,relojMes:x=>x.mes||canon(x),fotos:x=>x.id,maquinas:x=>x.id,propios:canon,sesiones:canon,entrenos:canon,hiit:canon})[ruta]||(/^comidas\.[^.]+$/.test(ruta)?canon:null);
+const claveLista=ruta=>({registros:x=>x.fecha,relojMes:x=>x.mes||canon(x),fotos:x=>x.id,maquinas:x=>x.id,propios:canon,sesiones:canon,entrenos:canon,hiit:canon})[ruta]||(/^comidas\.[^.]+$|^reloj\.[^.]+\.siestas$/.test(ruta)?canon:null);
 function mapaLista(l,k){const m=new Map(),n={};(Array.isArray(l)?l:[]).forEach(x=>{const c=k(x);n[c]=(n[c]||0)+1;m.set(c+'#'+n[c],x);});return m;}
 function mezclar(b,l,n,ganaLocal,ruta){
   if(igual(l,n))return l;
@@ -3295,7 +3306,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 09:13';
+const APP_VER='22/12 · 09:38';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>T||leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -3443,7 +3454,7 @@ const ultimoPeso=()=>{const r=regs();return r.length?r[r.length-1].peso:(D.perfi
 /* ===== Objetivo alimenticio y registro de sueño ===== */
 function ultimaGrasa(){const r=regs().filter(x=>x.grasa!=null&&!Number.isNaN(Number(x.grasa)));return r.length?Number(r[r.length-1].grasa):null;}
 function ultimoRegistro(){const r=regs();return r.length?r[r.length-1]:null;}
-function horasSueno(f){const rl=D.reloj&&D.reloj[f];return rl&&rl.sueno!=null?Number(rl.sueno):null;}
+function horasSueno(f){return suNoc(f)==null?null:suTot(f);}
 function promedioSueno(dias=7){
   let suma=0,n=0;
   for(let i=0;i<dias;i++){const h=horasSueno(sumarDias(hoy(),-i));if(h!=null){suma+=h;n++;}}
@@ -3492,10 +3503,10 @@ function resumenSueno(titulo,extra){
   for(let i=6;i>=0;i--){const f=sumarDias(hoy(),-i);dias.push({f,h:horasSueno(f)});}
   const con=dias.filter(d=>d.h!=null);
   const prom=con.length?con.reduce((a,d)=>a+d.h,0)/con.length:null;
-  const bajo=prom!=null&&prom<7;
+  const bajo=prom!=null&&prom<SU_MIN;
   const barras=dias.map(d=>{
     const alto=d.h!=null?Math.max(6,Math.min(100,Math.round(d.h/9*100))):0;
-    const cls=d.h==null?'vac':d.h<7?'bajo':'';
+    const cls=d.h==null?'vac':d.h<SU_MIN-.02?'bajo':'';
     return `<div class="sl-col ${cls}"><div class="sl-barra"><i style="height:${alto}%"></i></div><small>${L[new Date(d.f+'T12:00:00').getDay()]}</small><b>${d.h!=null?nf(d.h):'–'}</b></div>`;
   }).join('');
   return `<div class="cab"><h2>${titulo}</h2>${prom!=null?`<span class="pill ${bajo?'warn':'ok'}"><i></i>Promedio ${nf(prom)} h</span>`:'<span class="pill"><i></i>Sin datos</span>'}${extra||''}</div>
@@ -3511,7 +3522,7 @@ function statsSueno(m){
   const prom=hs.length?hs.reduce((a,b)=>a+b,0)/hs.length:null;
   const semanas=[];
   for(let k=0;k*7<ds.length;k++){const sub=ds.slice(k*7,(k+1)*7).filter(d=>d.h!=null);semanas.push({n:sub.length,tot:sub.length?sub.reduce((a,d)=>a+d.h,0):null,prom:sub.length?sub.reduce((a,d)=>a+d.h,0)/sub.length:null,ini:k*7+1,fin:Math.min(ds.length,(k+1)*7)});}
-  return {dd:ds.length,n:hs.length,prom,total:hs.length?hs.reduce((a,b)=>a+b,0):null,min:hs.length?Math.min(...hs):null,max:hs.length?Math.max(...hs):null,bajas:hs.filter(h=>h<7).length,semanas};
+  return {dd:ds.length,n:hs.length,prom,total:hs.length?hs.reduce((a,b)=>a+b,0):null,min:hs.length?Math.min(...hs):null,max:hs.length?Math.max(...hs):null,bajas:hs.filter(h=>h<SU_MIN-.02).length,semanas};
 }
 function pintarSueno(){
   const pf=$('pf-sueno');if(!pf)return;
@@ -3526,7 +3537,7 @@ function pintarSueno(){
   const difSub=dP==null?'&nbsp;':(Math.abs(dP)<0.05?'Mismo promedio por noche':`${dP>0?'▲ +':'▼ -'}${nf(Math.abs(dP))} h por noche`);
   let acum=0;
   const filas=ds.filter(d=>d.h!=null).map(d=>{acum+=d.h;return `<div class="ps-fila"><span>${fmt(d.f)}</span><b>${nf(d.h)} h</b><span class="ps-ac">acum. ${nf(acum)} h</span></div>`;}).join('');
-  const barras=ds.map(d=>{const alto=d.h!=null?Math.max(6,Math.min(100,Math.round(d.h/10*100))):0;const cls=d.h==null?'vac':d.h<7?'bajo':'';const etq=(d.dia===1||(d.dia%5===0&&d.dia<ds.length-1)||d.dia===ds.length)?d.dia:'';return `<div class="ps-d ${cls}" title="${fmt(d.f)}${d.h!=null?' · '+nf(d.h)+' h':' · sin dato'}"><div class="ps-bar"><i style="height:${alto}%"></i></div><small>${etq}</small></div>`;}).join('');
+  const barras=ds.map(d=>{const alto=d.h!=null?Math.max(6,Math.min(100,Math.round(d.h/10*100))):0;const cls=d.h==null?'vac':d.h<SU_MIN-.02?'bajo':'';const etq=(d.dia===1||(d.dia%5===0&&d.dia<ds.length-1)||d.dia===ds.length)?d.dia:'';return `<div class="ps-d ${cls}" title="${fmt(d.f)}${d.h!=null?' · '+nf(d.h)+' h':' · sin dato'}"><div class="ps-bar"><i style="height:${alto}%"></i></div><small>${etq}</small></div>`;}).join('');
   const semanas=st.semanas.map((w,k)=>{const ant=k>0?st.semanas[k-1]:null;let dl='';if(ant&&ant.tot!=null&&w.tot!=null){const x=w.tot-ant.tot;dl=Math.abs(x)<0.05?'<em style="--c:#64D2FF">= igual</em>':`<em style="--c:${x>0?'#30D158':'#FF9F0A'}">${x>0?'▲':'▼'} ${nf(Math.abs(x))} h</em>`;}return `<div class="ps-w"><small>Sem. ${k+1} · ${w.ini}–${w.fin}</small><b>${w.tot!=null?nf(w.tot)+' h':'–'}</b><small>${w.n} ${w.n===1?'noche':'noches'}</small>${dl}</div>`;}).join('');
   const ia=(D.suenoIA||{})[m];
   pf.innerHTML=`<div class="cab"><h2>Sueño · ${rmNombre(m)}</h2><select id="ps-mes" class="ps-mes" aria-label="Mes del sueño">${opciones}</select></div>
@@ -4361,7 +4372,7 @@ const PR_A={pasos:['Pasos','#36E0A0',''],kcal:['Calorías','#FFB31A','kcal'],sue
 function pintarReloj(){
   const el=$('reloj'),keys=Object.keys(D.reloj).sort();
   if(!keys.length){el.innerHTML='<p class="pr-vacio">Cargá los datos del reloj en Registro para ver tu semana.</p>';return;}
-  const [nom,c,u]=PR_A[prAct],h=hoy(),d=[6,5,4,3,2,1,0].map(i=>{const f=sumarDias(h,-i),v=(D.reloj[f]||{})[prAct];return {f,v:v!=null?Number(v):null};});
+  const [nom,c,u]=PR_A[prAct],h=hoy(),d=[6,5,4,3,2,1,0].map(i=>{const f=sumarDias(h,-i),v=prAct==='sueno'?horasSueno(f):(D.reloj[f]||{})[prAct];return {f,v:v!=null?Number(v):null};});
   const con=d.filter(x=>x.v!=null),V=v=>v==null?'–':(prAct==='sueno'?nf(v):miles(Math.round(v)))+(u?' '+u:''),mx=Math.max(1,...con.map(x=>x.v)),tot=con.reduce((a,x)=>a+x.v,0),pm=con.length?tot/con.length:null;
   let k=d.findIndex(x=>x.f===prDia);if(k<0){k=6;while(k>0&&d[k].v==null)k--;}
   const L=['D','L','M','M','J','V','S'],q=d[k];
@@ -4634,11 +4645,15 @@ async function lePantalla(h){
   const n=leN(h.texto),v={},dudas=[],pon=(k,r,p)=>{if(r&&(!v[k]||p>v[k].p))v[k]={v:r.v,seguro:r.seguro,p};};
   const fecha=leFecha(h.texto),cerrado=/\b24[:.]?00\b/.test(n),fases=/sueno (?:profundo|liviano|ligero|rem)/.test(n);
   if(fases||/horas de sueno|sueno nocturno|hora de dormir/.test(n)){
-    let min=0,c=0;for(const re of [/sueno profundo[^\d]{0,12}((?:\d{1,2}\s*h\w*\s*)?(?:\d{1,2}\s*m\w*)?)/,/sueno (?:liviano|ligero)[^\d]{0,12}((?:\d{1,2}\s*h\w*\s*)?(?:\d{1,2}\s*m\w*)?)/,/sueno rem[^\d]{0,12}((?:\d{1,2}\s*h\w*\s*)?(?:\d{1,2}\s*m\w*)?)/]){
-      let m=null;for(const x of n.matchAll(new RegExp(re.source,'g')))if(x[1]&&x[1].trim())m=x[1];if(!m)continue;const H=m.match(/(\d{1,2})\s*h/),M=m.match(/(\d{1,2})\s*m/);if(H||M){min+=(H?+H[1]*60:0)+(M?+M[1]:0);c++;}}
-    let tot=null;for(const x of n.matchAll(/(\d{1,2})\s*h\w*\s*(\d{1,2})\s*min/g)){const q=+x[1]*60+ +x[2];if(q>=120&&q<=960&&(tot==null||q>tot))tot=q;}
-    const ref=c===3?min:null,q=ref&&tot&&Math.abs(tot-ref)<=6?tot:ref||tot;
-    if(q)pon('sueno',{v:Math.round(q/60*100)/100,seguro:ref!=null&&(tot==null||Math.abs(tot-ref)<=6||tot<ref)},3);
+    const DU='(?:(\\d{1,2})\\s*h\\w*\\s*)?(?:(\\d{1,2})\\s*min)?',can=k=>[...n.matchAll(new RegExp('sueno (?:'+k+')[^\\d]{0,12}'+DU,'g'))].map(x=>(+x[1]||0)*60+(+x[2]||0)).filter(x=>x>0&&x<700);
+    const PR=can('profundo'),LI=can('liviano|ligero'),RE=can('rem'),T=[];for(const x of n.matchAll(/(\d{1,2})\s*h\w*\s*(\d{1,2})\s*min/g)){const q=+x[1]*60+ +x[2];if(q>=60&&q<=960)T.push(q);}
+    // De todas las lecturas posibles vale la combinación cuya suma aparece escrita como total
+    let fa=null;for(const a of PR)for(const b of LI)for(const c of RE)for(const q of T)if(Math.abs(a+b+c-q)<=3&&(!fa||Math.abs(a+b+c-q)<Math.abs(fa.s-fa.q)))fa={pr:a,li:b,re:c,s:a+b+c,q};
+    const H=await h.horas(/horas de sueno|duracion total/),hm=H?Math.round(H.v*60):null,tot=fa?fa.q:hm||(T.length?Math.max(...T):PR.length&&LI.length&&RE.length?PR[0]+LI[0]+RE[0]:null);
+    if(tot)pon('sueno',{v:Math.round(tot/60*100)/100,seguro:!!fa&&(hm==null||Math.abs(hm-tot)<=3)||(!fa&&!!H&&H.seguro&&T.includes(hm))},3);
+    const ho=re=>{const m=n.match(re);if(!m)return null;const a=+m[1],b=+m[2];return a<24&&b<60?rmPad(a)+':'+rmPad(b):null;},ini=ho(/(?:hora de dormir|te dormiste)[^\d]{0,12}(\d{1,2})[:.](\d{2})/),fin=ho(/(?:despertaste|hora de despertar)[^\d]{0,12}(\d{1,2})[:.](\d{2})/),nu=(re,a,b)=>{const m=n.match(re),x=m?+m[1]:null;return x!=null&&x>=a&&x<=b?x:null;};
+    const N={};if(fa)Object.assign(N,{pr:fa.pr,li:fa.li,re:fa.re});if(ini&&fin)Object.assign(N,{ini,fin});const pts=nu(/\b(\d{2,3})\s*puntos/,10,100),vf=nu(/vfc promedio[\s\S]{0,40}?(\d{2,3})\s*ms/,5,250);if(pts)N.pts=pts;if(vf)N.vfc=vf;
+    if(v.sueno&&Object.keys(N).length)return {fecha,cerrado,v,dudas,util:true,noche:N};
     return {fecha,cerrado,v,dudas,util:!!v.sueno};
   }
   const esDia=/\bpasos\b|\bsueno\b/.test(n)||/progreso del objetivo/.test(n)||/\d\s*\/\s*\d+\s*kcal/.test(n);
@@ -4687,6 +4702,7 @@ async function leerRelojLocal(texto,files,fRef){
       const base=propia||(con.some(p=>p.cerrado)?sumarDias(hoy(),-1):fRef||hoy());sinFecha=con.length>0&&!propia;
       const pr={};con.forEach(p=>{const q=p.fecha||base,D0=porF[q]=porF[q]||{fecha:q};
         Object.entries(p.v).forEach(([k,x])=>{const id=q+k;if(pr[id]==null?D0[k]==null:x.p>pr[id]){D0[k]=x.v;pr[id]=x.p;const j=dudas.indexOf(k);if(j>=0)dudas.splice(j,1);if(!x.seguro)dudas.push(k);}});
+        if(p.noche)D0.noche={...(D0.noche||{}),...p.noche};
         if(p.ej){D0.ejercicios=[...(D0.ejercicios||[]),{...p.ej,fecha:q}];dudas.push(...p.dudas);}});
       if(sinFecha)dudas.push('fecha');
     }
@@ -4714,12 +4730,12 @@ function leSemana(R){const g={};R.forEach(x=>{const k=new Date(x.f+'T12:00').get
 function suenoLocal(m){
   const s=statsSueno(m),p=statsSueno(mesAnt(m)),R=diasMes(m).filter(d=>d.h!=null).map(d=>({f:d.f,v:Number(d.h)})),w=leSemana(R),H=x=>nf(x)+' h',mn=x=>Math.round(Math.abs(x)*60)+' min',C=[];
   const muy=R.filter(x=>x.v<5).length,sw=s.semanas.filter(x=>x.n>1);
-  if(s.prom<7)C.push(`Te faltan unos ${mn(7-s.prom)} por noche para promediar 7 horas. Probá acostarte ese rato antes, siempre a la misma hora.`);
+  if(s.prom<SU_MIN)C.push(`Te faltan unos ${mn(SU_MIN-s.prom)} por día para promediar 8 horas. Probá acostarte ese rato antes, siempre a la misma hora.`);
   if(s.max-s.min>=2.5)C.push(`Entre tu noche más larga y la más corta hay ${H(s.max-s.min)}. Horarios más parejos ayudan a descansar mejor.`);
   if(w&&w.alto[1]-w.bajo[1]>=.5)C.push(`Los ${w.bajo[0]} son tu punto flojo: cuidá esa noche.`);
   if(muy>=3)C.push(`Tuviste ${muy} noches de menos de 5 horas. Si se repite o te sentís cansado de día, consultalo con un profesional de la salud.`);
   if(!C.length)C.push('Venís bien: mantené los mismos horarios.');
-  return {resumen:`Dormiste ${H(s.total)} en ${s.n} noches, un promedio de ${H(s.prom)}. ${s.bajas?`${s.bajas} ${s.bajas===1?'noche quedó':'noches quedaron'} por debajo de 7 horas.`:'Todas las noches llegaron a 7 horas.'}`,
+  return {resumen:`Dormiste ${H(s.total)} en ${s.n} noches, un promedio de ${H(s.prom)}. ${s.bajas?`${s.bajas} ${s.bajas===1?'noche quedó':'noches quedaron'} por debajo de 8 horas.`:'Todas las noches llegaron a 8 horas.'}`,
     variacion:p.n>2?(Math.abs(s.prom-p.prom)<.09?`El promedio quedó igual que en ${rmNombre(mesAnt(m),false)}.`:`Dormís ${mn(s.prom-p.prom)} ${s.prom>p.prom?'más':'menos'} por noche que en ${rmNombre(mesAnt(m),false)}.`):sw.length>1?`Todavía no hay un mes anterior para comparar. Por semana pasaste de ${H(sw[0].prom)} a ${H(sw[sw.length-1].prom)} por noche.`:'Todavía no hay otro período para comparar.',
     patron:`La noche más corta fue de ${H(s.min)} y la más larga de ${H(s.max)}.${w?` Dormís más los ${w.alto[0]} (${H(w.alto[1])}) y menos los ${w.bajo[0]} (${H(w.bajo[1])}).`:''}`,consejos:C.slice(0,3)};
 }
@@ -4744,7 +4760,7 @@ function reporteLocal(mes){
   const kc=[rm.kcalTot!=null?`Gastaste ${miles(rm.kcalTot)} kcal en movimiento.`:x.kcal!=null?`Gastaste ${miles(Math.round(x.kcal))} kcal en movimiento.`:null,rm.kcalProm!=null?`Son ${miles(rm.kcalProm)} por día.`:null].filter(Boolean),cd=r.comidas_por_dia.filter(c=>c.kcal>0);
   if(cd.length)kc.push(`Registraste comidas en ${cd.length} ${cd.length===1?'día':'días'}, con un promedio de ${miles(Math.round(cd.reduce((q,c)=>q+c.kcal,0)/cd.length))} kcal y ${Math.round(cd.reduce((q,c)=>q+c.proteina,0)/cd.length)} g de proteína.`);
   if(kc.length)S.push('CALORÍAS\n'+kc.join(' '));
-  if(ss.n>2){const z=suenoLocal(mes);S.push('SUEÑO\n'+z.resumen);if(ss.prom<7)Q.push('Dormir más parejo: '+z.consejos[0].charAt(0).toLowerCase()+z.consejos[0].slice(1));}
+  if(ss.n>2){const z=suenoLocal(mes);S.push('SUEÑO\n'+z.resumen);if(ss.prom<SU_MIN)Q.push('Dormir más parejo: '+z.consejos[0].charAt(0).toLowerCase()+z.consejos[0].slice(1));}
   const g=r.registros_cuerpo.filter(q=>q.peso!=null).sort((q,w)=>q.fecha<w.fecha?-1:1);
   if(g.length){const i=g[0],u=g[g.length-1],d=(k,n,un)=>i[k]!=null&&u[k]!=null&&i!==u?`${n}: de ${nf(i[k])} a ${nf(u[k])}${un}.`:u[k]!=null?`${n}: ${nf(u[k])}${un}.`:null;S.push('CUERPO\n'+[d('peso','Peso',' kg'),d('grasa','Grasa',' %'),d('musculo','Músculo',' kg'),d('visceral','Grasa visceral','')].filter(Boolean).join(' '));}
   const ev=a?[cmp('Pasos por día',pd,apd,''),cmp('Calorías',x.kcal,a.kcal,' kcal')].filter(Boolean):[];
@@ -4833,6 +4849,7 @@ function aplicarAnalisis(v){
   dias.forEach(d=>{
     const r={};
     ['pasos','kcal','fc','sueno'].forEach(k=>{if(d[k]!=null&&Number.isFinite(Number(d[k])))r[k]=Number(d[k]);});
+    if(d.noche&&typeof d.noche==='object'&&r.sueno!=null)r.noche=d.noche;else if(r.sueno!=null&&(D.reloj[d.fecha]||{}).noche&&Math.abs(Number(D.reloj[d.fecha].sueno)-r.sueno)>.05)r.noche={};
     ['salud','analisis'].forEach(k=>{if(d[k]!=null&&String(d[k]).trim())r[k]=String(d[k]).trim();});
     let conCardio=false;
     (Array.isArray(d.ejercicios)?d.ejercicios:[]).forEach(e=>{const c=registrarCardioReloj(e,d.fecha);if(c){conCardio=true;cardio.total++;if(c.nuevo)cardio.nuevos++;cardio.porTipo[c.tipo]=(cardio.porTipo[c.tipo]||0)+1;}});
@@ -6077,7 +6094,7 @@ function pintarRevReloj(){
   const m=v.mensual||{};
   el.innerHTML=`<h3 class="le-h">${v.tipo==='mensual'?'Revisá el reporte del mes':'Revisá lo que leí'}</h3><p class="le-p">${v.sinFecha?'No vi la fecha en las capturas: revisá el día. ':''}${du.some(x=>x!=='fecha')?'Fijate en los marcados con ?.':'Comparalo con tu pantalla y guardá.'}${v.sinDatos?` ${v.sinDatos===1?'Una imagen no tenía':v.sinDatos+' imágenes no tenían'} datos del reloj.`:''}</p>`+(v.tipo==='mensual'
     ?`<div class="le-g">${f('mes','Mes',v.mes,'month')}${RL_M.map(([k,n])=>c('m.'+k,n,m[k],k,k==='suenoProm')).join('')}</div>`
-    :v.dias.map((d,i)=>`<div class="le-g">${f(i+'.fecha','Día',d.fecha,'date')}${RL_D.some(([k])=>d[k]!=null)?RL_D.map(([k,n])=>c(i+'.'+k,n,d[k],k)).join(''):''}${(d.ejercicios||[]).map((e,j)=>`<h4>${esc(e.nombre||'Entreno')}</h4><label class="le-f${du.includes('tipo')?' duda':''}"><span>Tipo</span><select data-r="${i}.e.${j}.tipo">${opcionesTipoCardio(e.tipo||'otro')}</select></label>${RL_E.map(([k,n])=>c(`${i}.e.${j}.${k}`,n,e[k],k)).join('')}`).join('')}</div>`).join(''))
+    :v.dias.map((d,i)=>`<div class="le-g">${f(i+'.fecha','Día',d.fecha,'date')}${RL_D.some(([k])=>d[k]!=null)?RL_D.map(([k,n])=>c(i+'.'+k,n,d[k],k)).join(''):''}${d.noche?`<p class="su-lei">${[d.sueno?suHM(d.sueno)+' de sueño':'',d.noche.ini?`de ${d.noche.ini} a ${d.noche.fin}`:'',d.noche.pr?`profundo ${suHM(d.noche.pr/60)}, liviano ${suHM(d.noche.li/60)}, REM ${suHM(d.noche.re/60)}`:'',d.noche.pts?d.noche.pts+' puntos':''].filter(Boolean).join(' · ')}</p>`:''}${(d.ejercicios||[]).map((e,j)=>`<h4>${esc(e.nombre||'Entreno')}</h4><label class="le-f${du.includes('tipo')?' duda':''}"><span>Tipo</span><select data-r="${i}.e.${j}.tipo">${opcionesTipoCardio(e.tipo||'otro')}</select></label>${RL_E.map(([k,n])=>c(`${i}.e.${j}.${k}`,n,e[k],k)).join('')}`).join('')}</div>`).join(''))
     +`<div class="le-acc"><button type="button" class="ag-pri" id="rm-ok">Guardar</button><button type="button" class="pr-sec" id="rm-no">Descartar</button></div>`;
   $('rm-no').onclick=()=>{rlPend=null;pintarRevReloj();msg('msg-rm','Descartado. No se guardó nada.');};
   $('rm-ok').onclick=guardarRevReloj;
@@ -6093,10 +6110,12 @@ async function guardarRevReloj(){
   const antes=JSON.stringify(D),ar=aplicarAnalisis(v);
   if(!ar.nDias&&!ar.nMens){msg('msg-rm','No hay datos para guardar.',true);return;}
   if(!guardar()){D=JSON.parse(antes);msg('msg-rm','No se guardó: el almacenamiento está lleno.',true);return;}
+  const conN=v.dias.filter(d=>d.noche).map(d=>d.fecha).sort().pop();
   rlPend=null;pintarRevReloj();RL_PER=ar.esMes?'mes':'dia';
   document.querySelectorAll('#rl-per button').forEach(x=>x.classList.toggle('on',x.dataset.per===RL_PER));
   refrescar();$('rl-per-sel').value=ar.esMes?ar.mes:ar.fechaMax;pintarRelojPeriodo();
   if(ar.esMes&&ar.mes){$('rm-mes').value=ar.mes;rmMostrarMes(ar.mes);const ok=await generarReporteMes(ar.mes);msg('msg-rm',`Listo: guardé ${rmNombre(ar.mes,false)}${ok?' y armé el reporte del mes, abajo':''}.`);}
+  else if(conN){msg('msg-rm','Listo: guardé tu noche.');suF=conN;pintarSuenoDia();navB('sueno').click();scrollTo(0,0);}
   else msg('msg-rm',`Listo: guardé ${ar.nDias} día${ar.nDias===1?'':'s'} del reloj.${textoCardio(ar.cardio)}`);
 }
 async function leerRel(texto,files){
@@ -6153,7 +6172,7 @@ function pintarPerfilPills(){
 }
 $('pf-pills').addEventListener('click',e=>{
   const pmet=e.target.closest&&e.target.closest('[data-pill]');if(pmet){irMetrica(pmet.dataset.pill==='kcal'?'kcal':'pasos');return;}
-  if(e.target.closest&&e.target.closest('.pf-stat-su')){irMetrica('sueno');return;}
+  if(e.target.closest&&e.target.closest('.pf-stat-su')){navB('sueno').click();scrollTo(0,0);return;}
   document.querySelector('nav button[data-v="registro"]').click();
   irCM('reloj');
   $('rm-pega').focus();
@@ -6629,16 +6648,16 @@ function pintarInicio(){
   const S=planSemana(),v=trLee(),d=v?S.plan.find(x=>x.n===v.dia):S.sig,el=$('in-hoy');
   el.innerHTML=`<span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${NEO_IC[d&&esCardioDia(d)?'hiit':'fuerza']||''}</svg></span><span class="in-t"><small>${v?'En curso':!d?'Semana cumplida':S.hoyHecho?'Hoy ya entrenaste. Sigue':S.esHoy?'Hoy te toca':'Próximo entreno'}</small><b>${d?esc(diaCorto(d.n)):`${S.H.size} de ${S.dias} días hechos`}</b></span>${d?`<button type="button" class="ag-pri" id="in-ya">${v?'Seguir':S.hoyHecho?'Ver':'Empezar'}</button>`:''}`;
   if($('in-ya'))$('in-ya').onclick=()=>{navB('plan').click();if(!S.hoyHecho||v)trAbrir(d);};
-  const c=$('in-cons'),fd=ftDias(),es=estancados()[0],L=[...(livMotivo()?[['liv',livMotivo()+' En Rutinas podés pasar a una semana liviana.']]:[]),...(conLista||[]),...(es?[['est',`${es.ej}: ${es.e.sem} semanas sin mejorar. En Progreso › Fuerza te digo qué probar.`]]:[]),...(fd>=28?[['foto',`Pasaron ${fd} días de tu última foto. Sacá una con guía en Registro › Fotos.`]]:[])],x=L.find(q=>q[0]==='liv')||L.find(q=>q[0]==='warn')||L.find(q=>q[0]==='foto')||L.find(q=>q[0]==='est')||L.find(q=>q[0]==='ok')||L[0];c.hidden=!x;if(x)c.innerHTML=`<span aria-hidden="true">${x[0]==='ok'?'✅':'💡'}</span><p>${x[1]}</p>`;
+  const c=$('in-cons'),fd=ftDias(),es=estancados()[0],sh=horasSueno(hoy()),L=[...(sh!=null&&sh<5.5?[['sue',`Dormiste ${suHM(sh)}. Si entrenás hoy, elegí la versión corta o bajá un poco el peso.`]]:[]),...(livMotivo()?[['liv',livMotivo()+' En Rutinas podés pasar a una semana liviana.']]:[]),...(conLista||[]),...(es?[['est',`${es.ej}: ${es.e.sem} semanas sin mejorar. En Progreso › Fuerza te digo qué probar.`]]:[]),...(fd>=28?[['foto',`Pasaron ${fd} días de tu última foto. Sacá una con guía en Registro › Fotos.`]]:[])],x=L.find(q=>q[0]==='sue')||L.find(q=>q[0]==='liv')||L.find(q=>q[0]==='warn')||L.find(q=>q[0]==='foto')||L.find(q=>q[0]==='est')||L.find(q=>q[0]==='ok')||L[0];c.hidden=!x;if(x)c.innerHTML=`<span aria-hidden="true">${x[0]==='ok'?'✅':'💡'}</span><p>${x[1]}</p>`;
   const w=new Date(hoy()+'T12:00:00').getDay(),R=w===0?hoy():w===1?sumarDias(hoy(),-1):null,re=$('in-resu'),h=R?resumenSemana(luDe(R)):'';re.hidden=!h;re.innerHTML=h;
   const a=$('act-resu'),h2=resumenSemana(luDe(hoy()));a.hidden=!h2;a.innerHTML=h2;
 }
 function resumenSemana(lu){
   const F=Array.from({length:7},(_,i)=>sumarDias(lu,i)).filter(f=>f<=hoy()),S=planSemana(lu),pr=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,rj=k=>F.map(f=>(D.reloj[f]||{})[k]).filter(v=>v!=null).map(Number);
-  const co=F.map(f=>(D.comidas[f]||[])).filter(l=>l.length),kc=pr(co.map(l=>l.reduce((a,x)=>a+(Number(x.kcal)||0),0))),pt=pr(co.map(l=>l.reduce((a,x)=>a+(Number(x.prot)||0),0))),pa=pr(rj('pasos')),su=pr(rj('sueno')),mp=proteina(),mk=metaKcal();
+  const co=F.map(f=>(D.comidas[f]||[])).filter(l=>l.length),kc=pr(co.map(l=>l.reduce((a,x)=>a+(Number(x.kcal)||0),0))),pt=pr(co.map(l=>l.reduce((a,x)=>a+(Number(x.prot)||0),0))),pa=pr(rj('pasos')),su=pr(F.map(horasSueno).filter(v=>v!=null)),mp=proteina(),mk=metaKcal();
   if(!S.H.size&&!co.length&&pa==null&&su==null)return '';
   const pesos=serie('peso'),p1=pesos.filter(x=>x.f<=F[F.length-1]).pop(),p0=pesos.filter(x=>x.f<lu).pop(),dp=p1&&p0&&p1.f>=lu?p1.v-p0.v:null,fin=F.length===7;
-  const X=[['Entrenos',`${S.H.size}/${S.dias}`,S.H.size/S.dias,'#5AC8FF']];if(pt!=null&&mp)X.push(['Proteína',`${Math.round(pt)} g`,pt/mp,'#36E0A0']);if(pa!=null)X.push(['Pasos',miles(pa),pa/8000,'#FF9F45']);if(su!=null)X.push(['Sueño',`${nf(su)} h`,su/7,'#A78BFF']);
+  const X=[['Entrenos',`${S.H.size}/${S.dias}`,S.H.size/S.dias,'#5AC8FF']];if(pt!=null&&mp)X.push(['Proteína',`${Math.round(pt)} g`,pt/mp,'#36E0A0']);if(pa!=null)X.push(['Pasos',miles(pa),pa/8000,'#FF9F45']);if(su!=null)X.push(['Sueño',`${nf(su)} h`,su/SU_MIN,'#A78BFF']);
   const pe=[...X].sort((a,b)=>a[2]-b[2])[0],Q={Entrenos:`Elegí ahora qué días vas a hacer ${S.dias===1?'el entreno':`los ${S.dias} entrenos`} y tratá de no moverlos.`,'Proteína':`Llegá a ${mp} g de proteína: sumá una porción en el desayuno o la merienda.`,Pasos:`Sumá una caminata de 15 minutos por día.`,'Sueño':'Acostate 30 minutos antes, al menos cuatro noches.'};
   const foco=pe[2]>=.95?'Repetí lo mismo: estuviste muy cerca de todo.':Q[pe[0]];
   return `<p class="ul-f"><b>${fin?'Resumen de tu semana':'Cómo viene tu semana'}</b><span>${fmt(lu).slice(0,5)} al ${fmt(F[F.length-1]).slice(0,5)}${dp!=null?` · peso ${Math.abs(dp)<.05?'igual':(dp>0?'+':'−')+nf(Math.abs(dp))+' kg'}`:''}${kc!=null&&mk?` · ${miles(kc)} kcal por día`:''}</span></p>
@@ -6956,12 +6975,84 @@ $('ve-l').onclick=async e=>{
   if(v==='des'){const x=leerLS(VE_ANTES,null);if(x){await veVuelve(x.d);$('ve-l').innerHTML='<p class="ok">Listo: quedó como estaba antes.</p>';}return;}
   veElige(Number(v),b.dataset.f);
 };
+/* SUEÑO: noche del reloj + siestas. La meta es de 8 a 9 horas por día, contando las dos cosas */
+const SU_MIN=8,SU_MAX=9;let suF=null;
+const suSies=f=>((D.reloj[f]||{}).siestas||[]).filter(x=>x&&x.m>0),suSm=f=>suSies(f).reduce((a,x)=>a+Number(x.m),0),suNoc=f=>{const x=D.reloj[f];return x&&x.sueno!=null?Number(x.sueno):null;};
+const suTot=f=>{const n=suNoc(f),s=suSm(f);return n==null&&!s?null:(n||0)+s/60;};
+const suHM=h=>{const m=Math.round(h*60),a=Math.floor(m/60),b=m%60;return a?`${a} h${b?` ${b} min`:''}`:`${b} min`;};
+const suMi=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null;},suRel=m=>{m=((Math.round(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60);};
+/* A qué hora te despertás en general: la mediana de tus últimas noches con horario */
+function suAcostate(){
+  const L=[];for(let i=0;i<14;i++){const n=(D.reloj[sumarDias(hoy(),-i)]||{}).noche,m=n&&suMi(n.fin);if(m!=null)L.push(m);}
+  if(!L.length)return null;L.sort((a,b)=>a-b);const d=L[Math.floor(L.length/2)];return {des:suRel(d),aco:suRel(Math.round((d-(SU_MIN+SU_MAX)/2*60)/5)*5),n:L.length};
+}
+function suConsejo(f){
+  const t=suTot(f),n=suNoc(f),S=suSies(f),h=new Date(),esH=f===hoy(),tar=S.find(x=>suMi(x.h)>=17*60),lar=S.find(x=>x.m>60);
+  if(n==null)return S.length?'Falta cargar la noche para saber si llegaste a tu meta.':'';
+  if(tar)return 'Una siesta después de las 17 puede hacer que te cueste dormirte a la noche. Mejor más temprano.';
+  if(lar&&t>=SU_MIN)return 'Llegaste a tu meta. Las siestas largas pueden dejarte pesado: si te pasa, probá con 20 o 30 minutos.';
+  if(t<5.5)return esH?`Dormiste poco. Si entrenás hoy, elegí la versión corta o bajá el peso.${!S.length&&h.getHours()<16?' Una siesta de 20 a 30 minutos antes de las 16 te puede ayudar.':''} Evitá manejar si tenés sueño.`:'Fue un día de muy poco sueño. Si se repite seguido, consultalo con un médico.';
+  if(t<SU_MIN)return esH&&!S.length&&h.getHours()<16?'Una siesta de 20 a 30 minutos antes de las 16 te acerca a tu meta sin sacarte el sueño de la noche.':'Acostarte un rato antes, siempre a la misma hora, es lo que más ayuda.';
+  return t<=SU_MAX+.25?'Estás en tu meta. Mantené los mismos horarios.':'Dormiste más que tu meta. Un día suelto está bien, sobre todo si venías durmiendo poco.';
+}
+const suDias=()=>Object.keys(D.reloj||{}).filter(f=>suTot(f)!=null&&f<=hoy()).sort();
+function pintarSuenoDia(){
+  const el=$('su-dia');if(!el)return;const F=suDias();if(!suF||suF>hoy())suF=hoy();
+  const f=suF,x=D.reloj[f]||{},n=suNoc(f),S=suSies(f),t=suTot(f),N=x.noche||{},pct=t==null?0:Math.min(100,t/SU_MIN*100),falta=t==null?null:SU_MIN-t;
+  $('su-ant').disabled=!F.some(d=>d<f);$('su-sig').disabled=f>=hoy();$('su-fe').textContent=f===hoy()?'Hoy':f===sumarDias(hoy(),-1)?'Ayer':fmt(f);
+  const FS=[['Profundo',N.pr,'#8B5CF6'],['Liviano',N.li,'#5B8CFF'],['REM',N.re,'#FF8FB1']].filter(q=>q[1]>0),sf=FS.reduce((a,q)=>a+q[1],0);
+  // El día completo, de 20 a 20, para ver juntas la noche y las siestas
+  const X=m=>(((m-1200)%1440+1440)%1440)/14.4,B=[],i0=suMi(N.ini),i1=suMi(N.fin);if(i0!=null&&i1!=null)B.push([X(i0),((i1-i0+1440)%1440)/14.4,'']);S.forEach(s=>{const a=suMi(s.h);if(a!=null)B.push([X(a),s.m/14.4,'s']);});
+  el.innerHTML=`<div class="su-h"><div class="ob-a su-a" style="--c:${t==null?'#5B6699':t>=SU_MIN?'#36E0A0':t<5.5?'#FF8A6B':'#A78BFF'}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle class="v" cx="40" cy="40" r="34" pathLength="100" style="stroke-dasharray:${pct} 100;${t?'':'opacity:0'}"/></svg><b>${t==null?'–':`${Math.floor(Math.round(t*60)/60)}<i>h</i>${p2(Math.round(t*60)%60)}`}<small>de 8 a 9 h</small></b></div>
+      <div class="su-r"><p class="su-e ${t==null?'':t>=SU_MIN?'ok':'mal'}">${t==null?'Todavía sin datos':falta>.02?`Te faltan ${suHM(falta)}`:t<=SU_MAX+.25?'¡Meta cumplida!':'Más que tu meta'}</p>
+        <p><span>🌙 Noche</span><b>${n==null?'–':suHM(n)}</b></p><p><span>😴 Siesta</span><b>${S.length?suHM(suSm(f)/60):'–'}</b></p>${N.pts?`<p><span>⭐ Puntaje del reloj</span><b>${N.pts}</b></p>`:''}</div></div>
+    ${B.length?`<div class="su-t" role="img" aria-label="${i0!=null?`Dormiste de ${N.ini} a ${N.fin}`:'Horario de tus siestas'}"><div>${B.map(b=>`<i class="${b[2]}" style="left:${b[0]}%;width:${Math.max(1.2,Math.min(b[1],100-b[0]))}%"></i>`).join('')}</div><p><span>20 h</span><span>2 h</span><span>8 h</span><span>14 h</span><span>20 h</span></p></div>${i0!=null?`<p class="su-ho"><span>Te dormiste <b>${N.ini}</b></span><span>Te despertaste <b>${N.fin}</b></span></p>`:''}`:''}
+    ${FS.length>1?`<div class="cq-b su-f" aria-hidden="true">${FS.map(q=>`<i style="flex:${q[1]};background:${q[2]}"></i>`).join('')}</div><div class="su-l">${FS.map(q=>`<p><i style="background:${q[2]}"></i><span>${q[0]}</span><b>${suHM(q[1]/60)}</b><em>${Math.round(q[1]/sf*100)} %</em></p>`).join('')}${N.vfc?`<p><i style="background:#3DD9E8"></i><span>Variabilidad cardíaca</span><b>${N.vfc} ms</b><em></em></p>`:''}</div>`:''}
+    ${suConsejo(f)?`<p class="rs-f su-c">${suConsejo(f)}</p>`:''}
+    <button type="button" class="${n==null?'ag-pri':'pr-sec'}" data-su="cap">${n==null?'Leer captura del reloj':'Leer otra captura'}</button>`;
+  const L=$('su-lis');L.innerHTML=S.length?S.map((s,i)=>`<div><span><b>${suHM(s.m/60)}</b><small>${suMi(s.h)!=null?`de ${s.h} a ${suRel(suMi(s.h)+Number(s.m))}`:''}</small></span><button type="button" data-suq="${i}" aria-label="Quitar siesta de ${suHM(s.m/60)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>`).join(''):'';
+  $('su-sd').textContent=f===hoy()?'La de hoy':`La del ${fmt(f)}`;$('su-no-det').open=$('su-no-det').open;if(document.activeElement!==$('su-ini')&&document.activeElement!==$('su-fin')){$('su-ini').value=N.ini?suRel(suMi(N.ini)):'';$('su-fin').value=N.fin?suRel(suMi(N.fin)):'';}
+  pintarSuenoSem();
+}
+function pintarSuenoSem(){
+  const h=hoy(),L=[6,5,4,3,2,1,0].map(i=>{const f=sumarDias(h,-i);return {f,n:suNoc(f),s:suSm(f)/60,t:suTot(f)};}),C=L.filter(x=>x.n!=null),mx=10.5,pm=C.length?C.reduce((a,x)=>a+x.t,0)/C.length:null,fa=C.reduce((a,x)=>a+Math.max(0,SU_MIN-x.t),0),ok=C.filter(x=>x.t>=SU_MIN-.02).length,a=suAcostate();
+  $('su-sem').innerHTML=`<p class="ul-f"><b>Tus últimos 7 días</b><span>${pm==null?'Cargá una noche para empezar':`Promedio ${suHM(pm)}, con siestas`}</span></p>
+    <div class="su-g"><i class="su-me" style="bottom:calc(22px + (100% - 22px)*${SU_MIN/mx});height:calc((100% - 22px)*${(SU_MAX-SU_MIN)/mx})"><em>meta</em></i>${L.map(x=>`<button type="button" data-suf="${x.f}" class="${x.f===suF?'on':''}" aria-label="${fmt(x.f)}: ${x.t==null?'sin datos':suHM(x.t)}"><span>${x.s?`<u style="height:${Math.min(100,x.s/mx*100)}%"></u>`:''}${x.n?`<s style="height:${Math.min(100,x.n/mx*100)}%"></s>`:''}</span><small>${'DLMXJVS'[new Date(x.f+'T12:00:00').getDay()]}</small></button>`).join('')}</div>
+    <p class="su-y"><span><i style="background:#8B7BFF"></i>Noche</span><span><i style="background:#FFB86B"></i>Siesta</span></p>
+    ${C.length?`<div class="ob-d"><div><small>En meta</small><b>${ok}<em class="su-u">/${C.length}</em></b><em>días</em></div><div><small>Te faltaron</small><b>${fa<.02?'0 h':nf(fa,fa<10?1:0)+' h'}</b><em>en la semana</em></div><div><small>Más larga</small><b>${nf(Math.max(...C.map(x=>x.n)),1)} h</b><em>de noche</em></div></div>`:''}
+    ${a?`<p class="rs-f"><b>Para esta noche</b>Si te despertás a las ${a.des}, como venís haciendo, acostate cerca de las <strong>${a.aco}</strong> para dormir 8 horas y media.</p>`:''}<button type="button" class="tr-lk" data-su="mes">Ver el mes completo</button>`;
+}
+function suGuarda(f,g){const x={...(D.reloj[f]||{})};g(x);if(!Object.keys(x).length)delete D.reloj[f];else D.reloj[f]=x;guardar();refrescar();}
+$('v-sueno').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='su-ant'){const L=suDias().filter(x=>x<suF);if(L.length){suF=L.pop();pintarSuenoDia();}return;}
+  if(b.id==='su-sig'){suF=suDias().find(x=>x>suF)||hoy();pintarSuenoDia();return;}
+  if(d.suf){suF=d.suf;pintarSuenoDia();const q=$('su-sem').querySelector(`[data-suf="${suF}"]`);if(q)q.focus({preventScroll:true});$('su-dia').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(d.sum){$('su-min').value=d.sum;suChips();suHora();return;}
+  if(d.suq!=null){const i=Number(d.suq);suGuarda(suF,x=>{x.siestas=suSies(suF).filter((_,j)=>j!==i);if(!x.siestas.length)delete x.siestas;});msg('msg-su','Siesta quitada.');return;}
+  if(d.su==='cap'){navB('registro').click();irCM('reloj');$('rm-img').value='';$('rm-img').click();return;}
+  if(d.su==='mes'){irMetrica('sueno');return;}
+  if(b.id==='su-ok'){
+    const m=Math.round(Number($('su-min').value)),h=$('su-hor').value;if(!(m>=5&&m<=300)){msg('msg-su','Poné entre 5 minutos y 5 horas.',true);return;}
+    if(suMi(h)==null){msg('msg-su','Falta a qué hora empezó.',true);return;}
+    const ya=new Date(),N=(D.reloj[suF]||{}).noche||{},i0=suMi(N.ini),i1=suMi(N.fin);if(suF===hoy()&&suMi(h)>ya.getHours()*60+ya.getMinutes()){msg('msg-su','Esa hora todavía no llegó.',true);return;}
+    if(i0!=null&&i1!=null&&((suMi(h)-i0+1440)%1440<(i1-i0+1440)%1440||(i0-suMi(h)+1440)%1440<m)){msg('msg-su','Ese horario se pisa con la noche que cargaste.',true);return;}
+    const a=suMi(h);if(suSies(suF).some(s=>{const q=suMi(s.h);return a<q+Number(s.m)&&q<a+m;})){msg('msg-su','Ya cargaste una siesta en ese horario.',true);return;}
+    const f=suF;suGuarda(f,x=>{x.siestas=[...suSies(f),{h,m}].sort((p,q)=>p.h<q.h?-1:1);});suHoraTocada=false;msg('msg-su',`Listo: sumé ${suHM(m/60)} de siesta.`);return;}
+  if(b.id==='su-no-ok'){
+    const a=suMi($('su-ini').value),z=suMi($('su-fin').value);if(a==null||z==null){msg('msg-su-n','Poné las dos horas.',true);return;}const m=(z-a+1440)%1440;if(m<30||m>960){msg('msg-su-n','Revisá las horas: da '+suHM(m/60)+'.',true);return;}
+    suGuarda(suF,x=>{x.sueno=Math.round(m/60*100)/100;x.noche={ini:suRel(a),fin:suRel(z)};});msg('msg-su-n',`Listo: ${suHM(m/60)} de noche.`);}
+};
+let suHoraTocada=false;
+const suHora=()=>{if(suHoraTocada)return;const d=new Date();$('su-hor').value=suF===hoy()?suRel(d.getHours()*60+d.getMinutes()-(Number($('su-min').value)||30)):'15:00';};
+const suChips=()=>document.querySelectorAll('[data-sum]').forEach(b=>{const on=b.dataset.sum===$('su-min').value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+$('su-hor').onchange=()=>{suHoraTocada=true;};$('su-min').oninput=()=>{suChips();suHora();};
 function refrescar(){
   pintarTuProgreso();pintarProgresoNuevo();pintarObjetivo();pintarPerfilOculto();pintarRecordatorios();
   pintarCalorias();pintarRegistros();pintarGaleria();pintarCintura();pintarDatosRes();
   pintarEvolucion();pintarProgreso();pintarObjetivosProgreso();pintarPasosMes();pintarFuerza();pintarReloj();pintarRelojPeriodo();pintarRelojMes();pintarPerfilResumen();pintarPerfilPills();pintarPillsSueno();pintarMet('pasos');pintarMet('kcal');proyeccion();consejos();
   pintarSelectAlimentos();pintarComidas();pintarBalance();
-  pintarPlan();pintarHistorial();pintarHoyEntreno();pintarMaquinas();pintarLiviana();pintarEstanca();pintarInicio();pintarRapido();if(avListo)avSube();
+  pintarPlan();pintarHistorial();pintarHoyEntreno();pintarSuenoDia();suHora();pintarMaquinas();pintarLiviana();pintarEstanca();pintarInicio();pintarRapido();if(avListo)avSube();
   pintarEstrategia();pintarEstilo();pintarRecomp();pintarObjTab();pintarHiitProgreso();pintarPlanComidas();pintarComposicion();pintarResumenAnalisis();pintarObjAlim();pintarSueno();
 }
 function proyeccion(){
@@ -7308,7 +7399,7 @@ document.querySelectorAll('#rg-tabs button').forEach(b=>b.onclick=()=>irCM(b.dat
 $('rg-tabs').onkeydown=e=>{const L=[...e.currentTarget.children],i=L.indexOf(document.activeElement);if(i<0||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;const b=L[(i+(e.key==='ArrowLeft'?-1:1)+L.length)%L.length];irCM(b.dataset.cm);b.focus();};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#atleta animate,#atleta animateTransform').forEach(n=>n.remove());
 /* NAVEGACIÓN 2.0: cinco secciones abajo y, cuando hace falta, pestañas arriba */
-const GRUPOS={inicio:['perfil'],rutina:['plan'],comidas:['comidas'],progreso:['progreso','composicion','objetivo'],registro:['registro','datos']},ultGrupo={};
+const GRUPOS={inicio:['perfil'],rutina:['plan'],comidas:['comidas'],progreso:['progreso','sueno','composicion','objetivo'],registro:['registro','datos']},ultGrupo={};
 const NAV=document.querySelector('nav');
 const BARRA=$('barra');
 [BARRA,NAV].forEach(c=>{const i=document.createElement('i');i.className='lente';i.setAttribute('aria-hidden','true');c.prepend(i);});
@@ -7380,9 +7471,9 @@ $('tema-b').onclick=()=>{const t=document.documentElement.dataset.tema==='claro'
 /* Métricas del mes: calorías, pasos o sueño */
 /* RECORDATORIOS que llegan con la app cerrada. La configuración es de cada dispositivo; el servidor solo recibe
    los horarios y los textos de los avisos, nunca tus registros. */
-const AV_KEY='gym-avisos-v1',AV_DEF={on:false,e:{on:true,h:'18:00'},c:{on:true,h:'21:00'},b:{on:true,h:'08:00'},r:{on:true,h:'20:00'},f:{on:true,h:'10:00'}};
+const AV_KEY='gym-avisos-v1',AV_DEF={on:false,e:{on:true,h:'18:00'},c:{on:true,h:'21:00'},b:{on:true,h:'08:00'},r:{on:true,h:'20:00'},f:{on:true,h:'10:00'},s:{on:false,h:'23:00'}};
 let avC=Object.assign({},AV_DEF,leerLS(AV_KEY,{})),avUlt='',avTrab=false;
-const AV_T={e:['Entreno','Los días de tu plan, si todavía no entrenaste'],c:['Comidas','Todos los días, si anotaste menos de tres'],b:['Balanza','El 15 y el 30 de cada mes'],r:['Resumen','Los domingos: cómo fue tu semana'],f:['Foto del mes','El mismo día de cada mes que tu última foto']};
+const AV_T={e:['Entreno','Los días de tu plan, si todavía no entrenaste'],c:['Comidas','Todos los días, si anotaste menos de tres'],b:['Balanza','El 15 y el 30 de cada mes'],r:['Resumen','Los domingos: cómo fue tu semana'],f:['Foto del mes','El mismo día de cada mes que tu última foto'],s:['Ir a dormir','Todas las noches, para llegar a 8 horas']};
 function avReglas(){
   const R=[],S=planSemana(),rep={3:[1,3,5],4:[1,2,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5,6]}[S.dias]||[1,3,5];
   if(avC.e.on){
@@ -7393,6 +7484,7 @@ function avReglas(){
   if(avC.b.on)R.push({id:'b',h:avC.b.h,mes:[15,30],t:'Hoy toca la balanza',b:'Mejor en ayunas, antes de desayunar.',v:'registro',salta:'b'});
   if(avC.r.on)R.push({id:'r',h:avC.r.h,dias:[0],t:'Tu resumen de la semana',b:'Mirá cómo te fue y en qué enfocarte.',v:'perfil'});
   if(avC.f.on){const u=D.fotos.map(x=>x.f).sort().pop();R.push({id:'f',h:avC.f.h,mes:[u?Math.min(28,Number(u.slice(8))):1],t:'Foto del mes',b:'Tu foto anterior te sirve de guía para repetir la pose.',v:'fotos',salta:'f'});}
+  if(avC.s.on)R.push({id:'s',h:avC.s.h,t:'Hora de ir a dormir',b:'Tu meta es dormir de 8 a 9 horas.',v:'sueno'});
   return R;
 }
 const avPuede=()=>iaPropia&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
@@ -7435,7 +7527,7 @@ function pintarAvisos(){
 $('av-cont').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const k=b.dataset.av;avC[k]={...avC[k],on:!avC[k].on};ponerLS(AV_KEY,avC);pintarAvisos();$('av-cont').querySelector(`[data-av="${k}"]`).focus({preventScroll:true});avSube();});
 $('av-cont').addEventListener('change',e=>{const k=e.target.dataset.avh;if(!k||!/^\d\d:\d\d$/.test(e.target.value))return;avC[k]={...avC[k],h:e.target.value};ponerLS(AV_KEY,avC);avSube().then(ok=>msg('msg-av',ok?'Horario guardado.':'Se guarda en cuanto haya conexión.',!ok));});
 /* Al tocar un aviso se abre la pantalla que corresponde */
-function avAbre(v){if(v==='fotos'){navB('registro').click();irCM('fotos');return;}if(['perfil','plan','comidas','registro'].includes(v)&&document.querySelector(`nav button[data-v="${v}"]`))navB(v).click();}
+function avAbre(v){if(v==='fotos'){navB('registro').click();irCM('fotos');return;}if(['perfil','plan','comidas','registro','sueno'].includes(v)&&document.querySelector(`nav button[data-v="${v}"]`))navB(v).click();}
 if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.abrir)avAbre(e.data.abrir);});
 function irMetrica(k){navB('progreso').click();irPr('actividad');$('me-det').open=true;verMetrica(k);setTimeout(()=>$('g-metricas').scrollIntoView({behavior:'smooth',block:'start'}),60);}
 $('da-ed').onclick=()=>{navB('perfil').click();$('rd-pill').click();};
@@ -8651,6 +8743,25 @@ main:not(#_):not(#_) .vista #cd-met :is(#obj-alim,#plan-comidas),main:not(#_):no
 main:not(#_) #tp-sem{display:none}
 footer.pie{margin-top:26px;padding-top:0}
 @media (max-width:350px){main:not(#_) .tr-mi button{font-size:12px}.tr-mi span{display:none}.cd-h{grid-template-columns:96px 1fr;gap:13px}.cd-h .rd-ring{width:96px;height:96px}}
+</style>
+<style>
+/* ===================== SUEÑO ===================== */
+main:not(#_):not(#_) #v-sueno .neo{margin:0 0 14px}main:not(#_) #v-sueno .rl-nav{margin:0 0 10px}main:not(#_) #v-sueno .rl-nav p{margin:0;text-align:center;font-size:17px;font-weight:700;color:#fff}
+.su-h{display:grid;grid-template-columns:138px 1fr;gap:18px;align-items:center}.su-a{width:138px;margin:0}.su-a circle{stroke-width:6}.su-a b{flex-direction:row;flex-wrap:wrap;align-content:center;align-items:baseline;font-size:31px;letter-spacing:-.03em}.su-a b i{margin:0 5px 0 2px;font-size:15px}.su-a b small{flex:0 0 100%;margin-top:2px;font-size:12px;font-weight:500;letter-spacing:0;text-align:center;color:#A9B6F2}
+main:not(#_) .su-r p{display:flex;justify-content:space-between;gap:8px;margin:0;padding:7px 0;font-size:14px;color:#C6D0FF}main:not(#_) .su-r p+p+p{border-top:1px solid rgb(130 150 255/.16)}.su-r b{color:#fff;white-space:nowrap}main:not(#_) .su-r .su-e{padding:0 0 5px;font-size:17px;font-weight:800;color:#fff}main:not(#_) .su-r .ok{color:#5FE8B4}main:not(#_) .su-r .mal{color:#FFC68A}
+.su-t{margin-top:18px}.su-t div{position:relative;height:26px;border-radius:9px;overflow:hidden;background:repeating-linear-gradient(90deg,rgb(130 150 255/.20) 0 1px,transparent 1px 25%),rgb(12 14 56/.7)}.su-t i{position:absolute;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#6A5CFF,#A78BFF)}.su-t .s{background:#FFB86B}main:not(#_) .su-t p{display:flex;justify-content:space-between;margin:5px 0 0;font-size:11.500px;color:#A9B6F2}
+main:not(#_) .su-ho{display:flex;justify-content:space-between;margin:9px 0 0;font-size:13.500px;color:#C6D0FF}.su-ho b{margin-left:3px;color:#fff}
+main:not(#_) #v-sueno .su-f{height:16px;margin-top:18px}main:not(#_) .su-l p{display:grid;grid-template-columns:12px 1fr auto 42px;align-items:center;gap:10px;margin:0;padding:8px 0;font-size:14px;color:#D5DEFF}.su-l p+p{border-top:1px solid rgb(130 150 255/.13)}.su-l{margin-top:5px}.su-l i{width:11px;height:11px;border-radius:4px}.su-l b{color:#fff}.su-l em{font-style:normal;text-align:right;color:#A9B6F2}
+main:not(#_) #v-sueno .rs-f{color:#E6EBFF;background:rgb(60 130 255/.18)}#v-sueno .rs-f b{color:#A9B6F2}#v-sueno .rs-f strong{color:#fff}main:not(#_) #v-sueno .ag-pri,main:not(#_) #v-sueno .pr-sec{width:100%;min-height:52px;margin-top:14px}main:not(#_) #v-sueno .pr-sec{border:1px solid rgb(120 140 255/.40);border-radius:999px;background:rgb(24 28 92/.6);color:#fff;font-size:15px;font-weight:600}
+.su-m{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 9px}main:not(#_) .su-m button{min-height:46px;padding:0 2px;border:1px solid rgb(120 140 255/.28);border-radius:99px;background:rgb(12 14 56/.6);box-shadow:none;color:#C6D0FF;font-size:14px;font-weight:600}main:not(#_) .su-m .on{color:#fff;border-color:#FFB86B;background:rgb(120 72 24/.5)}
+#su-lis{--v:255 255 255;--mut:#A9B6F2}#su-lis>div{grid-template-columns:1fr 44px}
+.su-g{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:176px;margin-top:16px}main:not(#_) .su-g button{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;color:#A9B6F2}.su-g span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;width:74%;margin:0 auto;min-height:0}.su-g :is(s,u){display:block;border-radius:7px;text-decoration:none}.su-g s{background:linear-gradient(#A78BFF,#5B5CF0)}.su-g u{background:#FFB86B}.su-g small{height:22px;line-height:26px;font-size:12.500px;font-weight:600}.su-g .on small{color:#fff}.su-g .on :is(s,u){box-shadow:0 0 0 2px rgb(255 255 255/.85)}
+.su-me{position:absolute;left:0;right:0;border-radius:6px;background:rgb(54 224 160/.17);border:1px dashed rgb(54 224 160/.5);box-sizing:border-box}.su-me em{position:absolute;right:5px;top:-17px;font-size:11.500px;font-style:normal;font-weight:600;color:#5FE8B4}
+main:not(#_) .su-y{display:flex;justify-content:center;gap:18px;margin:7px 0 0;font-size:12.500px;color:#C6D0FF}.su-y i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}.ob-d b .su-u{display:inline;font-size:14px;color:#A9B6F2}
+.su-man{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}main:not(#_) .su-man span{display:block;margin:0 4px 5px;font-size:13px;color:var(--mut)}main:not(#_) .su-man input{width:100%;min-width:0;min-height:50px;padding:0 14px;border:1px solid rgb(var(--v)/.18);border-radius:17px;background:rgb(var(--v)/.06);color:var(--tx);font-size:17px;font-weight:700;color-scheme:dark}[data-tema=claro] main:not(#_) .su-man input{color-scheme:light}
+main:not(#_) .su-lei{grid-column:1/-1;margin:2px 2px 0;font-size:13.500px;line-height:1.5;color:#C6D0FF}
+@media (max-width:374px){html body nav button{letter-spacing:-.02em}.su-h{grid-template-columns:116px 1fr;gap:13px}.su-a{width:116px}.su-a b{font-size:26px}main:not(#_) .su-m button{font-size:13px}main:not(#_) .su-r p{font-size:13px}.su-r p b{letter-spacing:-.02em}}
+@media (max-width:340px){.su-h{grid-template-columns:100px 1fr;gap:10px}.su-a{width:100px}.su-a b{font-size:22px}main:not(#_) .su-ho{font-size:12.500px}}
 </style>
 </body>
 

@@ -2165,7 +2165,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 <nav>
   <button class="on" data-v="perfil"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.6"/><path d="M3.6 20c.5-4.2 3.9-6.6 8.4-6.6s7.900 2.400 8.400 6.600c.1.600-.4 1-1 1H4.600c-.600 0-1.100-.400-1-1z"/></svg><span>Perfil</span></button>
   <button data-v="plan"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg><span>Entrenamiento</span></button>
-  <button data-v="comidas"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5.6a3 3 0 0 0 2 2.8V20a1.5 1.5 0 0 0 3 0v-8.600a3 3 0 0 0 2-2.800V3H9.600v5H8.300V3H6.700v5H5.400V3zM18.800 3c-2.600.4-4.300 3-4.300 6.600 0 2.400.8 3.900 2 4.500V20a1.500 1.500 0 0 0 3 0V3.600c0-.4-.3-.7-.7-.6z"/></svg><span>Comidas</span></button>
+  <button data-v="comidas"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.300 6.600c.1-2 1.200-3.600 3.300-4.200.3 2-.9 3.900-3.300 4.200zM16 7.300c-1.700 0-2.700.9-4 .9s-2.300-.9-4-.9c-2.900 0-5 2.500-5 6 0 4.300 2.700 8.300 5.300 8.300 1.400 0 2.100-.7 3.700-.7s2.300.7 3.700.7c2.600 0 5.300-4 5.300-8.300 0-3.500-2.100-6-5-6z"/></svg><span>Comidas</span></button>
   <button data-v="registro">Registro</button>
   <button data-v="progreso"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.500 9.200 11l3.900 3.700L20.300 7M14.800 6.500h6v6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Progreso</span></button>
   <button data-v="composicion">Composición</button>
@@ -2604,45 +2604,22 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </section>
 
 <section id="v-plan" class="vista">
-  <div class="card rest-card">
-    <div class="rest-head">
-      <span class="rest-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span>
-      <div class="rest-titulo">
-        <h2>Descanso entre series</h2>
-        <p class="mut">Elegí el tiempo y arrancá al terminar cada serie.</p>
-      </div>
+  <div class="neo ds" id="ds">
+    <img class="ds-fig" src="img/neo-descanso.webp" alt="" aria-hidden="true" width="548" height="621">
+    <div class="ds-cab"><span class="ds-ico"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.800"/><path d="M12 9.500v4.200l2.600 1.700M9.500 2.500h5M12 2.500v3M18.500 5.500l1.500 1.500"/></svg></span><div><h2>Descanso entre series</h2><p>Respirá, recuperá energías y seguí adelante 💪</p></div></div>
+    <div class="ds-dial">
+      <button type="button" class="ds-adj" data-adj="-15" aria-label="Restar 15 segundos">− 15 s</button>
+      <button type="button" class="ds-ring" id="rest-ring" aria-label="Empezar descanso"><i class="a" aria-hidden="true"></i><i class="b" aria-hidden="true"></i>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="restG" x1="1" y1="0" x2="0" y2=".25"><stop offset="0" stop-color="#C05CFF"/><stop offset=".45" stop-color="#4A48FF"/><stop offset="1" stop-color="#0AB6FF"/></linearGradient></defs><circle class="p" cx="60" cy="60" r="50"/><circle class="v" id="rest-prog" cx="60" cy="60" r="50" pathLength="100"/></svg>
+        <span class="ds-c"><b id="rest-num" role="timer">01:30</b><small id="rest-sub">Restante</small><svg class="ds-pp" id="rest-pp" viewBox="0 0 24 24" aria-hidden="true"></svg></span></button>
+      <button type="button" class="ds-adj" data-adj="15" aria-label="Sumar 15 segundos">+ 15 s</button>
     </div>
-    <div class="rest-dial">
-      <button type="button" class="rest-adj" data-adj="-15" aria-label="Restar 15 segundos">−15 s</button>
-      <div class="rest-ring-wrap">
-        <span class="rest-aura" aria-hidden="true"></span>
-        <i class="rest-aro" style="--i:-8px;--c:#14c8e6;--t:6s" aria-hidden="true"></i>
-        <i class="rest-aro inv" style="--i:-14px;--c:#b86bff;--t:10s" aria-hidden="true"></i>
-        <svg class="rest-ring" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><linearGradient id="restG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14c8e6"/><stop offset=".5" stop-color="#5b6cff"/><stop offset="1" stop-color="#b86bff"/></linearGradient></defs>
-          <circle class="rest-pista" cx="60" cy="60" r="52"/>
-          <circle class="rest-prog" id="rest-prog" cx="60" cy="60" r="52" pathLength="100"/>
-        </svg>
-        <div class="rest-num" id="rest-num">01:30</div>
-      </div>
-      <button type="button" class="rest-adj" data-adj="15" aria-label="Sumar 15 segundos">+15 s</button>
-    </div>
-    <p class="rest-sub" id="rest-sub">Recomendado: 90 s</p>
-    <div class="rest-seccion">
-      <p class="rest-label">Elegir tiempo</p>
-      <div class="rest-btns">
-        <button type="button" data-seg="60">60 s</button>
-        <button type="button" data-seg="90" class="on">90 s</button>
-        <button type="button" data-seg="120">2 min</button>
-        <button type="button" data-seg="180">3 min</button>
-      </div>
-    </div>
-    <div class="rest-acc">
-      <button class="pri" id="rest-start" type="button"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Empezar descanso</button>
-      <button class="sec" id="rest-stop" type="button"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Reiniciar</button>
-    </div>
-    <button type="button" class="rest-aviso on" id="rest-mudo" aria-pressed="true" aria-label="Aviso al terminar el descanso"><span class="ra-ico"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span class="ra-txt">Aviso al terminar</span><span class="ra-sw" aria-hidden="true"></span></button>
-    <p class="rest-msg" id="rest-msg" aria-live="polite"></p>
+    <div class="ds-rap"><p><em aria-hidden="true">⚡</em>Elegir tiempo rápido<small>Recomendado: 90 s</small></p>
+      <div class="ds-btns" role="group" aria-label="Tiempo de descanso"><button type="button" data-seg="60" aria-pressed="false"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.800"/><path d="M12 9.500v4.200l2.600 1.700M9.500 2.500h5M12 2.500v3M18.500 5.500l1.500 1.500"/></svg>60 s</button><button type="button" data-seg="90" aria-pressed="false"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.800"/><path d="M12 9.500v4.200l2.600 1.700M9.500 2.500h5M12 2.500v3M18.500 5.500l1.500 1.500"/></svg>90 s</button><button type="button" data-seg="120" aria-pressed="false"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.800"/><path d="M12 9.500v4.200l2.600 1.700M9.500 2.500h5M12 2.500v3M18.500 5.500l1.500 1.500"/></svg>2 min</button><button type="button" data-seg="180" aria-pressed="false"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.800"/><path d="M12 9.500v4.200l2.600 1.700M9.500 2.500h5M12 2.500v3M18.500 5.500l1.500 1.500"/></svg>3 min</button></div></div>
+    <div class="ds-acc"><button class="ds-pri" id="rest-start" type="button"></button>
+      <button class="ds-sec" id="rest-stop" type="button"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 13a7.700 7.700 0 1 0 2.300-6.200L4.500 9M4.500 4.200V9h4.800"/></svg>Reiniciar</button></div>
+    <button type="button" class="ds-aviso on" id="rest-mudo" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a1.500 1.500 0 0 1 1.500 1.600A6.300 6.300 0 0 1 18.300 10v4.300l1.900 2.500c.5.700 0 1.700-.9 1.700H4.700c-.9 0-1.400-1-.9-1.700l1.900-2.500V10a6.300 6.300 0 0 1 4.800-5.900A1.500 1.500 0 0 1 12 2.500zM9.500 20h5a2.500 2.500 0 0 1-5 0z"/></svg><span>Aviso al terminar</span><i class="ds-sw" aria-hidden="true"></i></button>
+    <p class="ds-msg" id="rest-msg" aria-live="polite"></p>
   </div>
   <details class="card seguridad-card seg-det">
     <summary><h2><span class="ttl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Antes de entrenar</h2></summary>
@@ -5568,37 +5545,47 @@ $('plan').addEventListener('click',e=>{const b=e.target.closest&&e.target.closes
 /* ===== Línea de pulso ===== */
 
 /* ===== Descanso entre series ===== */
-let restSeg=90,restLeft=90,restTimer=null;
+/* El tiempo se mide con la hora real: si se apaga la pantalla o cambiás de app, sigue bien */
+let restSeg=90,restLeft=90,restTimer=null,restFin=0,restMudo=false;
 const restFmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-const restPintar=()=>{$('rest-num').textContent=restFmt(restLeft);const p=$('rest-prog');if(p)p.style.strokeDashoffset=String(100-(restSeg?Math.min(1,Math.max(0,restLeft)/restSeg)*100:0));$('rest-sub').textContent=restSeg===90?'Recomendado: 90 s':`Descanso de ${restSeg} s`;};
-const RI_BELL='<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',RI_MUDO='<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0M3 3l18 18"/></svg>';
-let restMudo=false;
-const restAjusta=d=>{
-  if(restTimer){restLeft=Math.max(1,restLeft+d);restSeg=Math.max(restSeg,restLeft);}
-  else{restSeg=Math.max(15,Math.min(600,restSeg+d));restLeft=restSeg;}
-  document.querySelectorAll('#v-plan .rest-btns [data-seg]').forEach(x=>x.classList.toggle('on',Number(x.dataset.seg)===restSeg));
+const RI_PLAY='<path d="M7 4.200v15.600a1 1 0 0 0 1.500.9l12.300-7.800a1 1 0 0 0 0-1.700L8.500 3.300a1 1 0 0 0-1.500.9z"/>',RI_PAUSA='<rect x="5.500" y="4" width="4.600" height="16" rx="1.500"/><rect x="13.900" y="4" width="4.600" height="16" rx="1.500"/>';
+function restPintar(){
+  const anda=!!restTimer,pausa=!anda&&restLeft>0&&restLeft<restSeg;
+  $('rest-num').textContent=restFmt(restLeft);
+  $('rest-prog').style.strokeDashoffset=String(100-Math.min(1,Math.max(0,restLeft)/restSeg)*100);
+  $('rest-sub').textContent=pausa?'En pausa':'Restante';
+  $('rest-pp').innerHTML=anda?RI_PAUSA:RI_PLAY;
+  const tx=anda?'Pausar':pausa?'Seguir':'Empezar descanso';
+  if($('rest-start').dataset.t!==tx){$('rest-start').dataset.t=tx;$('rest-start').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${anda?RI_PAUSA:RI_PLAY}</svg>${tx}`;$('rest-ring').setAttribute('aria-label',tx);}
+  $('ds').classList.toggle('anda',anda);
+  document.querySelectorAll('#ds [data-seg]').forEach(x=>{const on=Number(x.dataset.seg)===restSeg;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
+}
+function restParar(){clearInterval(restTimer);restTimer=null;}
+function restTic(){
+  if(!restTimer)return;
+  restLeft=Math.max(0,Math.ceil((restFin-Date.now())/1000));
+  if(restLeft<=0){
+    restParar();$('rest-msg').textContent='¡Listo! Empezá la siguiente serie.';
+    if(!restMudo&&navigator.vibrate)navigator.vibrate([200,100,200]);
+  }
   restPintar();
-};
-document.querySelectorAll('#v-plan .rest-adj').forEach(b=>b.onclick=()=>restAjusta(Number(b.dataset.adj)));
-$('rest-mudo').onclick=()=>{restMudo=!restMudo;const b=$('rest-mudo');b.classList.toggle('on',!restMudo);b.setAttribute('aria-pressed',String(!restMudo));b.querySelector('.ra-txt').textContent=restMudo?'Silenciado':'Aviso al terminar';b.querySelector('.ra-ico').innerHTML=restMudo?RI_MUDO:RI_BELL;};
-document.querySelectorAll('#v-plan .rest-btns [data-seg]').forEach(b=>b.onclick=()=>{
-  restSeg=Number(b.dataset.seg);restLeft=restSeg;restPintar();$('rest-msg').textContent='';
-  document.querySelectorAll('#v-plan .rest-btns [data-seg]').forEach(x=>x.classList.toggle('on',x===b));
-});
-$('rest-start').onclick=()=>{
-  clearInterval(restTimer);
+}
+function restToggle(){
+  if(restTimer){restTic();restParar();restPintar();return;}
   if(restLeft<=0)restLeft=restSeg;
-  $('rest-msg').textContent='';
-  restTimer=setInterval(()=>{
-    restLeft--;restPintar();
-    if(restLeft<=0){
-      clearInterval(restTimer);restTimer=null;
-      $('rest-msg').textContent='¡Listo! Empezá la siguiente serie.';
-      if(!restMudo&&navigator.vibrate)navigator.vibrate([200,100,200]);
-    }
-  },1000);
-};
-$('rest-stop').onclick=()=>{clearInterval(restTimer);restTimer=null;restLeft=restSeg;restPintar();$('rest-msg').textContent='';};
+  $('rest-msg').textContent='';restFin=Date.now()+restLeft*1000;restTimer=setInterval(restTic,250);restPintar();
+}
+document.querySelectorAll('#ds .ds-adj').forEach(b=>b.onclick=()=>{
+  const d=Number(b.dataset.adj);
+  if(restTimer||(restLeft>0&&restLeft<restSeg)){restLeft=Math.max(1,Math.min(600,restLeft+d));restSeg=Math.max(restSeg,restLeft);restFin=Date.now()+restLeft*1000;}
+  else{restSeg=Math.max(15,Math.min(600,restSeg+d));restLeft=restSeg;$('rest-msg').textContent='';}
+  restPintar();
+});
+document.querySelectorAll('#ds [data-seg]').forEach(b=>b.onclick=()=>{restSeg=restLeft=Number(b.dataset.seg);restFin=Date.now()+restLeft*1000;$('rest-msg').textContent='';restPintar();});
+$('rest-start').onclick=$('rest-ring').onclick=restToggle;
+$('rest-stop').onclick=()=>{restParar();restLeft=restSeg;$('rest-msg').textContent='';restPintar();};
+$('rest-mudo').onclick=()=>{restMudo=!restMudo;$('rest-mudo').classList.toggle('on',!restMudo);$('rest-mudo').setAttribute('aria-checked',String(!restMudo));};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)restTic();});
 restPintar();
 
 let pfEstado=null;
@@ -7283,6 +7270,59 @@ main:not(#_) #v-comidas>.bal-card>h2{margin:0}
 .bal-card #balance{padding:4px 0 14px}
 @media (max-width:350px){.ag-info p{font-size:12px}.ag-dia,#ag-card .ag-hoy{padding:0 10px;gap:6px}.ag-dia b{font-size:14px}.ag-c{padding-left:8px;column-gap:6px}}
 @media (prefers-reduced-motion:reduce){.ag-bol i::before,.ag-bol img,.ag-chef .e{animation:none}#ag-card .ag-tabs::before,#bal-tog .bal-ch{transition:none}}
+</style>
+<style>
+/* ===================== ENTRENAMIENTO según la imagen de referencia ===================== */
+[data-tema=oscuro] body:has(#v-plan.on){--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
+[data-tema=oscuro] body:has(#v-plan.on)::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
+.neo-camp::before{content:"";position:absolute;inset:2px 0;border-radius:50%;border:1px solid rgb(var(--v)/.16);background:rgb(var(--v)/.05)}
+#ds{overflow:hidden;padding:14px 13px 14px}
+#ds svg{width:20px;height:20px;fill:currentColor;flex:none}
+#ds svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ds>*{position:relative}
+#ds>.ds-fig{position:absolute;right:-46px;top:4px;width:186px;height:auto;pointer-events:none;filter:drop-shadow(0 0 12px rgb(40 110 255/.45))}
+.ds-cab{display:flex;align-items:center;gap:11px;padding-right:88px}
+.ds-ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid rgb(90 130 255/.7);background:linear-gradient(145deg,#0C6BE8,#2A1BB8);box-shadow:0 0 14px rgb(50 90 255/.45),inset 0 1px 0 rgb(255 255 255/.25)}
+#ds .ds-ico svg{width:27px;height:27px}
+main:not(#_) #ds h2{margin:0;font-size:17px;line-height:1.2;font-weight:700;letter-spacing:-.015em;color:#fff;white-space:nowrap}
+.ds-cab p{margin:3px 0 0;max-width:205px;font-size:12px;line-height:1.35;color:#A9B6F2}
+.ds-dial{display:grid;grid-template-columns:62px 132px 62px;justify-content:space-between;align-items:center;width:calc(100% - 58px);max-width:300px;margin:16px 0 18px}
+main:not(#_) #ds .ds-adj{min-height:44px;padding:0;border:1px solid rgb(110 140 255/.50);border-radius:999px;background:linear-gradient(160deg,rgb(48 58 140/.62),rgb(14 16 58/.80));color:#fff;font-size:14.500px;font-weight:600;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s}
+main:not(#_) #ds button:active{transform:scale(.96)}
+main:not(#_) #ds .ds-ring{position:relative;width:132px;height:132px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgb(4 6 30/.92) 58%,rgb(30 60 220/.25) 72%,transparent 74%);color:#fff;box-shadow:none}
+.ds-ring>svg{position:absolute;inset:0;width:100%!important;height:100%!important;overflow:visible;filter:drop-shadow(0 0 7px rgb(50 100 255/.75))}
+.ds-ring .p{fill:none;stroke:rgb(110 130 255/.24);stroke-width:7}
+.ds-ring .v{fill:none;stroke:url(#restG);stroke-width:8.500;stroke-linecap:round;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .35s linear}
+.ds-ring i{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 210deg,#16C8FF,rgb(30 110 255/.7) 16%,transparent 32%,transparent 52%,#B05CFF 72%,#E6A8FF 78%,transparent 92%,#16C8FF);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.500px),#000 calc(100% - 1.500px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.500px),#000 calc(100% - 1.500px));animation:agGir 12s linear infinite}
+.ds-ring i.b{inset:-7px;opacity:.55;animation-duration:18s;animation-direction:reverse}
+#ds.anda .ds-ring i{animation-duration:4s}#ds.anda .ds-ring i.b{animation-duration:6s}
+.ds-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:9px}
+.ds-c b{font-size:30px;line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ds-c small{margin-top:5px;font-size:12px;color:#A9B6F2}
+#ds .ds-pp{width:15px;height:15px;margin-top:7px;color:#A9BCFF}
+.ds-rap{margin:0 -4px;padding:9px 9px 10px;border-radius:20px;background:linear-gradient(160deg,rgb(44 50 130/.55),rgb(18 20 74/.66));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ds-rap p{display:flex;align-items:center;gap:7px;margin:0 3px 9px;font-size:13.500px;font-weight:600;color:#fff}
+.ds-rap em{font-style:normal}.ds-rap p small{margin-left:auto;font-size:11.500px;font-weight:500;color:#A9B6F2}
+.ds-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+main:not(#_) #ds .ds-btns button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:0 4px;border:1px solid rgb(120 140 255/.34);border-radius:999px;background:rgb(12 14 52/.70);box-shadow:none;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s,transform .15s}
+.ds-btns svg{display:none}
+main:not(#_) #ds .ds-btns .on{border-color:rgb(150 200 255/.6);background:linear-gradient(100deg,#0FB4FF,#2350FF 55%,#A562F5);box-shadow:0 0 15px rgb(40 110 255/.55),inset 0 1px 0 rgb(255 255 255/.4)}
+#ds .ds-btns .on svg{display:block;width:16px;height:16px}
+.ds-acc{display:grid;grid-template-columns:1.620fr 1fr;gap:9px;margin-top:12px}
+main:not(#_) #ds :is(.ds-pri,.ds-sec){display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:52px;padding:0 10px;border-radius:999px;color:#fff;font-size:15px;font-weight:700;white-space:nowrap;transition:transform .15s}
+main:not(#_) #ds .ds-pri{border:1px solid rgb(160 200 255/.55);background:linear-gradient(100deg,#08C2FF,#1656FF 42%,#4A35F5 68%,#B45CF5);box-shadow:0 0 20px rgb(50 90 255/.6),inset 0 1px 0 rgb(255 255 255/.45)}
+main:not(#_) #ds .ds-sec{border:1px solid rgb(120 140 255/.40);background:linear-gradient(160deg,rgb(40 46 120/.6),rgb(14 16 58/.75));font-size:14.500px;font-weight:600}
+main:not(#_) #ds .ds-aviso{display:flex;align-items:center;gap:13px;width:100%;min-height:46px;margin-top:11px;padding:0 8px 0 16px;border:1px solid rgb(120 140 255/.34);border-radius:999px;background:linear-gradient(160deg,rgb(40 46 120/.5),rgb(16 18 66/.6));color:#fff;font-size:14px;font-weight:500;text-align:left}
+#ds .ds-aviso svg{color:#A9BCFF}.ds-aviso span{flex:1}
+.ds-sw{position:relative;width:50px;height:29px;border-radius:99px;background:rgb(120 130 200/.35);transition:background .25s}
+.ds-sw::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 40/.4);transition:transform .25s}
+.on>.ds-sw{background:linear-gradient(90deg,#0FA9FF,#5A3BFF)}.on>.ds-sw::after{transform:translateX(21px)}
+main:not(#_) #ds .ds-msg{margin:9px 0 0;text-align:center;font-size:13.500px;font-weight:600;color:#7DE8C0}
+main:not(#_) #ds .ds-msg:empty{display:none}
+#ds button:focus-visible{outline:2px solid #5AB8FF;outline-offset:2px}
+[data-tema=oscuro] main:not(#_) #v-plan>.card{border:1.500px solid transparent;border-radius:26px;background:linear-gradient(118deg,rgb(14 58 158) -14%,rgb(10 28 96) 22%,rgb(9 16 60) 52%,rgb(12 14 56) 76%,rgb(46 20 122) 112%) padding-box,linear-gradient(115deg,rgb(47 168 255/.75),rgb(42 98 255/.45) 45%,rgb(154 61 255/.70)) border-box;box-shadow:0 0 18px -6px rgb(40 100 255/.40),inset 0 0 22px rgb(50 110 255/.14)}
+@media (max-width:345px){main:not(#_) #ds h2{font-size:15px}.ds-cab{padding-right:62px}.ds-dial{grid-template-columns:54px 118px 54px;width:calc(100% - 28px)}main:not(#_) #ds .ds-ring{width:118px;height:118px}.ds-c b{font-size:26px}main:not(#_) #ds .ds-adj{font-size:13px}main:not(#_) #ds .ds-btns button{font-size:12.500px}#ds .ds-btns .on svg{display:none}main:not(#_) #ds .ds-pri{font-size:13px;gap:5px;padding:0 6px}main:not(#_) #ds .ds-sec{font-size:12.500px;gap:5px;padding:0 6px}#ds :is(.ds-pri,.ds-sec) svg{width:16px;height:16px}.ds-rap p small{display:none}#ds>.ds-fig{right:-62px;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.ds-ring i{animation:none}.ds-ring .v{transition:none}}
 </style>
 </body>
 

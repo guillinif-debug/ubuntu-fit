@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Con conexión siempre se usa la versión publicada; sin conexión, la última guardada. */
 const CACHE='ubuntu-fit-v2';
-const BASE=['./','manifest.json','icon.svg','img/neo-chico3.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/icono-192.png','img/icono-512.png'];
+const BASE=['./','manifest.json','icon.svg','img/neo-chico3.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/neo-descanso.webp','img/icono-192.png','img/icono-512.png'];
 const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
 const EXTERNOS=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{

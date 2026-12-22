@@ -1995,7 +1995,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   <div class="cam-bar">
     <button type="button" class="cam-x" id="cam-cancel">Cancelar</button>
     <button type="button" class="cam-disparo" id="cam-shot" aria-label="Tomar foto"></button>
-    <span class="cam-sp"></span>
+    <span class="cam-sp"><button type="button" class="cam-x" id="cam-ln" hidden>Otra lente</button></span>
   </div>
   <canvas id="cam-cv" hidden></canvas>
 </div>
@@ -3329,7 +3329,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 19:04';
+const APP_VER='22/12 · 19:12';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>T||leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -5508,16 +5508,46 @@ function cerrarCamara(){
   const v=$('cam-vid');if(v)v.srcObject=null;
   $('cam-ov').hidden=true;camDestino=null;
 }
+/* El teléfono suele tener varias lentes atrás y a veces entrega la macro. La principal es la número 0 */
+const LN_K='uf-lente',lnLee=()=>{try{return localStorage.getItem(LN_K)||'';}catch(e){return '';}},lnPon=id=>{try{id?localStorage.setItem(LN_K,id):localStorage.removeItem(LN_K);}catch(e){}};
+async function lnLista(){
+  try{const L=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'&&d.deviceId&&/back|rear|trasera|posterior|environment/i.test(d.label)),n=d=>{const m=d.label.match(/\s(\d+)\b/);return (m?+m[1]:50)+(/macro|wide|ultra|tele|depth|angular/i.test(d.label)?100:0);};
+    return L.map((d,i)=>({d,i})).sort((a,b)=>n(a.d)-n(b.d)||a.i-b.i).map(x=>x.d);}catch(e){return [];}
+}
+const lnFin=s=>s&&s.getTracks().forEach(t=>t.stop()),lnId=s=>{const t=s.getVideoTracks()[0];return t&&t.getSettings?t.getSettings().deviceId||'':'';};
+async function camAtras(med){
+  const pide=v=>navigator.mediaDevices.getUserMedia({audio:false,video:{...med,...v}}),g=lnLee();let st=null;
+  if(g)try{st=await pide({deviceId:{exact:g}});}catch(e){if(e&&e.name==='NotAllowedError')throw e;lnPon('');}
+  if(!st){
+    st=await pide({facingMode:{ideal:'environment'}});const p=(await lnLista())[0],ac=lnId(st);
+    if(p&&ac&&p.deviceId!==ac){lnFin(st);try{st=await pide({deviceId:{exact:p.deviceId}});}catch(e){st=await pide({facingMode:{ideal:'environment'}});}}
+  }
+  // Sin acercamiento y con foco automático
+  try{const k=st.getVideoTracks()[0],c=k.getCapabilities?k.getCapabilities():{},a={};if(c.zoom&&c.zoom.min<=1&&c.zoom.max>=1)a.zoom=1;if((c.focusMode||[]).includes('continuous'))a.focusMode='continuous';if(Object.keys(a).length)await k.applyConstraints({advanced:[a]});}catch(e){}
+  return st;
+}
+const CAM_MED={width:{ideal:1920},height:{ideal:1440}};
+async function lnBoton(){const L=await lnLista();$('cam-ln').hidden=L.length<2;}
+let lnCambia=false;
+async function lnOtra(){
+  if(lnCambia||!camStream)return;lnCambia=true;const d=camDestino;
+  try{const L=await lnLista(),i=L.findIndex(x=>x.deviceId===lnId(camStream)),s=L[(i+1)%L.length];if(!s)return;const antes=lnLee();lnFin(camStream);lnPon(s.deviceId);
+    let st=null;try{st=await camAtras(CAM_MED);}catch(e){lnPon(antes);try{st=await camAtras(CAM_MED);}catch(x){}}
+    if(!st){cerrarCamara();return;}if(camDestino!==d||$('cam-ov').hidden){lnFin(st);return;}camStream=st;$('cam-vid').srcObject=st;try{await $('cam-vid').play();}catch(e){}
+  }finally{lnCambia=false;}
+}
 async function abrirCamara(destino){
   const input=$(destino);
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){input.click();return;}
   let stream=null;
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});}catch(e){stream=null;}
+  try{stream=await camAtras(CAM_MED);}catch(e){stream=null;}
   if(!stream){input.value='';input.click();return;}
   camStream=stream;camDestino=destino;
   const v=$('cam-vid');v.srcObject=stream;$('cam-ov').hidden=false;
   try{await v.play();}catch(e){}
+  lnBoton();
 }
+$('cam-ln').onclick=lnOtra;
 $('cam-cancel').onclick=cerrarCamara;
 $('cam-shot').onclick=()=>{
   const v=$('cam-vid'),cv=$('cam-cv'),w=v.videoWidth,h=v.videoHeight;
@@ -6830,7 +6860,7 @@ async function scAbre(){
 async function scCamara(){
   scPara();const yo=scV;scMsg('Abriendo la cámara…');
   try{
-    const lee=await scLector(),st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+    const lee=await scLector(),st=await camAtras({width:{ideal:1280},height:{ideal:720}});
     if(yo!==scV){st.getTracks().forEach(t=>t.stop());return;}
     scSt=st;const v=$('sc-vid');v.srcObject=st;$('sc-cam').hidden=false;await v.play();scMsg('Apuntá al código de barras del paquete.');
     try{const t=st.getVideoTracks()[0],c=t.getCapabilities&&t.getCapabilities();if(c&&(c.focusMode||[]).includes('continuous'))t.applyConstraints({advanced:[{focusMode:'continuous'}]});}catch(e){}
@@ -6894,7 +6924,7 @@ async function guAbre(){
 }
 async function guCam(){
   guPara();const yo=guV;$('gu-e').textContent='';
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:guCara},width:{ideal:1920},height:{ideal:1440}}});if(yo!==guV){st.getTracks().forEach(t=>t.stop());return;}guSt=st;$('gu-vid').srcObject=st;$('gu').classList.toggle('esp',guCara==='user');await $('gu-vid').play();}
+  try{const st=guCara==='user'?await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},...CAM_MED}}):await camAtras(CAM_MED);if(yo!==guV){st.getTracks().forEach(t=>t.stop());return;}guSt=st;$('gu-vid').srcObject=st;$('gu').classList.toggle('esp',guCara==='user');await $('gu-vid').play();}
   catch(e){$('gu-e').textContent=e&&e.name==='NotAllowedError'?'Hace falta permiso para usar la cámara.':'No pude abrir la cámara. Podés elegir una foto de tu galería.';}
 }
 function guSaca(){
@@ -9372,6 +9402,10 @@ main:not(#_) .tr-l2{margin-top:18px}.tr-l2 li.ex,.tr-l2 li{padding:0}main:not(#_
 .ms .vz-pil textarea#vz-t{overflow-y:hidden;scrollbar-width:none}.ms .vz-pil textarea#vz-t::-webkit-scrollbar{display:none}
 .ms-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ms .ms-2 .ms-f{min-height:104px;margin:0;padding:12px 6px;gap:2px;font-family:inherit}.ms .ms-2 .ms-f svg{width:27px;height:27px;margin:0 0 5px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.ms .ms-2 .ms-f b{font-size:16px;font-weight:700}
 .ms .ms-2 .ms-ga{border:1px solid rgb(120 150 255/.45);background:rgb(40 70 190/.30);box-shadow:none;color:#fff}.ms .ms-2 .ms-ga small{color:#C6D0FF}
+</style>
+<style>
+/* Se ve la foto entera, igual a como se guarda */
+#cam-vid{object-fit:contain}#cam-ln{white-space:nowrap}#cam-ln[hidden]{display:none}.cam-x{min-height:46px}
 </style>
 </body>
 

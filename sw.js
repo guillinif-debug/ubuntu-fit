@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Con conexión siempre se usa la versión publicada; sin conexión, la última guardada.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='22/12 · 01:29';
+const VER='22/12 · 04:59';
 const CACHE='ubuntu-fit-v2';
 const BASE=['manifest.json','icon.svg','img/neo-chico3.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/neo-descanso.webp','img/icono-192.png','img/icono-512.png'];
 const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
@@ -50,4 +50,17 @@ self.addEventListener('fetch',e=>{
   if(q.mode==='navigate'){if(u.origin===location.origin&&(u.pathname===new URL(self.registration.scope).pathname||u.pathname.endsWith('/index.html')))e.respondWith(pagina());return;}
   // Las consultas a la cuenta (Supabase) nunca se guardan acá.
   if(u.origin===location.origin||EXTERNOS.includes(u.hostname))e.respondWith(archivo(q,e));
+});
+/* Recordatorios con la app cerrada */
+self.addEventListener('push',e=>{
+  let m={};try{m=e.data.json();}catch(x){}
+  e.waitUntil(self.registration.showNotification(m.t||'Ubuntu Fit',{body:m.b||'',icon:'img/icono-192.png',tag:m.id||'ubuntu-fit',data:{v:m.v||'perfil'}}));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();const v=(e.notification.data||{}).v||'perfil';
+  e.waitUntil((async()=>{
+    const L=await self.clients.matchAll({type:'window',includeUncontrolled:true}),w=L.find(x=>x.url.startsWith(self.registration.scope));
+    if(w){try{await w.focus();w.postMessage({abrir:v});return;}catch(x){}}
+    await self.clients.openWindow('./?ver='+encodeURIComponent(v));
+  })());
 });

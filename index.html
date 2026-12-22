@@ -2812,6 +2812,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       </div>
       <div class="as-modo-fila">
         <button type="button" class="as-modo" id="as-modo" aria-pressed="false">💬 Preguntar</button>
+        <button type="button" class="as-modo" id="as-fuente" hidden></button>
         <button type="button" class="as-modo" id="as-adjuntar">📎 Adjuntar</button>
         <span class="as-adj-n" id="as-adj-n"></span>
       </div>
@@ -3310,23 +3311,36 @@ function iaUsar(t){
    nunca los datos de la persona. Devuelve null si no se puede usar, y entonces se consulta a Claude. */
 const IA_AVISO={limite:'Llegaste al tope de Gemini por hoy.',ocupado:'Gemini gratis está al límite en este momento.',clave_invalida:'La clave de Gemini no es válida.',red:'No hay conexión con Gemini.',ia:'Gemini no respondió.'};
 let iaAviso='';
-async function iaComida(comida,foto){
+async function iaServidor(pedido){
   iaAviso='';
   if(!supa||!sbUser)return null;
   try{
     const {data}=await supa.auth.getSession(),tk=data&&data.session&&data.session.access_token;if(!tk)return null;
-    let f=null;
-    if(foto){
+    const r=await fetch(SB_URL+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:JSON.stringify(pedido)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){if(!['sin_clave','sin_permiso','sin_sesion'].includes(j.code))iaAviso=IA_AVISO[j.code]||IA_AVISO.ia;return null;}
+    return j.text||null;
+  }catch(e){iaAviso=IA_AVISO.red;return null;}
+}
+async function iaComida(comida,foto){
+  let f=null;
+  if(foto){
+    try{
       const j=await comprimirCaptura(foto);
       const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(j);});
       f={type:j.type||'image/jpeg',data:url.slice(url.indexOf(',')+1)};
-    }
-    const r=await fetch(SB_URL+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tk},body:JSON.stringify({comida,foto:f})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok){if(j.code!=='sin_clave'&&j.code!=='sin_permiso'&&j.code!=='sin_sesion')iaAviso=IA_AVISO[j.code]||IA_AVISO.ia;return null;}
-    const v=iaJson(j.text||'');if(!v||!Array.isArray(v.items)){iaAviso=IA_AVISO.ia;return null;}
-    return v;
-  }catch(e){iaAviso=IA_AVISO.red;return null;}
+    }catch(e){return null;}
+  }
+  const text=await iaServidor({comida,foto:f});if(!text)return null;
+  const v=iaJson(text);if(!v||!Array.isArray(v.items)){iaAviso=IA_AVISO.ia;return null;}
+  return v;
+}
+/* Asistente con Gemini: solo preguntas generales. Manda la pregunta, las últimas respuestas y las fuentes, nunca los registros. */
+let asConDatos=false;const asHist=[];
+async function asGemini(q){
+  const text=await iaServidor({pregunta:q,historial:asHist.slice(-3),fuentes:EVIDENCIA.map(x=>`[${x.id}] ${x.tema}: ${x.texto}`).join('\n')});
+  if(!text)return null;
+  const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 function iaIniciar(){
   // En el celular, Compartir entrega la pregunta ya escrita a la app de Claude. Siempre queda copiada por las dudas.
@@ -3375,9 +3389,9 @@ function iaIniciar(){
   const s=async(p,o)=>{const text=await iaPreguntar(p,o,false);if(o&&o.onText)o.onText({text});return {text};};
   s.json=(p,o)=>iaPreguntar(p,o,true);
   s.limits=async()=>({images:true});
-  window.claude={use:async n=>n==='sample'?s:null};iaPropia=true;
+  window.claude={use:async n=>n==='sample'?s:null};iaPropia=true;pintarModo();
   $('e-priv').hidden=false;
-  $('as-info-txt').textContent='La app arma la pregunta con tus datos (registros, reloj, entrenos, comidas y plan) y vos la mandás desde tu propia cuenta de Claude. Solo las comidas pueden calcularse con Gemini, de Google: recibe la descripción o la foto de la comida, no tus datos, y puede usarla para mejorar sus productos. No es un diagnóstico ni una indicación médica: para eso, consultá a tu médico. El plan de entrenamiento no cambia solo.';
+  $('as-info-txt').textContent='Con ✨ Gemini respondo preguntas generales sin salir de la app. Google recibe lo que escribís y puede usarlo para mejorar sus productos, así que no pongas datos personales ni de salud: tus registros no se envían. Con 📊 Con mis datos, la app arma la pregunta con tus registros y vos la mandás desde tu cuenta de Claude. No es un diagnóstico ni una indicación médica: para eso, consultá a tu médico.';
 }
 /* INSTALAR COMO APP: solo en la página propia, nunca dentro de claude.ai */
 function appIniciar(){
@@ -6178,7 +6192,8 @@ function pintarAdj(){const n=asArchivos.length;$('as-adj-n').textContent=n?n+' i
 function pintarModo(){
   const c=asModo==='cargar',b=$('as-modo');
   b.textContent=c?'📥 Cargar datos':'💬 Preguntar';b.classList.toggle('on',c);b.setAttribute('aria-pressed',String(c));
-  $('as-texto').placeholder=c?'Pegá datos o escribí qué guardar':'';
+  $('as-texto').placeholder=c?'Pegá datos o escribí qué guardar':(iaPropia?(asConDatos?'Preguntá sobre tus registros':'Pregunta general, sin datos personales'):'');
+  const fu=$('as-fuente');fu.hidden=c||!iaPropia;fu.textContent=asConDatos?'📊 Con mis datos':'✨ Gemini';fu.setAttribute('aria-label',asConDatos?'Responde Claude con tus datos. Tocá para usar Gemini':'Responde Gemini sin tus datos. Tocá para usar tus datos con Claude');
   $('as-texto').setAttribute('aria-label',c?'Datos para organizar':'Tu pregunta');
   $('as-adjuntar').style.display=c?'':'none';
   document.querySelector('#as-panel .as-rapidas').style.display=c?'none':'';
@@ -6310,7 +6325,8 @@ function asContexto(){
   $('as-info').addEventListener('click',()=>{setTimeout(()=>{extra.hidden=$('as-info-txt').hidden;},0);});
 })();
 let asOcupado=false;
-async function asPreguntar(){
+async function asPreguntar(conDatos){
+  const usarDatos=conDatos===true||asConDatos;
   if(asModo==='cargar'){return asCargar();}
   const q=$('as-texto').value.trim(),msg=$('as-msg'),chat=$('as-chat');
   if(!q||asOcupado)return;
@@ -6327,6 +6343,11 @@ async function asPreguntar(){
   const salida=burbuja('…','ia');
   msg.textContent='';
   try{
+    if(iaPropia&&!usarDatos){
+      const g=await asGemini(q);
+      if(g){salida.textContent=g;return;}
+      if(iaAviso){salida.textContent=iaAviso+' Probá más tarde o tocá ✨ Gemini para preguntarle a Claude.';iaAviso='';return;}
+    }
     const r=await sample(AS_INSTR+'\n\nCONTEXTO COMPLETO:\n'+asContexto()+'\n\nPREGUNTA: '+q,{modelTier:'default',cache:false,onText:({text})=>{salida.textContent=text;}});
     salida.textContent=(r&&r.text)||'(sin respuesta)';
     msg.textContent='';
@@ -6340,9 +6361,10 @@ async function asPreguntar(){
     }
   }finally{asOcupado=false;$('as-panel').classList.remove('busy');}
 }
-$('as-enviar').addEventListener('click',asPreguntar);
+$('as-enviar').addEventListener('click',()=>asPreguntar());
+$('as-fuente').addEventListener('click',()=>{asConDatos=!asConDatos;pintarModo();$('as-msg').textContent=asConDatos?'Responde Claude, con tus registros.':'Responde Gemini, sin tus registros.';});
 $('as-texto').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();asPreguntar();}});
-document.querySelectorAll('#as-panel .as-rap').forEach(b=>b.addEventListener('click',()=>{$('as-texto').value=b.dataset.q;asPreguntar();}));
+document.querySelectorAll('#as-panel .as-rap').forEach(b=>b.addEventListener('click',()=>{$('as-texto').value=b.dataset.q;asPreguntar(true);}));
 $('as-info').addEventListener('click',()=>{const t=$('as-info-txt'),on=t.hidden;t.hidden=!on;$('as-info').setAttribute('aria-expanded',String(on));});
 const asPill=$('as-pill'),asPanel=$('as-panel');
 function asAbrir(on){

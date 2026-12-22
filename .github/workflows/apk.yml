@@ -1,0 +1,27 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/apk.yml"]
+permissions:
+  contents: read
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - run: gradle -p android :app:assembleRelease --no-daemon
+      - name: Reunir archivos
+        run: |
+          mkdir sal
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk sal/
+          H=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          cp "$H/lib/apksigner.jar" sal/
+      - uses: actions/upload-artifact@v4
+        with: { name: apk-sin-firmar, path: sal, retention-days: 5 }

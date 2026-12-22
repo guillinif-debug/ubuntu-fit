@@ -2391,6 +2391,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
         <div class="le-acc"><button class="ag-pri" id="ft-guardar" type="button">Guardar fotos</button><button type="button" class="pr-sec" id="ft-no">Cancelar</button></div></div>
       <p class="da-n" id="ft-vac">Con dos o más fotos vas a poder deslizar para comparar el antes y el después.</p>
       <div class="ios-msg le-msg" id="msg-fotos" role="status"></div></div>
+    <div class="neo pr-h" id="ft-an" hidden aria-live="polite"></div>
     <div class="neo pr-h" id="ft-comp" hidden><p class="ul-f"><b>Antes y después</b><span id="ft-ctxt"></span></p>
       <div class="co" id="co"><img id="co-b" alt=""><div class="co-a"><img id="co-a" alt=""></div><i aria-hidden="true"></i><input type="range" id="co-r" min="0" max="100" value="50" aria-label="Deslizá para comparar antes y después"></div>
       <div class="fe2"><label class="fe"><span>Antes</span><select id="co-sa"></select></label><label class="fe"><span>Después</span><select id="co-sb"></select></label></div></div>
@@ -3239,7 +3240,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 00:45';
+const APP_VER='22/12 · 01:03';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -3885,7 +3886,7 @@ async function comprimir(file){
   return new Promise((res,rej)=>{
     const img=new Image(),url=URL.createObjectURL(file);
     img.onload=()=>{
-      const sc=Math.min(1,480/Math.max(img.width,img.height));
+      const sc=Math.min(1,800/Math.max(img.width,img.height));
       const c=document.createElement('canvas');
       c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
@@ -3915,8 +3916,102 @@ $('ft-guardar').onclick=async()=>{
   }
   if(ok){$('ft-files').value='';$('ft-nota').value='';ftPrevia();msg('msg-fotos','Listo: '+`${ok} ${ok===1?'foto guardada':'fotos guardadas'}.`);}
   else if(fallos)msg('msg-fotos','No pude procesar esas imágenes. Probá con JPG o PNG.',true);
+  if(ok)$('co-sb').value='';
   refrescar();
+  if(ok)ftAnalizar();
 };
+/* Análisis de fotos: la silueta se mide en el dispositivo (carpeta cuerpo/) y se cruza con la balanza de esos días.
+   Las medidas son proporciones, así que no importa la distancia a la cámara. Menos de 3 % es ruido de la foto. */
+const FT_V=1,FT_MIN=3;let ftCon='primera',ftTrab='',ftFalla='';
+const ftOrden=()=>D.fotos.filter(x=>x.src&&!x.pend).map((x,i)=>({x,i})).sort((a,b)=>a.x.f<b.x.f?-1:a.x.f>b.x.f?1:a.i-b.i).map(o=>o.x);
+const ftM=x=>x&&x.m&&x.m.v===FT_V?x.m:null;
+async function ftMotor(){
+  if(!window.UFCuerpo)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='cuerpo/cuerpo.js';s.onload=ok;s.onerror=()=>no(new Error('motor'));document.head.appendChild(s);});
+  await UFCuerpo.listo();
+}
+async function ftAnalizar(){
+  if(ftTrab)return;ftFalla='';
+  try{
+    if(!iaPropia){await ftClaude();return;}
+    const L=ftOrden().filter(x=>!ftM(x));
+    if(L.length){
+      ftTrab='Preparando el análisis…';pintarFtAn();await ftMotor();
+      for(let i=0;i<L.length;i++){ftTrab=L.length>1?`Midiendo foto ${i+1} de ${L.length}…`:'Midiendo tu silueta…';pintarFtAn();
+        let m;try{m=await UFCuerpo.medir(L[i].src);}catch(e){m={error:'cuerpo'};}
+        const y=D.fotos.find(z=>z===L[i]||z.src===L[i].src);if(y)y.m={v:FT_V,...m};}
+      guardar();
+    }
+  }catch(e){ftFalla=navigator.onLine===false?'La primera vez hace falta internet para bajar el analizador. Probá de nuevo con conexión.':'No pude hacer el análisis en este dispositivo. Tus fotos quedaron guardadas.';}
+  finally{ftTrab='';pintarFtAn();}
+}
+/* Dentro de claude.ai no está el analizador propio: responde Claude con la cuenta de quien la usa */
+async function ftClaude(){
+  const L=ftOrden(),n=L[L.length-1];if(L.length<2||typeof sample==='undefined'||!sample){pintarFtAn();return;}
+  ftTrab='Analizando tus fotos…';pintarFtAn();
+  const ref=[L[0],L[L.length-2]].filter((x,i,a)=>a.indexOf(x)===i&&x!==n),im=[...ref,n];
+  const blobs=im.map(x=>{const [h,d]=x.src.split(','),b=atob(d),u=new Uint8Array(b.length);for(let i=0;i<u.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:(h.match(/:(.*?);/)||[])[1]||'image/jpeg'});});
+  const out=await sample(`Compará estas ${im.length} fotos de progreso físico de la misma persona, en orden: ${im.map(x=>fmt(x.f)).join(', ')}. En español rioplatense, máximo 90 palabras, tono neutro y respetuoso: qué cambió en hombros, espalda o pecho, brazos, cintura y abdomen, primero contra la primera foto y después contra la anterior. Si la luz, la pose o la ropa no permiten comparar algo, decilo. No estimes peso ni porcentaje de grasa ni opines sobre salud.`,{images:blobs,cache:false});
+  n.ia={t:String(out&&out.text||out||'').trim(),n:L.length};guardar();
+}
+/* Medición de la balanza más cercana a la foto, hasta 10 días */
+function ftCerca(f){let b=null,d=11;D.registros.forEach(r=>{const x=Math.abs(difDias(r.fecha,f));if(x<d){d=x;b=r;}});return b;}
+function ftComparar(a,b){
+  const A=ftM(a),B=ftM(b),dias=Math.round(difDias(a.f,b.f)),S=[],o={a,b,dias,S,C:[],aviso:''};
+  if(A.vista!=='perfil'&&(Math.abs((A.ancho||1)/(B.ancho||1)-1)>.2||Math.abs(A.giro-B.giro)>9))o.aviso='La pose es distinta entre las dos fotos, así que no comparo la silueta.';
+  const p=(x,y)=>(y/x-1)*100,add=(n,x,y,bueno)=>{if(x&&y){const d=p(x,y);S.push({n,d,c:Math.abs(d)<FT_MIN?'':(d<0)===(bueno<0)?'ok':'warn'});}};
+  if(!o.aviso){
+    if(B.vista==='perfil'){add('Abdomen',A.abdomen,B.abdomen,-1);add('Pecho',A.pecho,B.pecho,1);}
+    else{
+      if(A.hombros&&B.hombros&&A.cintura&&B.cintura){add('Cintura',A.cintura/A.hombros,B.cintura/B.hombros,-1);add('Hombros',A.hombros/A.cintura,B.hombros/B.cintura,1);o.v=[A.hombros/A.cintura,B.hombros/B.cintura];S.pop();}
+      if(A.cadera&&B.cadera&&A.cintura&&B.cintura)add('Cintura y cadera',A.cintura/A.cadera,B.cintura/B.cadera,-1);
+      if(!A.cintura||!B.cintura)o.aviso='Los brazos tapan la cintura en '+(!B.cintura&&!A.cintura?'las dos fotos':!B.cintura?'la foto nueva':'la foto anterior')+'. Separalos un poco del cuerpo y la mido.';
+    }
+  }
+  const r=ftCerca(a.f),s=ftCerca(b.f);
+  if(r&&s&&r!==s&&r.fecha<s.fecha)[['peso','Peso',' kg'],['grasa','Grasa',' %'],['musculo','Músculo',' kg'],['cintura','Cintura',' cm']].forEach(([k,n,u])=>{if(r[k]!=null&&s[k]!=null){const d=Number(s[k])-Number(r[k]);o.C.push({k,n,d,u,c:Math.abs(d)<.05?'':k==='musculo'?(d>0?'ok':'warn'):k==='peso'?'':d<0?'ok':'warn'});}});
+  return o;
+}
+function ftTexto(o){
+  const T=[],q=S=>o.S.find(x=>x.n===S),c=q('Cintura')||q('Abdomen'),g=o.C.find(x=>x.k==='grasa'),m=o.C.find(x=>x.k==='musculo'),pc=x=>nf(Math.abs(x),0)+' %';
+  const nom=c&&c.n==='Abdomen'?'El abdomen de perfil':'Tu cintura';
+  if(c){
+    if(c.d<=-FT_MIN)T.push(`${nom} se ve ${pc(c.d)} más ${c.n==='Abdomen'?'plano':'angosta en relación con los hombros'}.`);
+    else if(c.d>=FT_MIN)T.push(`${nom} se ve ${pc(c.d)} más ${c.n==='Abdomen'?'marcado hacia afuera':'ancha en relación con los hombros'}. Una comida reciente o el aire retenido también lo cambian.`);
+    else T.push(`La silueta no muestra un cambio claro${o.dias<28?`, algo normal en ${o.dias} ${o.dias===1?'día':'días'}`:''}.`);
+  }
+  if(g&&m){
+    if(g.d<=-.2&&m.d>=-.2)T.push('La balanza dice que bajaste grasa y mantuviste el músculo: es lo que busca la recomposición.');
+    else if(g.d<=-.2)T.push('La balanza marca menos grasa, pero también menos músculo. Cuidá la proteína y las series pesadas.');
+    else if(g.d>=.2&&m.d>=.2)T.push('La balanza marca más músculo y también más grasa. Revisá las calorías de la semana.');
+    else if(g.d>=.2)T.push('La balanza marca algo más de grasa. Mirá la tendencia de varias mediciones antes de cambiar el plan.');
+    else T.push('En la balanza la composición está casi igual.');
+  }
+  return T.join(' ');
+}
+function pintarFtAn(){
+  const el=$('ft-an'),L=ftOrden();el.hidden=!L.length;if(!L.length)return;
+  const n=L[L.length-1],ic='<span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2l1.900 5.600a4 4 0 0 0 2.500 2.500L21 12l-5.600 1.900a4 4 0 0 0-2.500 2.500L11 22l-1.900-5.600a4 4 0 0 0-2.500-2.500L1 12l5.600-1.900a4 4 0 0 0 2.500-2.500zM19.500 1.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/></svg></span>';
+  const cab=s=>`<div class="pr-cab">${ic}<div><h2>Tu evolución</h2><p>${s}</p></div></div>`,pie='<p class="da-n">🔒 Las fotos se analizan en tu celular y no se envían a nadie.</p>';
+  if(ftTrab){el.innerHTML=cab('Análisis con IA')+`<div class="fa-c"><i></i><span>${ftTrab}</span></div>`+(iaPropia?pie:'');return;}
+  if(ftFalla){el.innerHTML=cab('Análisis con IA')+`<p class="fa-t">${ftFalla}</p><button type="button" class="pr-sec" id="fa-ya">Reintentar</button>`;$('fa-ya').onclick=ftAnalizar;return;}
+  if(!iaPropia){
+    if(L.length<2){el.hidden=true;return;}
+    const ok=n.ia&&n.ia.n===L.length;el.innerHTML=cab('Análisis con IA')+(ok?`<p class="fa-t">${esc(n.ia.t).replace(/\n+/g,'<br>')}</p>`:'')+`<button type="button" class="pr-sec" id="fa-ya">${ok?'Analizar de nuevo':'Analizar mis fotos'}</button>`;$('fa-ya').onclick=ftAnalizar;return;
+  }
+  if(L.some(x=>!ftM(x))){el.innerHTML=cab('Compara tus fotos y tu balanza')+'<button type="button" class="ag-pri" id="fa-ya">Analizar mis fotos</button>'+pie;$('fa-ya').onclick=ftAnalizar;return;}
+  const m=ftM(n),V={frente:'de frente',espalda:'de espalda',perfil:'de perfil'};
+  const E={cuerpo:'No encuentro el cuerpo en la foto. Probá con más luz y de cuerpo entero.',torso:'No se ve el torso completo. Que entre desde los hombros hasta la cadera.',lejos:'Estás muy lejos en la foto. Acercá un poco el celular.',brazos:'Los brazos tapan el torso. Separalos un poco del cuerpo.'};
+  if(m.error){el.innerHTML=cab(`Foto del ${fmt(n.f)}`)+`<p class="fa-t">${E[m.error]||E.cuerpo}</p>`+pie;return;}
+  const I=L.filter(x=>x!==n&&!ftM(x).error&&ftM(x).vista===m.vista);
+  if(!I.length){el.innerHTML=cab(`Foto del ${fmt(n.f)}, ${V[m.vista]}`)+`<p class="fa-t">${L.length>1?`Es tu primera foto ${V[m.vista]}.`:'Es tu foto de partida.'} La próxima que subas ${V[m.vista]} la comparo con esta.${m.brazos?' Separá un poco los brazos del cuerpo para que pueda medir la cintura.':''}</p>`+pie;return;}
+  const pr=I[0],an=I[I.length-1],dos=pr!==an,o=ftComparar(dos&&ftCon==='anterior'?an:pr,n),sg=x=>x>0?'+':'−',tx=ftTexto(o);
+  el.innerHTML=cab(`${fmt(o.a.f)} contra ${fmt(n.f)} · ${o.dias} ${o.dias===1?'día':'días'}`)+
+    (dos?`<div class="ag-tabs3 dos" role="group" aria-label="Comparar con"><button type="button" data-fa="primera" aria-pressed="${ftCon==='primera'}" class="${ftCon==='primera'?'on':''}">Con la primera</button><button type="button" data-fa="anterior" aria-pressed="${ftCon==='anterior'}" class="${ftCon==='anterior'?'on':''}">Con la anterior</button></div>`:'')+
+    (tx?`<p class="fa-t">${tx}</p>`:'')+(o.aviso?`<p class="fa-av">${o.aviso}</p>`:'')+
+    (o.S.length?`<h3 class="fa-h">En las fotos</h3><div class="fa-l">${o.S.map(s=>`<div><span>${s.n==='Cintura'?'Cintura según hombros':s.n==='Cintura y cadera'?'Cintura según cadera':s.n+' de perfil'}</span><b class="${s.c}">${Math.abs(s.d)<FT_MIN?'Sin cambio claro':`${sg(s.d)}${nf(Math.abs(s.d),0)} %`}</b></div>`).join('')}${o.v?`<div><span>Hombros sobre cintura</span><b>${nf(o.v[0],2)} → ${nf(o.v[1],2)}</b></div>`:''}</div>`:'')+
+    (o.C.length?`<h3 class="fa-h">En la balanza</h3><div class="ul-g fa-g" style="--n:${o.C.length}">${o.C.map(x=>`<div style="--c:${{peso:'#5AC8FF',grasa:'#FFB31A',musculo:'#36E0A0',cintura:'#B78CFF'}[x.k]}"><small>${x.n}</small><b class="${x.c}">${Math.abs(x.d)<.05?'=':sg(x.d)+nf(Math.abs(x.d))}<i>${x.u.trim()}</i></b></div>`).join('')}</div>`:'<p class="fa-av">Cargá la balanza cerca del día de cada foto y sumo peso, grasa y músculo.</p>')+pie;
+  el.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{ftCon=b.dataset.fa;pintarFtAn();const q=el.querySelector(`[data-fa="${ftCon}"]`);if(q)q.focus({preventScroll:true});});
+}
 function pintarCompara(){
   const L=D.fotos.map((x,i)=>({x,i})).filter(o=>o.x.src).sort((a,b)=>a.x.f<b.x.f?-1:a.x.f>b.x.f?1:0),c=$('ft-comp');c.hidden=L.length<2;$('ft-vac').hidden=!c.hidden;if(c.hidden)return;
   const op=L.map(o=>`<option value="${o.i}">${fmt(o.x.f)}${o.x.nota?' · '+esc(o.x.nota):''}</option>`).join(''),A=$('co-sa'),B=$('co-sb'),va=A.value,vb=B.value,hay=v=>L.some(o=>String(o.i)===v);
@@ -3938,7 +4033,7 @@ function ftPrevia(){
 $('ft-files').onchange=ftPrevia;$('ft-no').onclick=()=>{$('ft-files').value='';ftPrevia();msg('msg-fotos','');};
 function pintarGaleria(){
   const el=$('ft-grid');
-  $('ft-gal').hidden=!D.fotos.length;pintarCompara();
+  $('ft-gal').hidden=!D.fotos.length;pintarCompara();pintarFtAn();
   if(!D.fotos.length){el.innerHTML='';return;}
   const orden=D.fotos.map((x,i)=>({x,i})).sort((a,b)=>a.x.f<b.x.f?1:a.x.f>b.x.f?-1:0);
   el.innerHTML=`<div class="ft-galeria">${orden.map(({x,i})=>`<figure class="ft-item"><button class="ft-ver" data-ver="${i}" aria-label="Ver foto del ${fmt(x.f)}"><img src="${x.src}" alt="Foto de progreso del ${fmt(x.f)}" loading="lazy"></button><figcaption><b>${fmt(x.f)}</b>${x.nota?`<span>${esc(x.nota)}</span>`:''}</figcaption><button class="ft-borrar" data-foto="${i}" aria-label="Borrar foto del ${fmt(x.f)}">×</button></figure>`).join('')}</div>`;
@@ -6008,10 +6103,11 @@ function pintarPerfilResumen(){
 /* Perfil: tarjetas de la portada, siempre con datos reales */
 let neoMed='';
 const NEO_IC={fuerza:'<path fill="#FFB31A" d="M13.800 2 4.500 13.600h6L9.300 22l9.900-12.200h-6.300z"/>',hiit:'<g fill="#1FA8FF"><circle cx="15.300" cy="4" r="2.200"/><path d="M12.900 7.200 8.600 8a2 2 0 0 0-1.300.9L5.500 12l1.700 1 1.700-2.700 2-.4-1.700 4.600-1.500 3.200-4 .3.200 2 5-.4 2-4 2.500 2.200.6 4.300 2-.3-.7-5.100-2.600-2.700 1.100-3.200 1.300 1.700 3.700.4.200-2-2.800-.3-2-2.700a2.200 2.200 0 0 0-2.300-.7z"/></g>',cardio:'<path fill="#A9B4F5" fill-rule="evenodd" d="M9.500 1.500h5v2h-1.400v1.200a8.300 8.300 0 1 1-2.200 0V3.500H9.500zm1.600 7v5.200h1.800V8.500zM18.300 5l1.700 1.700 1.200-1.200-1.700-1.700z"/>',grasa:'<path fill="url(#neoGota)" d="M12 2.200c3.300 4.200 6.500 8 6.500 12.200a6.500 6.500 0 0 1-13 0c0-4.200 3.200-8 6.500-12.200z"/>',otro:'<path fill="#3DDC97" d="M5 12.500 10 17 19.500 6.500l2 1.800L10.200 20.800 3 14.400z"/>'};
-const neoFecha=f=>{const x=new Date(f+'T12:00:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'short'}).replace(',','').replace('.','');return x.charAt(0).toUpperCase()+x.slice(1);};
+const neoFecha=f=>{const x=new Date(f+'T12:00:00').toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'}).replace(',','').replace(/\./g,'');return x.charAt(0).toUpperCase()+x.slice(1);};
 function pintarNeo(){
   const h=hoy(),p0=D.perfil||{},r=rachaDias();
-  $('neo-ins').innerHTML=r>1?`<em aria-hidden="true">🔥</em>${r} días seguidos`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zM5 9v10h14V9z"/></svg>${neoFecha(h)}`;
+  $('neo-ins').title=r>1?`${r} días seguidos registrando`:'Hoy';
+  $('neo-ins').innerHTML=r>1?`<em aria-hidden="true">🔥</em>${r} días`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zM5 9v10h14V9z"/></svg>${neoFecha(h)}`;
   // Calorías: lo comido hoy contra la meta del día
   const com=Math.round((D.comidas[h]||[]).reduce((a,x)=>a+(Number(x.kcal)||0),0)),mk=Math.round(metaKcal()||0),q=mk-com;
   $('neo-kc').innerHTML=`<span class="neo-tt"><em aria-hidden="true">🔥</em>Calorías</span><b>${miles(com)}</b><small>${mk?`de ${miles(mk)} kcal`:'kcal comidas hoy'}</small><span class="neo-pg${q<0?' mas':''}" aria-hidden="true"><i style="width:${mk?Math.min(100,com/mk*100):0}%"></i></span><small class="neo-pie">${!com?'Anotar comida':q>=0?`Quedan ${miles(q)}`:`${miles(-q)} de más`}</small>`;
@@ -7675,6 +7771,24 @@ main:not(#_) .neo-t small{margin-top:1px;font-size:12.500px;white-space:nowrap}m
 body.sin-nav main{padding-top:14px}body.sin-nav main:not(#_) .neo-hero{margin-top:18px}
 @media (max-width:350px){main:not(#_) .neo-nom h2{font-size:24px}main:not(#_) .neo-txt{padding-left:20px}.neo-se i{width:15px;height:15px}main:not(#_) .neo-t{padding-inline:10px}main:not(#_) .neo-t small{font-size:11.500px}}
 main:not(#_) #pf-racha{display:none}
+</style>
+<style>
+/* ===================== FOTOS: análisis de la evolución ===================== */
+main:not(#_) .neo-pro{max-width:calc(100% - 46px);white-space:nowrap;box-sizing:border-box}
+main:not(#_) #ft-an .fa-t{margin:14px 2px 0;font-size:15.500px;line-height:1.5;color:#fff}
+main:not(#_) #ft-an .fa-av{margin:12px 0 0;padding:11px 14px;border-radius:16px;border:1px solid rgb(255 198 92/.45);background:rgb(60 40 10/.40);font-size:13.500px;line-height:1.45;color:#FFE3AE}
+main:not(#_) #ft-an .fa-h{margin:17px 2px 0;font-size:13.500px;font-weight:600;color:#A9B6F2}
+main:not(#_) #ft-an :is(.pr-sec,.ag-pri){width:100%;margin-top:14px}
+.ag-tabs3.dos{grid-template-columns:1fr 1fr;margin-top:14px}
+main:not(#_) #ft-an .ag-tabs3 button{min-height:44px;padding:0 6px;border:1px solid transparent;border-radius:999px;background:none;box-shadow:none;color:#A9B6F2;font-size:14px;font-weight:600}
+main:not(#_) #ft-an .ag-tabs3 .on{color:#fff;border-color:rgb(150 200 255/.6);background:linear-gradient(100deg,#0FA9FF,#2453FF 58%,#A562F5);box-shadow:0 0 14px rgb(40 110 255/.5)}
+.fa-l{margin-top:7px;padding:2px 15px;border-radius:18px;border:1px solid rgb(120 140 255/.28);background:rgb(12 14 56/.72)}
+.fa-l>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px;color:#D5DEFF}.fa-l>div+div{border-top:1px solid rgb(130 150 255/.16)}.fa-l b{text-align:right;font-size:15px;color:#fff}
+.neo :is(.fa-l,.fa-g) b.ok{color:#5FE8B4}.neo :is(.fa-l,.fa-g) b.warn{color:#FFC65C}
+main:not(#_) .fa-g{margin-top:7px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.fa-c{display:flex;align-items:center;gap:13px;margin-top:16px;padding:15px;border-radius:18px;background:rgb(12 14 56/.6);font-size:15px}.fa-c i{flex:none;width:26px;height:26px;border-radius:50%;background:conic-gradient(from 0deg,transparent 15%,#1E9BFF,#A562F5);-webkit-mask:radial-gradient(circle,transparent 8.500px,#000 9.500px);mask:radial-gradient(circle,transparent 8.500px,#000 9.500px);animation:faG 1s linear infinite}@keyframes faG{to{transform:rotate(1turn)}}
+main:not(#_) #ft-an .da-n{margin-top:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){.fa-c i{animation-duration:4s}}
 </style>
 </body>
 

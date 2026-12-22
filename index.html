@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Ubuntu Fit, aplicación de seguimiento de gimnasio con diseño de cristal y un atleta en la portada: registra peso y repeticiones de cada serie, muestra gráficos de fuerza, masa muscular, grasa corporal, grasa visceral y cintura, importa datos de un reloj inteligente desde archivo, guarda fotos de progreso, estima calorías de las comidas y arma planes de entrenamiento con figuras de ejercicios. Incluye el lema Ubuntu. Otros nombres: tracker fitness, diario de entrenamiento, calculadora de calorías.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5b6cff">
+<link rel="apple-touch-icon" href="img/icono-apple-180.png">
+<meta name="theme-color" content="#0b1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ubuntu Fit">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2698,6 +2699,11 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </section>
 
 <section id="v-datos" class="vista">
+  <div class="card bk-card" id="inst-card" hidden>
+    <h2>Instalar la app</h2>
+    <p class="bk-txt">Ubuntu Fit queda con su ícono en tu celular, a pantalla completa, y abre aunque no tengas internet.</p>
+    <div class="fila bk-fila"><button class="pri" id="inst-btn" type="button">Instalar Ubuntu Fit</button></div>
+  </div>
   <div class="card bk-card" id="cu-card" hidden>
     <h2><svg class="bk-ico bk-ico-azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Tu cuenta</h2>
     <div id="cu-login">
@@ -3373,6 +3379,16 @@ function iaIniciar(){
   $('e-priv').hidden=false;
   $('as-info-txt').textContent='La app arma la pregunta con tus datos (registros, reloj, entrenos, comidas y plan) y vos la mandás desde tu propia cuenta de Claude. Solo las comidas pueden calcularse con Gemini, de Google: recibe la descripción o la foto de la comida, no tus datos, y puede usarla para mejorar sus productos. No es un diagnóstico ni una indicación médica: para eso, consultá a tu médico. El plan de entrenamiento no cambia solo.';
 }
+/* INSTALAR COMO APP: solo en la página propia, nunca dentro de claude.ai */
+function appIniciar(){
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  // Pide que el navegador no borre los datos por falta de espacio.
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  let pedido=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;$('inst-card').hidden=false;});
+  addEventListener('appinstalled',()=>{pedido=null;$('inst-card').hidden=true;});
+  $('inst-btn').onclick=async()=>{if(!pedido)return;const p=pedido;pedido=null;await p.prompt();$('inst-card').hidden=true;};
+}
 function irDatos(){const b=document.querySelector('nav button[data-v="datos"]');if(b)b.click();}
 function rdAbrir(on){
   $('rd-panel').classList.toggle('on',on);
@@ -3420,7 +3436,7 @@ function cuIniciar(){
       :'Este navegador no permite guardar datos. Abrí la app en otro navegador.';
   }
   if(!dentroDeClaude&&!window.claude)iaIniciar();
-  if(!dentroDeClaude&&!sinAlmacen)cuConectar();
+  if(!dentroDeClaude&&!sinAlmacen){cuConectar();appIniciar();}
 }
 function guardar(){try{if(!guardarLocal())throw new Error('espacio');localStorage.setItem(TS_KEY,String(Date.now()));cuProgramar();return true;}catch(e){const av=$('cu-aviso');if(av){av.hidden=false;av.textContent='No se pudieron guardar tus datos en este navegador (espacio lleno o bloqueado). Hacé una copia de seguridad y borrá algunas fotos.';}return false;}}
 let D=cargar();

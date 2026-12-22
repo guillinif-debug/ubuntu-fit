@@ -2147,25 +2147,28 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   </symbol>
 </svg>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="neoG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12B5FF"/><stop offset=".5" stop-color="#3A6BFF"/><stop offset="1" stop-color="#9A3DFF"/></linearGradient>
+<linearGradient id="neoGota" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA2FF"/><stop offset="1" stop-color="#E08BFF"/></linearGradient></defs></svg>
 <header class="hero">
   <div class="hero-row">
     <div class="brand-pill">
-      <img class="brand-ico brand-foto" src="img/figura-ubuntu.jpg" alt="Figura de Ubuntu Fit" width="38" height="38">
-      <div><h1>Ubuntu Fit</h1><span>Ubuntu «Soy porque somos»</span></div>
+      <svg class="neo-logo" viewBox="0 5 24 14" aria-hidden="true"><g fill="url(#neoG)"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></g></svg>
+      <div><h1>Ubuntu Fit</h1><span>Constancia hoy, resultados mañana</span></div>
     </div>
     <div class="top-acc">
-      <button type="button" class="top-b" id="tema-b" aria-label="Cambiar a modo claro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
-      <button type="button" class="top-b" id="top-cuenta" aria-label="Cuenta y datos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></svg></button>
+      <button type="button" class="neo-camp" id="top-avisos" aria-label="Recordatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.200L4.300 16.600h15.400L18 13.200V9a6 6 0 0 0-6-6zM9.800 19.600a2.300 2.300 0 0 0 4.400 0M12 3V1.800"/></svg><i id="top-punto" hidden></i></button>
+      <button type="button" class="neo-sw" id="tema-b" aria-label="Cambiar a modo claro"><span class="sol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.600"/><path d="M12 2.500v2.400M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/></svg></span><span class="luna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></span></button>
     </div>
   </div>
 </header>
 
 <nav>
-  <button class="on" data-v="perfil">Perfil</button>
-  <button data-v="plan">Entrenamiento</button>
-  <button data-v="comidas">Comidas</button>
+  <button class="on" data-v="perfil"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12.5" width="4.4" height="8.5" rx="1.5"/><rect x="9.8" y="8" width="4.4" height="13" rx="1.5"/><rect x="16.6" y="3" width="4.4" height="18" rx="1.5"/></svg><span>Perfil</span></button>
+  <button data-v="plan"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg><span>Entrenamiento</span></button>
+  <button data-v="comidas"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.300 6.600c.1-2 1.200-3.600 3.300-4.200.3 2-.9 3.900-3.300 4.200zM16 7.300c-1.700 0-2.700.9-4 .9s-2.300-.9-4-.9c-2.900 0-5 2.500-5 6 0 4.300 2.700 8.300 5.300 8.300 1.400 0 2.100-.7 3.700-.7s2.300.7 3.700.7c2.600 0 5.300-4 5.300-8.300 0-3.500-2.100-6-5-6z"/></svg><span>Comidas</span></button>
   <button data-v="registro">Registro</button>
-  <button data-v="progreso">Progreso</button>
+  <button data-v="progreso"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.500 9.200 11l3.900 3.700L20.300 7M14.800 6.500h6v6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Progreso</span></button>
   <button data-v="composicion">Composición</button>
   <button data-v="objetivo">Objetivo</button>
   <button data-v="datos">Datos</button>
@@ -2200,16 +2203,21 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 </div>
 
 <section id="v-perfil" class="vista on">
-  <div class="tp-head"><h2>Tu Progreso</h2><p>Constancia hoy, resultados mañana</p><span class="tp-bar" aria-hidden="true"></span><span class="pf-racha" id="pf-racha" hidden></span></div>
-  <div class="pf-unido pf-hero">
-    <div class="pf-cima">
-      <div class="rd-wrap">
-      <button type="button" class="cu-btn rd-btn" id="rd-pill" aria-expanded="false" aria-controls="rd-panel">
-        <span class="as-bola"><svg class="as-ico" aria-hidden="true"><use href="#cu-ico"/></svg></span>
-        <span id="rd-txt">Registrar datos</span>
-      </button>
+  <p class="neo-nada" id="neo-nada" role="status" hidden>No tenés recordatorios pendientes</p>
+  <div class="neo neo-hero">
+    <div class="neo-fig" aria-hidden="true"><i class="neo-aro a1"></i><i class="neo-aro a2"></i><img src="img/neo-hombre.webp" alt="" width="574" height="705"></div>
+    <button type="button" class="neo-aj" id="neo-aj" aria-label="Ajustes, cuenta y datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 2.800h3.400l.6 2.500 1.700.7 2.200-1.300 2.400 2.400-1.300 2.200.7 1.700 2.500.6v3.400l-2.500.6-.7 1.700 1.300 2.200-2.400 2.400-2.200-1.300-1.700.7-.6 2.500h-3.400l-.6-2.500-1.700-.7-2.200 1.300-2.400-2.400 1.300-2.200-.7-1.700-2.500-.6v-3.400l2.500-.6.7-1.700-1.300-2.200 2.400-2.400 2.200 1.300 1.700-.7z" transform="translate(1.200 -.4) scale(.9)"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <div class="neo-txt">
+      <span class="neo-pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.500h18v2.300H3zM2.500 6.500l4.800 3.700L12 3.800l4.700 6.400 4.800-3.700-1.700 10.300H4.200z"/></svg>Miembro Pro</span>
+      <div class="neo-nom"><h2 id="pf-saludo">Hola</h2><button type="button" id="neo-ed" aria-label="Editar tus datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.300 9.600-9.600 3.800 3.800L7.800 20.100 3.300 20.800zM15 5.300l1.700-1.700a1.600 1.600 0 0 1 2.300 0l1.500 1.500c.6.6.6 1.600 0 2.300l-1.700 1.700z"/></svg></button></div>
+      <p id="pf-frase"></p>
+      <div class="neo-min">
+        <button type="button" class="neo-t" id="neo-kc"></button>
+        <button type="button" class="neo-t" id="neo-en"></button>
+      </div>
     </div>
-    </div>
+  </div>
+  <div hidden><button type="button" id="rd-pill" aria-expanded="false" aria-controls="rd-panel"><span id="rd-txt"></span></button><div id="pf-chips"></div></div>
     <div class="as-panel" id="rd-panel" role="dialog" aria-label="Registrar datos">
         <div class="as-card rd-card">
           <div class="as-cab">
@@ -2231,25 +2239,10 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
           <div class="fila"><button class="pri" id="rd-guardar" type="button">Guardar datos</button><span class="msg" id="rd-msg"></span></div>
         </div>
       </div>
-    <div class="pf-top">
-      <div class="pf-fig-wrap" aria-hidden="true">
-        <i class="pf-aro" style="--i:16px;--c:#14c8e6;--t:7s"></i>
-        <i class="pf-aro inv" style="--i:8px;--c:#b86bff;--t:11s"></i>
-        <i class="pf-aro" style="--i:0px;--c:#ffb86b;--t:16s"></i>
-        <div class="pf-fig" id="pf-avatar"><svg viewBox="0 0 400 400"><use href="#atleta"/></svg></div>
-      </div>
-      <div class="pf-cabeza">
-        <small>Tu perfil</small>
-        <h2 id="pf-saludo">Hola</h2>
-        <p class="pf-frase" id="pf-frase"></p>
-      </div>
-    </div>
-    <div class="pf-hero-chips" id="pf-chips"></div>
-  </div>
-  <div class="card pf-obj"><div class="tp-objrow"><div class="tp-objlbl" id="tp-objlbl"></div><div class="tp-ring" id="tp-ring" aria-hidden="true"></div></div></div>
+  <div class="neo neo-obj" id="neo-obj"></div>
   <div class="pf-stats" id="pf-pills"></div>
   <div class="card pf-grupo" id="g-hoy">
-    <div class="pf-grp-tit">Hoy y esta semana</div>
+    <div class="pf-grp-tit neo-fila">Hoy y esta semana <span class="pf-racha" id="pf-racha" hidden></span></div>
     <div class="card tp-sem" id="tp-sem"></div>
     <div class="card tp-prox" id="tp-prox"></div>
     <div id="recordatorios"></div>
@@ -2742,11 +2735,11 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 
 </main>
 <div class="barra" id="barra" role="navigation" aria-label="Secciones">
-  <button type="button" data-g="inicio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v8.2a1.3 1.3 0 0 1-1.3 1.3h-4.4v-6h-5.6v6H4.8a1.3 1.3 0 0 1-1.3-1.3z"/></svg></span>Inicio</button>
-  <button type="button" data-g="rutina"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6v12M3.5 9v6M20.5 9v6M7 12h10"/></svg></span>Rutina</button>
-  <button type="button" data-g="comidas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v5.5a2.3 2.3 0 0 0 4.6 0V3M9.3 3v18M17.5 21v-7.5M17.5 13.5c-2 0-3-1.8-3-4.8 0-3.2 1.2-5.7 3-5.7z"/></svg></span>Comidas</button>
-  <button type="button" data-g="progreso"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg></span>Progreso</button>
-  <button type="button" data-g="registro"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 8v8M8 12h8"/></svg></span>Registrar</button>
+  <button type="button" data-g="inicio"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 2.6 10.6c-.7.6-.3 1.7.6 1.7h1.5v7.2c0 .9.7 1.5 1.5 1.5h3.6v-5.4c0-.6.5-1 1-1h2.4c.6 0 1 .4 1 1V21h3.6c.9 0 1.5-.6 1.5-1.5v-7.2h1.5c.9 0 1.3-1.1.6-1.7z"/></svg></span>Inicio</button>
+  <button type="button" data-g="rutina"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg></span>Rutinas</button>
+  <button type="button" data-g="comidas"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5.6a3 3 0 0 0 2 2.8V20a1.5 1.5 0 0 0 3 0v-8.6a3 3 0 0 0 2-2.8V3H9.6v5H8.3V3H6.7v5H5.4V3zM18.8 3c-2.6.4-4.3 3-4.3 6.6 0 2.4.8 3.9 2 4.5V20a1.5 1.5 0 0 0 3 0V3.6c0-.4-.3-.7-.7-.6z"/></svg></span>Comidas</button>
+  <button type="button" data-g="progreso"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12.5" width="4.4" height="8.5" rx="1.5"/><rect x="9.8" y="8" width="4.4" height="13" rx="1.5"/><rect x="16.6" y="3" width="4.4" height="18" rx="1.5"/></svg></span>Progreso</button>
+  <button type="button" data-g="registro"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.6"/><path d="M3.6 20c.5-4.2 3.9-6.6 8.4-6.6s7.900 2.400 8.400 6.600c.1.600-.4 1-1 1H4.600c-.600 0-1.100-.400-1-1z"/></svg></span>Perfil</button>
 </div>
 
 <dialog id="ses-dlg" class="ia-dlg" aria-labelledby="ses-tit">
@@ -5592,7 +5585,7 @@ setInterval(()=>mostrarFrase(true),6500);
 function pintarPerfilHero(){
   const p=D.perfil;
   const completo=[p.nombre,p.apellido].filter(Boolean).join(' ').trim();
-  $('pf-saludo').textContent=completo||'Tu perfil';
+  $('pf-saludo').textContent=String((D.perfil||{}).nombre||'').trim()||'Tu perfil';
   mostrarFrase(false);
 }
 function pintarPerfilEvo(){
@@ -5661,7 +5654,7 @@ function pintarRecordatorios(){
   if(dia===1&&rec.reloj!==mes)
     cards.push(['reloj','Cargá los datos del reloj','Empieza el mes: cargá el reporte del mes que cerró (pasos, ejercicio, calorías y medallas) y, si querés, importá el CSV.']);
   $('recordatorios').innerHTML=cards.map(([k,t,d])=>`<div class="rec"><div><b>${t}</b><small>${d}</small></div><button class="ios-btn sec" data-rec="${k}">Ya lo hice</button></div>`).join('');
-  $('recordatorios').querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const r=recLeer(),k=b.dataset.rec;if(k==='balanza')r.balanza=hoyS;else r.reloj=mes;recGuardar(r);pintarRecordatorios();});
+  $('recordatorios').querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{setTimeout(pintarNeo,0);const r=recLeer(),k=b.dataset.rec;if(k==='balanza')r.balanza=hoyS;else r.reloj=mes;recGuardar(r);pintarRecordatorios();});
 }
 const RM_CAMPOS=[['pasosProm','rm-pasos'],['diasObj','rm-diasobj'],['ejMin','rm-ejmin'],['kcalTot','rm-kcal'],['kcalProm','rm-kcalprom'],['kmCamina','rm-km'],['medallas','rm-medallas']];
 const RM_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -5866,6 +5859,34 @@ function pintarPerfilResumen(){
   const ch=[kcalHoy!=null?`🔥 ${miles(kcalHoy)} kcal`:'🔥 sin kcal hoy',minHoy?`⏱ ${Math.round(minHoy)} min hoy`:'⏱ sin entreno hoy',`💪 ${OBJC[o]||OBJC.perder}`];
   const hc=$('pf-chips');if(hc)hc.innerHTML=ch.map(x=>`<span>${esc(x)}</span>`).join('');
 }
+/* Perfil: tarjetas de la portada, siempre con datos reales */
+let neoMed='';
+const NEO_IC={fuerza:'<path fill="#FFB31A" d="M13.800 2 4.500 13.600h6L9.300 22l9.900-12.200h-6.300z"/>',hiit:'<g fill="#1FA8FF"><circle cx="15.300" cy="4" r="2.200"/><path d="M12.900 7.200 8.600 8a2 2 0 0 0-1.300.9L5.500 12l1.700 1 1.700-2.700 2-.4-1.700 4.600-1.500 3.200-4 .3.200 2 5-.4 2-4 2.500 2.200.6 4.300 2-.3-.7-5.100-2.600-2.700 1.100-3.200 1.300 1.700 3.700.4.200-2-2.800-.3-2-2.700a2.200 2.200 0 0 0-2.300-.7z"/></g>',cardio:'<path fill="#A9B4F5" fill-rule="evenodd" d="M9.500 1.500h5v2h-1.400v1.200a8.300 8.300 0 1 1-2.200 0V3.500H9.500zm1.600 7v5.200h1.800V8.500zM18.300 5l1.700 1.700 1.200-1.200-1.700-1.700z"/>',grasa:'<path fill="url(#neoGota)" d="M12 2.200c3.300 4.200 6.500 8 6.500 12.200a6.500 6.500 0 0 1-13 0c0-4.200 3.200-8 6.500-12.200z"/>',otro:'<path fill="#3DDC97" d="M5 12.500 10 17 19.500 6.500l2 1.800L10.200 20.800 3 14.400z"/>'};
+function neoBarras(v){
+  const hay=v.some(x=>x>0),mx=Math.max(1,...v);
+  return `<span class="neo-b${hay?'':' vac'}" aria-hidden="true">${v.map((x,i)=>`<i style="--h:${hay?Math.max(8,Math.round(x/mx*100)):[26,44,64,100,100][i]}%;--n:${i}"></i>`).join('')}</span>`;
+}
+function pintarNeo(){
+  const h=hoy(),d5=[4,3,2,1,0].map(i=>sumarDias(h,-i)),rl=k=>(D.reloj||{})[k]||{};
+  const kc=d5.map(k=>Number(rl(k).kcal)||0),mi=d5.map(k=>(D.hiit||[]).filter(x=>x.f===k).reduce((a,x)=>a+(Number(x.min)||0),0));
+  const ej=k=>new Set((D.entrenos||[]).filter(x=>(x.f||x.fecha)===k).map(x=>x.ej)).size,ses=k=>(D.sesiones||[]).some(x=>x.f===k);
+  const en=d5.map((k,i)=>mi[i]+(ej(k)*8||(ses(k)?40:0))),e0=ej(h);
+  const tE=mi[4]?`${Math.round(mi[4])} min`:e0?`${e0} ejerc.`:ses(h)?'Hecho':'—';
+  $('neo-kc').innerHTML=`<span class="neo-tt"><em aria-hidden="true">🔥</em>Calorías</span><b>${kc[4]?miles(Math.round(kc[4])):'—'}</b><small>Hoy</small>${neoBarras(kc)}`;
+  $('neo-en').innerHTML=`<span class="neo-tt"><svg viewBox="0 5 24 14" aria-hidden="true"><rect x="1" y="9.2" width="2.2" height="5.6" rx="1"/><rect x="3.8" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="7.4" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="9" y="10.8" width="6" height="2.4"/><rect x="15" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="17.2" y="6.4" width="3" height="11.2" rx="1.3"/><rect x="20.8" y="9.2" width="2.2" height="5.6" rx="1"/></svg>Entrenamiento</span><b>${tE}</b><small>Hoy</small>${neoBarras(en)}`;
+  const p=D.perfil||{},o=p.objetivo||'perder',s=serie('peso'),meta=Number(p.meta)||null;
+  const sel=s.find(x=>x.f===neoMed)||s[s.length-1];let pct=0,txt='–',pie='registrá tu peso';
+  if(s.length&&meta){const ini=s[0].v;pct=ini===meta?1:Math.max(0,Math.min(1,(ini-sel.v)/(ini-meta)));txt=Math.round(pct*100);pie='hacia la meta';}
+  const ch=chipsObj(o).map(x=>x.replace(/^\S+\s/,'')),ic=x=>/fuerza/i.test(x)?'fuerza':/hiit/i.test(x)?'hiit':/cardio/i.test(x)?'cardio':/grasa/i.test(x)?'grasa':'otro';
+  const desc=o==='recomp'?'Fuerza para conservar músculo, HIIT para la grasa visceral y cardio continuo.':((ESTRATEGIA[o]||{}).resumen||'');
+  $('neo-obj').innerHTML=`<div class="neo-oc"><svg class="neo-dia" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#neoG)"><circle cx="22" cy="26" r="18" stroke-width="5"/><circle cx="22" cy="26" r="9" stroke-width="5"/></g><circle cx="22" cy="26" r="2.500" fill="#fff"/><path d="M22 26 38 10M36 4v8h8l-4 4h-5l-3-3V8z" fill="url(#neoG)" stroke="#7A5CFF" stroke-width="2.500" stroke-linejoin="round"/></svg><h3>Objetivo principal</h3>
+    ${s.length?`<label class="neo-med"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2.500A1.500 1.500 0 0 1 21 5.500v14a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 19.500v-14A1.500 1.500 0 0 1 4.500 4H7zM5 9.500V19h14V9.500zM7 12h3v3H7zm5 0h3v3h-3z"/></svg><b>${fmt(sel.f)}</b><span>· ${nf(sel.v)} kg</span><i aria-hidden="true"></i><select id="neo-med" aria-label="Elegir medición">${[...s].reverse().map(x=>`<option value="${x.f}"${x.f===sel.f?' selected':''}>${fmt(x.f)} · ${nf(x.v)} kg</option>`).join('')}</select></label>`:''}</div>
+    <img class="neo-cuerpo" src="img/neo-cuerpo.webp" alt="" aria-hidden="true">
+    <div class="neo-ring" role="img" aria-label="${typeof txt==='number'?txt+' por ciento '+pie:pie}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="p" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" style="stroke-dasharray:${(pct*100).toFixed(1)} 100"/></svg><i class="neo-gira"></i><span class="tp-ring-c"><b>${txt}${typeof txt==='number'?'<sup>%</sup>':''}</b><small>${pie}</small></span></div>
+    <div class="neo-ot"><b>${esc({recomp:'Recomposición corporal'}[o]||OBJ[o]||OBJ.perder)}</b><p>${esc(desc)}</p></div>
+    <div class="neo-ch">${ch.map(x=>`<span><svg viewBox="0 0 24 24" aria-hidden="true">${NEO_IC[ic(x)]}</svg>${esc(x).replace(/^(HIIT|Cardio|Grasa|Proteína) /,'$1<br>')}</span>`).join('')}</div>`;
+  const pt=$('top-punto');if(pt)pt.hidden=!$('recordatorios').children.length;
+}
 /* Actividad semanal interactiva: entrenos, pasos o calorías; al tocar un día muestra el detalle */
 let semVer='entreno',semDia=null;
 function pintarSemana(el,previstos){
@@ -5896,6 +5917,7 @@ function pintarSemana(el,previstos){
   };
 }
 function pintarTuProgreso(){
+  pintarNeo();
   const p=D.perfil||{},o=p.objetivo||'perder';
   const lbl=$('tp-objlbl');
   if(lbl)lbl.innerHTML=`<span>Objetivo principal</span><b>${esc(OBJ[o]||OBJ.perder)}</b><div class="pf-obj-chips">${chipsObj(o).map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc((ESTRATEGIA[o]||{}).resumen||'')}</p>`;
@@ -6439,6 +6461,7 @@ function asAjustarTeclado(){
   // Si el navegador no informa el teclado (pasa dentro de algunos marcos), se sube un valor típico
   const enCampo=document.activeElement===$('as-texto');
   if(!kb&&enCampo&&matchMedia('(pointer:coarse)').matches)kb=Math.round(innerHeight*0.4);
+  if(!enCampo)kb=0;
   flot.style.bottom=kb?`calc(14px + env(safe-area-inset-bottom,0px) + ${kb}px)`:'';
   panel.style.maxHeight=kb?`${Math.max(160,innerHeight-kb-130)}px`:'';
 }
@@ -6509,8 +6532,10 @@ const navB=v=>NAV.querySelector(`button[data-v="${v}"]`);
 function sincBarra(v){
   const g=Object.keys(GRUPOS).find(k=>GRUPOS[k].includes(v))||'inicio';ultGrupo[g]=v;
   document.querySelectorAll('#barra button').forEach(b=>{const on=b.dataset.g===g;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
-  NAV.querySelectorAll('button').forEach(b=>{b.hidden=!GRUPOS[g].includes(b.dataset.v);});
-  NAV.hidden=GRUPOS[g].length<2;
+  const arriba=GRUPOS[g].length>1?GRUPOS[g]:['perfil','plan','comidas','progreso'];
+  NAV.classList.toggle('cuatro',arriba.length===4);
+  NAV.querySelectorAll('button').forEach(b=>{b.hidden=!arriba.includes(b.dataset.v);});
+  NAV.hidden=false;
   moverLente(BARRA);if(!NAV.hidden)moverLente(NAV,navB(v));
 }
 NAV.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sincBarra(b.dataset.v);contar('v-'+b.dataset.v);}));
@@ -6519,7 +6544,17 @@ document.querySelectorAll('#barra button').forEach(b=>b.onclick=()=>{
   const g=b.dataset.g,v=b.classList.contains('on')?GRUPOS[g][0]:(ultGrupo[g]||GRUPOS[g][0]);navB(v).click();
 });
 sincBarra('perfil');
-$('top-cuenta').onclick=irDatos;
+$('neo-aj').onclick=irDatos;
+$('neo-ed').onclick=()=>{$('rd-pill').click();};
+$('top-avisos').onclick=()=>{
+  navB('perfil').click();
+  const r=$('recordatorios');
+  if(r.children.length)setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'center'}),350);
+  else{const a=$('neo-nada');a.hidden=false;clearTimeout(a._t);a._t=setTimeout(()=>{a.hidden=true;},2600);}
+};
+$('neo-kc').onclick=()=>{semVer='comida';pintarTuProgreso();$('g-hoy').scrollIntoView({behavior:'smooth'});};
+$('neo-en').onclick=()=>navB('plan').click();
+$('neo-obj').addEventListener('change',e=>{if(e.target.id==='neo-med'){neoMed=e.target.value;pintarNeo();}});
 function aplicarTema(t){
   document.documentElement.dataset.tema=t;
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='claro'?'#EEF3FB':'#0B1220';
@@ -6978,6 +7013,134 @@ main:not(#_) .ciclo-chip{background:color-mix(in srgb,var(--azul) 13%,var(--tarj
 /* Asistente por encima de la barra */
 #as-flot{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.lente{transition:none}html body::before,html body::after,main:not(#_) .ilum,main:not(#_) .tp-col i{animation:none}}
+</style>
+<style>
+/* ===================== PERFIL según la imagen de referencia ===================== */
+:root{--neon:linear-gradient(115deg,#2FA8FF,#2A62FF 38%,#3B35C9 62%,#9A3DFF)}
+/* Fondo casi negro con un haz de luz azul, solo en Perfil y modo oscuro */
+[data-tema=oscuro] body:has(#v-perfil.on){--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(70 40 200/.34);--l4:rgb(20 50 150/.26)}
+[data-tema=oscuro] body:has(#v-perfil.on)::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),radial-gradient(44% 34% at 30% 62%,var(--l4),transparent 72%)}
+
+/* Encabezado */
+.hero .brand-pill{gap:9px;overflow:visible}
+.hero{padding-left:16px!important;padding-right:14px!important}
+.hero-row{gap:4px!important}
+.neo-logo{flex:none;width:48px;height:29px;filter:drop-shadow(0 0 7px rgb(60 120 255/.45))}
+.hero .brand-pill h1{font-size:21px;line-height:1.15;margin:0}
+.hero .brand-pill span{font-size:11.5px!important;letter-spacing:-.02em;white-space:nowrap;color:var(--mut)}
+.top-acc{align-items:center;gap:2px}
+.neo-camp{position:relative;width:40px;height:44px;padding:0;border:0;background:none;color:var(--tx);cursor:pointer;display:grid;place-items:center}
+.neo-camp svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.neo-camp i{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#FF2D2D}
+.neo-camp i[hidden]{display:none}
+.neo-sw{display:flex;align-items:center;width:68px;height:38px;padding:3px;border-radius:999px;border:1px solid var(--linea);background:var(--capsula);cursor:pointer}
+.neo-sw span{flex:1;height:100%;display:grid;place-items:center;border-radius:999px;transition:background .3s}
+.neo-sw svg{width:19px;height:19px}
+.neo-sw .sol svg{fill:#FFB31A;stroke:#FFB31A;stroke-width:2;stroke-linecap:round}
+.neo-sw .luna svg{fill:#D9DEFF}
+[data-tema=oscuro] .neo-sw .luna{background:linear-gradient(135deg,#6A4DF5,#3E3BD0)}
+[data-tema=claro] .neo-sw .sol{background:#fff;box-shadow:0 2px 8px rgb(30 60 120/.25)}
+[data-tema=claro] .neo-sw .luna svg{fill:#5B6A8C}
+
+/* Pestañas de arriba */
+html body nav.cuatro{gap:0;padding:3px}
+html body nav.cuatro button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 6px;font-size:12px;letter-spacing:-.01em}
+html body nav button svg{width:16px;height:16px;fill:currentColor;flex:none}
+html body nav:not(.cuatro) button svg{display:none}
+html body nav.cuatro button:not(.on):not([hidden])+button:not(.on):not([hidden])::before{content:"";position:absolute;left:0;top:28%;height:44%;width:1px;background:rgb(var(--v)/.18)}
+html body nav button.on,[data-tema=oscuro] body nav button.on{color:#fff}
+nav .lente{background:linear-gradient(100deg,#1E9BFF,#1B62FF 55%,#5A35E8);border-color:rgb(130 190 255/.55);box-shadow:0 0 16px rgb(30 110 255/.55),inset 0 1px 0 rgb(255 255 255/.4)}
+
+/* Barra de abajo */
+.barra button{color:var(--mut)}
+.barra svg{fill:currentColor;stroke:none}
+.barra .on,[data-tema=oscuro] .barra .on{color:#1FA8FF}
+[data-tema=claro] .barra .on{color:#0E5FD0}
+.barra .lente{background:linear-gradient(180deg,rgb(30 100 255/.20),rgb(30 100 255/.34));border-color:rgb(70 150 255/.45);box-shadow:0 0 18px rgb(30 110 255/.35),inset 0 1px 0 rgb(255 255 255/.22)}
+.barra .lente::after{content:"";position:absolute;left:24%;right:24%;bottom:-1px;height:3px;border-radius:3px;background:#1FA8FF;box-shadow:0 0 9px #1FA8FF}
+[data-tema=oscuro] .barra,[data-tema=oscuro] body nav{border-color:rgb(80 120 255/.38)}
+
+/* Tarjetas de neón: iguales en los dos modos, como en la imagen */
+.neo{--tx:#fff;--mut:#A9B6F2;--v:255 255 255;position:relative;color:#fff;margin:0 0 14px;border-radius:26px;border:1.5px solid transparent;
+  background:linear-gradient(118deg,rgb(16 84 214) -8%,rgb(10 38 124) 24%,rgb(8 18 66) 52%,rgb(11 14 58) 74%,rgb(62 22 150) 108%) padding-box,var(--neon) border-box;
+  box-shadow:0 0 22px -4px rgb(40 100 255/.45),0 18px 36px -20px rgb(0 0 0/.8),inset 0 0 26px rgb(50 110 255/.20)}
+.neo::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(128deg,transparent 58%,rgb(50 120 255/.30) 66%,rgb(70 60 255/.06) 72%,transparent 73%,transparent 84%,rgb(130 50 255/.45) 90%,transparent 97%)}
+.neo button{font-family:inherit;color:inherit;cursor:pointer}
+main:not(#_) .neo-hero{margin-top:26px;display:grid;grid-template-columns:41% minmax(0,1fr);min-height:248px;padding:0 12px 12px 0}
+/* Figura con aros de luz que giran; la cabeza sobresale de la tarjeta */
+.neo-fig{clip-path:inset(-40px -90px -12px 0 round 0 0 0 24px);position:relative;align-self:stretch;min-height:236px}
+.neo-fig img{position:absolute;left:0;bottom:-12px;height:calc(100% + 26px);width:auto;max-width:none;transform:translateX(-21%);transform-origin:50% 100%;animation:neoResp 4.5s ease-in-out infinite;border-radius:0 0 0 24px}
+@keyframes neoResp{50%{transform:translateX(-21%) translateY(1px) scale(1.012,1.018)}}
+.neo-aro{position:absolute;left:6%;top:12%;width:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#18C4FF,#2B6BFF 24%,rgb(80 60 255/.25) 40%,#B45CFF 60%,#F0B8FF 68%,#8A35FF 80%,#18C4FF);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:pfAroGira 9s linear infinite}
+.neo-aro.a2{left:12%;top:16%;width:88%;opacity:.55;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:pfAroInv 14s linear infinite}
+.neo-fig::before{content:"";position:absolute;left:0;top:8%;width:112%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(40 110 255/.40) 40%,rgb(110 60 255/.30) 60%,transparent 71%)}
+.neo-txt{position:relative;z-index:2;min-width:0;padding:14px 0 0 12px;display:flex;flex-direction:column}
+.neo-pro{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid transparent;background:linear-gradient(100deg,#4A3340,#22307E) padding-box,linear-gradient(100deg,#FF9F2E,#6A7CFF) border-box}
+.neo-pro svg{width:16px;height:16px;fill:#FFB31A}
+.neo-aj{position:absolute;z-index:3;top:6px;right:6px;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.neo-aj svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.neo-nom{display:flex;align-items:center;gap:2px;margin-top:8px}
+main:not(#_) .neo-nom h2{margin:0;font-size:29px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;min-width:0;overflow-wrap:anywhere}
+.neo-nom button{flex:none;width:44px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center}
+.neo-nom svg{width:20px;height:20px;fill:#A9B6F2}
+main:not(#_) .neo #pf-frase{display:block;margin:4px 0 12px;padding:0;background:none;border:0;box-shadow:none;font-size:14.5px;font-weight:500;line-height:1.35;color:#A9B6F2}
+.neo #pf-frase::before{content:"“"}.neo #pf-frase::after{content:"”"}
+.neo-min{display:grid;grid-template-columns:.84fr 1.16fr;gap:7px;margin-top:auto;margin-left:-26px}
+.neo-t{position:relative;min-width:0;min-height:92px;padding:9px 8px;text-align:left;border-radius:16px;border:1px solid transparent;background:linear-gradient(135deg,rgb(20 28 92/.94),rgb(17 14 66/.94)) padding-box,linear-gradient(120deg,rgb(90 140 255/.75),rgb(90 80 230/.35)) border-box;display:flex;flex-direction:column;transition:transform .15s}
+.neo-t:active{transform:scale(.96)}
+.neo-tt{display:flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.neo-tt em{font-style:normal;font-size:15px;line-height:1}
+.neo-tt svg{flex:none;width:17px;height:11px;fill:#1FB4FF}
+.neo-t b{margin-top:7px;font-size:17px;font-weight:800;line-height:1.1;white-space:nowrap;position:relative;z-index:1;text-shadow:0 1px 6px rgb(12 14 60)}
+.neo-t small{margin-top:auto;font-size:12px;color:#A9B6F2}
+.neo-b{position:absolute;right:8px;bottom:9px;display:flex;align-items:flex-end;gap:4px;height:30px}
+.neo-b i{width:5px;height:var(--h);border-radius:4px;background:linear-gradient(180deg,#A02BFF,#5A1FC4);transform-origin:bottom;animation:crece .6s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--n)*70ms)}
+#neo-en .neo-b i{background:linear-gradient(180deg,#25A9FF,#1550C8)}
+.neo-b.vac{opacity:.6}
+
+/* Objetivo principal */
+.neo-obj{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px 14px;padding:14px;overflow:hidden}
+.neo-oc{grid-column:1/-1;display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+.neo-dia{flex:none;width:30px;height:30px}
+main:not(#_) .neo-oc h3{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:700;line-height:1.15;color:#fff}
+.neo-med{position:relative;flex:none;display:flex;align-items:center;gap:5px;min-height:38px;padding:0 11px;border-radius:999px;border:1px solid rgb(150 130 255/.35);background:rgb(52 44 128/.75);font-size:12px;white-space:nowrap}
+.neo-med svg{width:15px;height:15px;fill:#C9D0FF}
+.neo-med span{color:#C3C9F7}
+.neo-med i{width:7px;height:7px;margin:-4px 2px 0 3px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.neo-med select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.neo-med:focus-within{outline:3px solid rgb(90 160 255/.8);outline-offset:2px}
+.neo-cuerpo{position:absolute;right:-14px;top:50px;height:148px;width:auto;pointer-events:none;animation:neoFlota 6s ease-in-out infinite}
+@keyframes neoFlota{50%{transform:translateY(-4px);filter:brightness(1.18)}}
+.neo-ring{position:relative;width:112px;height:112px;align-self:center}
+.neo-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible;filter:drop-shadow(0 0 6px rgb(60 110 255/.55))}
+.neo-ring circle{fill:none;stroke-width:9.5}
+.neo-ring .p{stroke:rgb(70 120 255/.30)}
+.neo-ring .v{stroke:url(#neoG);stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.3,.9,.3,1)}
+.neo-ring .v[style*="dasharray:0.0"]{stroke:none}
+/* Luz que recorre el aro */
+.neo-gira{position:absolute;inset:3.500px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 35%,#1E9BFF 52%,#8A45FF 72%,#D65CFF 86%,transparent 94%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));opacity:.55;animation:pfAroGira 7s linear infinite}
+main:not(#_) .neo-ring .tp-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff}
+main:not(#_) .neo-ring b{font-size:30px;font-weight:800;line-height:1;color:#fff}
+.neo-ring sup{font-size:17px;vertical-align:3px;line-height:0}
+main:not(#_) .neo-ring small{max-width:78px;text-align:center;font-size:11.5px;line-height:1.15;color:#C3C9F7}
+.neo-ot{position:relative;z-index:2;align-self:center;padding-right:66px;min-width:0}
+.neo-ot b{display:block;font-size:17px;font-weight:800;line-height:1.15;text-shadow:0 1px 8px rgb(8 14 60)}
+.neo-ot p{margin:6px 0 0;font-size:13px;line-height:1.35;color:#B4BFF5;text-shadow:0 1px 6px rgb(8 14 60)}
+.neo-ch{grid-column:1/-1;position:relative;z-index:2;display:flex;padding:10px 0;border-radius:18px;border:1px solid rgb(110 130 255/.28);background:rgb(10 14 62/.62)}
+.neo-ch span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:0 4px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2}
+.neo-ch span+span{border-left:1px solid rgb(130 150 255/.35)}
+.neo-ch svg{width:23px;height:23px}
+.neo-fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
+main:not(#_) .neo-fila .pf-racha{position:static;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px}
+.neo-nada{margin:0 0 10px;padding:12px 16px;border-radius:18px;background:var(--vidrio);border:1px solid var(--linea);text-align:center;font-size:14px}
+.neo-nada[hidden]{display:none}
+#v-perfil #rd-panel{margin:0 0 14px}
+
+/* Resto del Perfil en modo oscuro: mismo azul profundo */
+[data-tema=oscuro] main:not(#_) #v-perfil .pf-grupo{border:1.5px solid transparent;background:linear-gradient(125deg,rgb(12 44 128/.92) -10%,rgb(9 17 58/.94) 40%,rgb(24 14 78/.94) 110%) padding-box,linear-gradient(115deg,rgb(47 140 255/.75),rgb(50 60 200/.35) 50%,rgb(150 70 255/.7)) border-box;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (max-width:374px){.neo-b{gap:3px;right:7px}.neo-b i{width:4px}.neo-cuerpo{right:-34px}html body nav.cuatro button svg{display:none}.hero .brand-pill span{white-space:normal}.neo-ot{padding-right:44px}}
+@media (min-width:600px){main:not(#_) .neo-hero{min-height:330px}.neo-min{margin-left:0}.neo-ot{padding-right:150px}.neo-cuerpo{right:0;height:190px;top:36px}}
+@media (prefers-reduced-motion:reduce){.neo-aro,.neo-gira,.neo-fig img,.neo-cuerpo,.neo-b i{animation:none}}
 </style>
 </body>
 

@@ -2581,7 +2581,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       <div class="campo campo-dia"><label for="c-dia">Día</label><div class="caja"><input id="c-dia" type="date"></div></div>
     </div>
     <div id="ag-elegir" role="tabpanel">
-      <p class="mut" style="margin-top:10px">Sacá una foto o elegí el alimento y la cantidad. La IA puede calcular las calorías y los macros.</p>
+      <p class="mut" style="margin-top:10px">Sacá una foto o elegí el alimento y la cantidad. La IA calcula las calorías y los macros sola; después vos confirmás.</p>
       <div class="grid est-grid" style="margin-top:12px">
         <div class="campo solo-sr"><label for="c-alimento">Alimento</label><div class="caja"><select id="c-alimento"></select></div></div>
         <div class="campo"><label for="c-gramos">Cantidad</label><div class="caja"><input id="c-gramos" type="number" min="1" step="1" value="100"><span class="u">g</span></div></div>
@@ -2589,15 +2589,16 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
       <p class="mut" id="ayuda-gramos" style="margin:10px 0 0 10px"></p>
       <div class="fila" style="margin-top:14px"><button class="pri" id="btn-comida" type="button" aria-expanded="false" aria-controls="ag-menu">Agregar alimento</button><span class="msg" id="msg-comida"></span></div>
       <div class="ag-menu" id="ag-menu" hidden>
-        <button type="button" class="ag-opc" id="ag-camara"><span>📷</span><b>Sacar foto</b><small>Abre la cámara</small></button>
-        <button type="button" class="ag-opc" id="ag-galeria"><span>🖼️</span><b>Desde galería</b><small>Elegí una foto guardada</small></button>
-        <button type="button" class="ag-opc ia" id="ag-ia"><span>✨</span><b>Calcular con IA</b><small>Calorías y macros</small></button>
-        <button type="button" class="ag-opc" id="ag-lista"><span>🍽️</span><b>Usar la lista</b><small>Alimento y gramos de arriba</small></button>
+        <button type="button" class="ag-opc" id="ag-camara"><span>📷</span><b>Sacar foto</b><small>La IA la calcula sola</small></button>
+        <button type="button" class="ag-opc" id="ag-galeria"><span>🖼️</span><b>Desde galería</b><small>La IA la calcula sola</small></button>
+                <button type="button" class="ag-opc" id="ag-lista"><span>🍽️</span><b>Usar la lista</b><small>Calcula lo elegido arriba</small></button>
+        <button type="button" class="ag-opc" id="ag-texto"><span>✍️</span><b>Escribir</b><small>Contá qué comiste</small></button>
       </div>
       <input id="c-foto-cam" class="oculto" type="file" accept="image/*" capture="environment">
       <input id="c-foto-gal" class="oculto" type="file" accept="image/*">
       <img id="foto-prev" alt="Vista previa de la comida" style="display:none">
       <p class="mut" id="foto-est" style="margin-top:10px"></p>
+      <button type="button" class="sec" id="foto-re" style="margin-top:10px" hidden>Volver a calcular</button>
     </div>
     <div id="ag-escribir" role="tabpanel" hidden>
       <p class="mut" style="margin-top:10px">Escribí lo que comiste, con cantidades si las sabés. La IA separa cada alimento y calcula calorías, proteínas, carbohidratos, grasas y fibra.</p>
@@ -5170,33 +5171,41 @@ const ICO_IA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7
 const agMenu=$('ag-menu');
 $('btn-comida').onclick=()=>{agMenu.hidden=!agMenu.hidden;$('btn-comida').setAttribute('aria-expanded',String(!agMenu.hidden));};
 $('ag-camara').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');abrirCamara('c-foto-cam');};
-$('ag-galeria').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');$('c-foto-gal').click();};
-$('ag-lista').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');agregarDeLista();};
-$('ag-ia').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');calcularConIA();};
+$('ag-galeria').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');$('c-foto-gal').value='';$('c-foto-gal').click();};
+$('ag-lista').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');quitarFoto();calcularConIA();};
+$('ag-texto').onclick=()=>{agMenu.hidden=true;$('btn-comida').setAttribute('aria-expanded','false');document.querySelector('[data-agtab="escribir"]').click();$('e-texto').focus();};
+$('foto-re').onclick=()=>calcularConIA();
+function quitarFoto(){fotoComida=null;const im=$('foto-prev');im.style.display='none';im.removeAttribute('src');$('foto-est').textContent='';$('foto-re').hidden=true;$('c-foto-cam').value='';$('c-foto-gal').value='';}
+/* Si la IA no puede, la lista igual sirve: trae sus propios valores. */
+function valoresDeLista(){
+  const a=todosAlimentos()[Number($('c-alimento').value)],g=num('c-gramos');if(!a||!(g>0))return null;
+  const k=g/100;return {nombre:a.n,g,kcal:Math.round(a.kcal*k),prot:round1(a.prot*k),carb:round1(a.carb*k),fat:round1(a.fat*k),fib:0};
+}
+function usarLista(){
+  const v=valoresDeLista();if(!v)return false;
+  iaPend=null;iaTxt={items:[v],lista:true,nota:'La IA no respondió: estos son los valores de la lista de la app.'};pintarTxt();verResultado();return true;
+}
+function verResultado(){const r=$('ia-res');if(!r.hidden)r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}
 ['c-foto-cam','c-foto-gal'].forEach(id=>$(id).onchange=e=>{
   const f=e.target.files&&e.target.files[0],img=$('foto-prev');
   if(!f){fotoComida=null;img.style.display='none';img.removeAttribute('src');$('foto-est').textContent='';return;}
   fotoComida=f;img.src=URL.createObjectURL(f);img.style.display='block';
-  $('foto-est').textContent='Foto lista. Tocá Agregar alimento y elegí Calcular con IA, o agregala desde la lista.';
+  $('foto-est').textContent='';calcularConIA();
 });
-function agregarDeLista(){
-  const a=todosAlimentos()[Number($('c-alimento').value)],g=num('c-gramos'),f=$('c-dia').value||hoy();
-  if(!a||!(g>0)){msg('msg-comida','Elegí un alimento y una cantidad en gramos.',true);return;}
-  const k=g/100;
-  (D.comidas[f]=D.comidas[f]||[]).push({n:a.n,g,kcal:Math.round(a.kcal*k),prot:round1(a.prot*k),carb:round1(a.carb*k),fat:round1(a.fat*k),hora:ahora()});
-  guardar();msg('msg-comida','Agregado al día.');refrescar();
-}
 async function calcularConIA(){
   const g=num('c-gramos')||100;
   const a=todosAlimentos()[Number($('c-alimento').value)];
   const nombreLista=a?a.n:'';
-  if(!fotoComida&&!nombreLista){msg('msg-comida','Sacá una foto o elegí un alimento de la lista.',true);return;}
+  if(!fotoComida&&!valoresDeLista()){msg('msg-comida','Elegí un alimento y una cantidad en gramos.',true);return;}
+  if($('btn-comida').disabled)return;
+  $('foto-re').hidden=true;iaPend=null;iaTxt=null;pintarIA();
   let sample=null;
   try{sample=await(window.claude&&window.claude.use?window.claude.use('sample'):null);}catch(e){sample=null;}
-  if(!sample){msg('msg-comida','La IA no está disponible ahora. Probá más tarde.',true);return;}
+  if(!sample){if(!fotoComida&&usarLista())return;$('foto-re').hidden=!fotoComida;msg('msg-comida','La IA no está disponible ahora. Probá más tarde.',true);return;}
   let lim={};
   try{lim=(sample.limits?await sample.limits():{})||{};}catch(e){lim={};}
-  const usaFoto=!!fotoComida&&!!lim.images;
+  if(fotoComida&&!lim.images){msg('msg-comida','La IA no puede leer fotos ahora. Usá la lista o Escribir.',true);return;}
+  const usaFoto=!!fotoComida;
   const pedido=usaFoto?'Mirá la foto y estimá el alimento o plato que se ve y la porción.':`Estimá el alimento "${nombreLista}" para ${g} g.`;
   const prompt=`Sos un nutricionista que estima valores nutricionales de comida. ${pedido} Respondé SOLO con JSON válido, sin texto extra, con esta forma: {"nombre":"nombre corto en español","gramos":número,"kcal":número,"prot":número,"carb":número,"fat":número,"nota":"explicación breve de la estimación"}. kcal, prot, carb y fat son totales para la porción (prot, carb y fat en gramos). No des consejos médicos.`;
   const opts={modelTier:'default',cache:false};
@@ -5207,13 +5216,15 @@ async function calcularConIA(){
     if(gm){
       // Gemini separa los alimentos: se muestra con el mismo desglose que la comida escrita.
       const it=iaItems(gm);if(!it.length)throw iaError('sin_comida','No reconocí comida. Probá con otra foto o describila en Escribir.');
-      iaPend=null;iaTxt={items:it,nota:String(gm.nota||'').slice(0,300)};pintarTxt();msg('msg-comida','Listo: revisá el cálculo abajo.');return;
+      iaPend=null;iaTxt={items:it,nota:String(gm.nota||'').slice(0,300)};pintarTxt();verResultado();msg('msg-comida','Listo: revisá y tocá Agregar al día.');return;
     }
     const v=await sample.json(prompt,opts);
     const n=x=>Number.isFinite(Number(x))?Math.max(0,Number(x)):0;
     iaPend={nombre:String(v.nombre||nombreLista||'Alimento').slice(0,80),g:n(v.gramos)||g,kcal:Math.round(n(v.kcal)),prot:round1(n(v.prot)),carb:round1(n(v.carb)),fat:round1(n(v.fat)),nota:String(v.nota||'').slice(0,300),f:$('c-dia').value||hoy()};
-    iaTxt=null;pintarIA();msg('msg-comida','Listo: revisá el cálculo abajo.');
+    iaTxt=null;pintarIA();verResultado();msg('msg-comida','Listo: revisá y tocá Agregar al día.');
   }catch(e){
+    if(!usaFoto&&(!e||e.code!=='sin_sesion')&&usarLista()){msg('msg-comida','Listo: revisá y tocá Agregar al día.');return;}
+    $('foto-re').hidden=!usaFoto;
     msg('msg-comida',iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo calcular. Probá de nuevo.')),true);
   }finally{$('btn-comida').disabled=false;}
 }
@@ -5286,7 +5297,7 @@ function pintarTxt(){
   const pct=x=>k?Math.min(100,Math.round(x/k*100)):0;
   const anillo=(pc,id,c1,c2,d,etq,val)=>`<div class="mac"><div class="mac-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle class="mac-pista" cx="32" cy="32" r="27"/><circle class="mac-arco" cx="32" cy="32" r="27" pathLength="100" stroke="url(#${id})" stroke-dasharray="${pc} 100" transform="rotate(-90 32 32)"/></svg><span class="mac-ico"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="${c1}"><path d="${d}"/></svg></span></div><div class="mac-txt"><span class="k">${etq}</span><span class="v">${val}</span></div></div>`;
   el.hidden=false;
-  el.innerHTML=`<h2><span class="ttl-ico">${ICO_IA}</span>Calculado con IA</h2>
+  el.innerHTML=`<h2><span class="ttl-ico">${ICO_IA}</span>${p.lista?'Valores de la lista':'Calculado con IA'}</h2>
     <p class="mut">${esc(p.nota||'Son estimaciones aproximadas. Si tenés la etiqueta del producto, usala como referencia.')}</p>
     <div class="mac-grid">
       ${anillo(100,'tx-k','#FF453A','#FF9F0A',ICO_MAC.fuego,'Calorías',k+' kcal')}
@@ -5301,7 +5312,7 @@ function pintarTxt(){
     const f=$('c-dia').value||hoy(),lista=D.comidas[f]=D.comidas[f]||[];
     p.items.forEach(x=>lista.push({n:x.nombre,g:x.g,kcal:x.kcal,prot:x.prot,carb:x.carb,fat:x.fat,fib:x.fib,hora:ahora()}));
     guardar();iaTxt=null;$('e-texto').value='';pintarTxt();
-    if(fotoComida){fotoComida=null;const im=$('foto-prev');im.style.display='none';im.removeAttribute('src');$('foto-est').textContent='';$('c-foto-cam').value='';$('c-foto-gal').value='';}
+    quitarFoto();
     refrescar();
     msg('msg-escribir',`Agregados ${p.items.length} ${p.items.length===1?'alimento':'alimentos'} al día.`);
   };

@@ -63,7 +63,9 @@ function tramos(ps){
   R.forEach(r=>{r.p.sort((a,b)=>a.x0-b.x0);let g=null;const hs=Math.max(...r.p.map(p=>p.y1-p.y0));
     r.p.forEach(p=>{if(g&&p.x0-g.x1<Math.max(24,hs*.85)){g.p.push(p);g.x1=Math.max(g.x1,p.x1);g.y0=Math.min(g.y0,p.y0);g.y1=Math.max(g.y1,p.y1);}else{g={p:[p],x0:p.x0,x1:p.x1,y0:p.y0,y1:p.y1};out.push(g);}});});
   out.forEach(s=>{s.t=s.p.map(p=>p.t).join(' ');s.n=nz(s.t);});
-  return out.sort((a,b)=>a.y0-b.y0||a.x0-b.x0);
+  // orden de lectura: renglón por renglón, de izquierda a derecha
+  out.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1));let f=0,c=null;out.forEach(s=>{const y=(s.y0+s.y1)/2;if(c==null||y-c>Math.max(12,(s.y1-s.y0)*.45)){f++;c=y;}s.f=f;});
+  return out.sort((a,b)=>a.f-b.f||a.x0-b.x0);
 }
 /* Dentro de una zona, encuentra el renglón con el número más alto y devuelve su caja (sin la unidad, que es más chica) */
 function cajaNumero(L,x,y,w,h,desde,ancla){
@@ -113,7 +115,7 @@ window.UFLector={
       const L=await lienzo(files[i]),ps=await palabras(w,L,p=>aviso&&aviso(`Leyendo ${files.length>1?'captura '+(i+1)+' de '+files.length:'la captura'}… ${Math.round(p*70)} %`));
       hojas.push({L,S:tramos(ps)});
     }
-    return {hojas,texto:hojas.map(h=>h.S.map(s=>s.t).join('\n')).join('\n'),
+    const api=hojas=>({hojas,texto:hojas.map(h=>h.S.map(s=>s.t).join('\n')).join('\n'),hoja:i=>api([hojas[i]]),
       async valor(re,donde,o={}){
         for(const {L,S} of hojas){
           for(const s of S){
@@ -135,6 +137,15 @@ window.UFLector={
         }
         return null;
       },
+      /* «11.326/10.000 pasos»: el valor es el primero, más grande que el objetivo */
+      async fraccion(re,o={}){
+        for(const {L,S} of hojas)for(const q of S){
+          if(!re.test(q.n)||!/\d\s*\/\s*\d/.test(q.t))continue;const h=q.y1-q.y0;
+          const c=cajaNumero(L,q.x0-10,q.y0-8,q.x1-q.x0+20,h+16,'abajo',[q.x0,-1e6]),R=await numero(w,L,c),m=q.t.match(/([\d.,]+)\s*\/\s*([\d.,]+)/),t=m?num(m[1],o.miles):null,v=R?num(R.t,o.miles):null;
+          const ok=x=>x!=null&&(!o.r||(x>=o.r[0]&&x<=o.r[1]));if(ok(v))return {v,seguro:R.seguro&&(v===t||t==null||!ok(t))};if(ok(t))return {v:t,seguro:false};
+        }
+        return null;
+      },
       /* «7 h 35 min» debajo de un rótulo → horas en decimal */
       async horas(re){
         for(const {L,S} of hojas)for(const q of S){
@@ -151,7 +162,8 @@ window.UFLector={
         let t='';for(const {L} of hojas)for(const e of [.5,.32]){const h=Math.min(620,L.H);await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});const {data}=await w.recognize(gris(L,0,0,L.W,h,e,true).c);t+='\n'+data.text;}
         return t;
       },
-      cerrar(){hojas.forEach(h=>URL.revokeObjectURL(h.L.u));}};
+      cerrar(){hojas.forEach(h=>URL.revokeObjectURL(h.L.u));}});
+    return api(hojas);
   }
 };
 })();

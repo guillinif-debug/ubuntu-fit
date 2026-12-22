@@ -2655,6 +2655,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
     <p class="bk-txt">Elimina el perfil, los registros, las series, las comidas, los datos del reloj y las fotos de este navegador.</p>
     <div class="fila"><button class="peligro bk-borrar" id="btn-borrar">Borrar todos los datos</button></div>
   </div>
+  <p class="ver-num" id="ver-num"></p>
 </section>
 
 </main>
@@ -2666,6 +2667,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
   <button type="button" data-g="registro"><span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.6"/><path d="M3.6 20c.5-4.2 3.9-6.6 8.4-6.6s7.900 2.400 8.400 6.600c.1.600-.4 1-1 1H4.600c-.600 0-1.100-.400-1-1z"/></svg></span>Perfil</button>
 </div>
 
+<div id="ver-aviso" role="status" hidden><span>Hay una versión nueva</span><button type="button" id="ver-ya">Actualizar</button></div>
 <dialog id="ses-dlg" class="ia-dlg" aria-labelledby="ses-tit">
   <div class="ia-cab"><h2 id="ses-tit">Entrá a tu cuenta</h2><button type="button" class="ia-cerrar" id="ses-x" aria-label="Cerrar">✕</button></div>
   <p>Hace falta una sola vez en este dispositivo. Así la IA responde acá mismo y tus datos quedan guardados en tu cuenta.</p>
@@ -3271,6 +3273,20 @@ async function asGemini(q){
   if(!text)return null;
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
+/* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
+const APP_VER='22/12 · 00:20';
+function actualizarSola(){
+  const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
+  const ocupada=()=>leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
+  const aplicar=()=>{if(!lista)return;if(document.hidden||!ocupada()){lista=false;location.reload();}else $('ver-aviso').hidden=false;};
+  const mirar=()=>{if(document.hidden)return;if(lista)return aplicar();if(Date.now()-ult<30000)return;ult=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});};
+  sw.addEventListener('message',e=>{if(e.data==='estas')e.ports[0].postMessage(APP_VER);});sw.startMessages&&sw.startMessages();
+  sw.addEventListener('controllerchange',()=>{if(habia){lista=true;aplicar();}});
+  $('ver-ya').onclick=()=>location.reload();
+  sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)aplicar();else mirar();});addEventListener('focus',mirar);
+  $('ver-num').textContent='Versión '+APP_VER;
+}
 function iaIniciar(){
   // En el celular, Compartir entrega la pregunta ya escrita a la app de Claude. Siempre queda copiada por las dudas.
   const tactil=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
@@ -3325,7 +3341,7 @@ function iaIniciar(){
 }
 /* INSTALAR COMO APP: solo en la página propia, nunca dentro de claude.ai */
 function appIniciar(){
-  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))actualizarSola();
   // Pide que el navegador no borre los datos por falta de espacio.
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   let pedido=null;
@@ -4357,6 +4373,9 @@ function leFecha(t){
   m=n.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);if(m)return leFechaOk(+m[1],+m[2],+m[3]);
   m=n.match(/\b(\d{1,2}) (?:de )?(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z.]*(?: (?:de )?(20\d{2}))?/);
   if(m){const mo=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'].indexOf(m[2])+1,y=+hoy().slice(0,4);return m[3]?leFechaOk(+m[3],mo,+m[1]):leFechaOk(y,mo,+m[1])||leFechaOk(y-1,mo,+m[1]);}
+  // «12/21» o «12/15-12/21», sin año: vale el último día del rango
+  const L=[...n.matchAll(/(?<![\d\/.,:])(\d{1,2})\/(\d{1,2})(?![\d\/.,:])/g)].map(x=>[+x[1],+x[2],/-\s*$/.test(n.slice(0,x.index))||!/^\s*[-–]/.test(n.slice(x.index+x[0].length))]);
+  if(L.length){const md=L.some(x=>x[1]>12&&x[0]<=12)||(!L.some(x=>x[0]>12)&&ing),y=+hoy().slice(0,4),c=L.filter(x=>x[2]).map(([a,b])=>{const [mo,d]=md?[a,b]:[b,a];return leFechaOk(y,mo,d)||leFechaOk(y-1,mo,d);}).filter(Boolean).sort();if(c.length)return c[c.length-1];}
   if(/\bayer\b/.test(n))return sumarDias(hoy(),-1);
   return null;
 }
@@ -4416,6 +4435,38 @@ function leEjTexto(t,f,todos){
   return I.map((m,i)=>{const b=n.slice(m.index,I[i+1]?I[i+1].index:undefined),h=b.match(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b(?!\s*(?:am|pm|hs))/g)||[],dur=h.find(x=>x.split(':').length===3)||(/duraci|tiempo/.test(b)?(b.match(/(?:duraci\w*|tiempo)[^\d]{0,20}(\d{1,2}:\d{2}(?::\d{2})?)/)||[])[1]:null),mi=b.match(/(\d{1,3}(?:[.,]\d)?)\s*min\b/),k=b.match(/([\d.,]{2,6})\s*kcal/)||b.match(/(?:calorias|movimientos?)[^\d\n]{0,18}\n?\s*([\d.,]{2,6})/),c=b.match(/(\d{2,3})\s*(?:lpm|ppm|bpm)/)||b.match(/(?:frecuencia card\w*|pulso)[^\d]{0,30}(\d{2,3})/);
     return {fecha:leFecha(b)||f,nombre:/^h[il1]+t$/.test(m[0])?'HIIT':m[0].charAt(0).toUpperCase()+m[0].slice(1),tipo:/^h[il1]+t$/.test(m[0])?'hiit':tipoCardio(m[0]),min:dur?leMin(dur):mi?Number(mi[1].replace(',','.')):null,kcal:k?leNum(k[1]):null,fc:c?+c[1]:null};}).filter(e=>todos||e.min||e.kcal);
 }
+/* Una pantalla de la app del reloj. p = prioridad: lo que se compara con el objetivo manda sobre un dato suelto */
+async function lePantalla(h){
+  const n=leN(h.texto),v={},dudas=[],pon=(k,r,p)=>{if(r&&(!v[k]||p>v[k].p))v[k]={v:r.v,seguro:r.seguro,p};};
+  const fecha=leFecha(h.texto),cerrado=/\b24[:.]?00\b/.test(n),fases=/sueno (?:profundo|liviano|ligero|rem)/.test(n);
+  if(fases||/horas de sueno|sueno nocturno|hora de dormir/.test(n)){
+    let min=0,c=0;for(const re of [/sueno profundo[^\d]{0,12}((?:\d{1,2}\s*h\w*\s*)?(?:\d{1,2}\s*m\w*)?)/,/sueno (?:liviano|ligero)[^\d]{0,12}((?:\d{1,2}\s*h\w*\s*)?(?:\d{1,2}\s*m\w*)?)/,/sueno rem[^\d]{0,12}((?:\d{1,2}\s*h\w*\s*)?(?:\d{1,2}\s*m\w*)?)/]){
+      let m=null;for(const x of n.matchAll(new RegExp(re.source,'g')))if(x[1]&&x[1].trim())m=x[1];if(!m)continue;const H=m.match(/(\d{1,2})\s*h/),M=m.match(/(\d{1,2})\s*m/);if(H||M){min+=(H?+H[1]*60:0)+(M?+M[1]:0);c++;}}
+    let tot=null;for(const x of n.matchAll(/(\d{1,2})\s*h\w*\s*(\d{1,2})\s*min/g)){const q=+x[1]*60+ +x[2];if(q>=120&&q<=960&&(tot==null||q>tot))tot=q;}
+    const ref=c===3?min:null,q=ref&&tot&&Math.abs(tot-ref)<=6?tot:ref||tot;
+    if(q)pon('sueno',{v:Math.round(q/60*100)/100,seguro:ref!=null&&(tot==null||Math.abs(tot-ref)<=6||tot<ref)},3);
+    return {fecha,cerrado,v,dudas,util:!!v.sueno};
+  }
+  const esDia=/\bpasos\b|\bsueno\b/.test(n)||/progreso del objetivo/.test(n)||/\d\s*\/\s*\d+\s*kcal/.test(n);
+  if(!esDia&&(LE_EJ.test(n)||/duracion|tiempo total/.test(n))){
+    const q=leEjTexto(h.texto,'',true)[0]||leEjTexto(await h.titulos(),'',true)[0],e={nombre:q?q.nombre:'Entreno',tipo:q&&q.tipo||'hiit',min:null,kcal:null,fc:null};if(!q)dudas.push('tipo');
+    const val=async(k,re,o)=>{for(const d of ['abajo','arriba']){const r=await h.valor(re,d,o);if(r){if(!r.seguro)dudas.push(k);return r.v;}}return null;};
+    e.min=leMin(await val('min',/duraci|tiempo total|^tiempo$/,{crudo:true,re:/^\d{1,2}:\d{2}(:\d{2})?$/}));e.kcal=await val('kcal',/calorias|movimiento/,{miles:true,r:[5,5000]});e.fc=await val('fc',/cardiaca|pulso|ritmo card/,{r:[40,220]});
+    if(e.min||e.kcal)return {fecha,cerrado,v:{},ej:e,dudas,util:true};
+  }
+  const P={miles:true,r:[1,100000]},K={miles:true,r:[1,9000]},T=leDiaTexto(h.texto,'');
+  // «Progreso del objetivo · 11.326/10.000 pasos»: es el dato más confiable de la pantalla
+  const og=n.match(/progreso del objetivo[\s\S]{0,70}?(pasos|k?cal)\b/);
+  if(og){const k=og[1]==='pasos'?'pasos':'kcal',o=k==='pasos'?P:K,a=await h.valor(/progreso del objetivo/,'abajo',o),b=await h.conUnidad(k==='pasos'?/pasos/:/k?cal$/,{...o,no:/objetivo|\//});
+    if(a)pon(k,{v:a.v,seguro:a.seguro&&(!b||b.v===a.v||b.v<a.v)},4);}
+  pon('pasos',await h.fraccion(/pasos/,P),3);pon('kcal',await h.fraccion(/k?cal\b/,K),3);
+  if(!v.pasos){pon('pasos',await h.conUnidad(/pasos$/,{...P,no:/objetivo|meta|\//}),2);if(!v.pasos)pon('pasos',await h.valor(/^pasos/,'abajo',{...P,no:/objetivo|meta|\d/}),1);}
+  if(!v.kcal&&!(og&&og[1]==='pasos')){const p=v.pasos?1:2;pon('kcal',await h.valor(/movimiento|calorias/,'abajo',{...K,no:/basal|objetivo|\d/}),p);if(!v.kcal)pon('kcal',await h.conUnidad(/^k?cal$/,{...K,no:/objetivo|\//}),p);}
+  if(/cardiaca|pulso|ritmo card|\b[lpb]pm\b/.test(n)){pon('fc',await h.valor(/promedio|cardiaca|pulso|ritmo card/,'abajo',{r:[30,220],no:/reposo/}),2);if(!v.fc)pon('fc',await h.conUnidad(/^[lpb]pm/,{r:[30,220]}),1);}
+  if(/^\s*sueno|dormiste/m.test(n)){pon('sueno',await h.horas(/^sueno|dormi/),2);}
+  ['pasos','kcal','fc','sueno'].forEach(k=>{if(!v[k]&&T[k]!=null&&(k!=='kcal'||!(og&&og[1]==='pasos')&&/movimiento|calorias|kcal/.test(n)))pon(k,{v:T[k],seguro:false},0);});
+  return {fecha,cerrado,v,dudas,util:Object.keys(v).length>0};
+}
 async function leerRelojLocal(texto,files,fRef){
   const dudas=[];let t=texto||'',doc=null;
   if(files.length){doc=await leAbrir(files);t+='\n'+doc.texto;}
@@ -4432,30 +4483,22 @@ async function leerRelojLocal(texto,files,fRef){
       const mes=leMes(t);if(!mes)dudas.push('mes');
       return {tipo:'mensual',mes:mes||mesAnt(hoy().slice(0,7)),dias:[],mensual:m,dudas};
     }
-    leDice('Leyendo los números… 80 %');
-    const esDia=/\bpasos\b|\bsueno\b|\bdormi/.test(n);let ejs=leEjTexto(t,f,!!doc&&!esDia);
-    if(doc&&!esDia&&!ejs.length&&/duraci|tiempo total/.test(n)){
-      const q=leEjTexto(await doc.titulos(),f,true)[0];if(!q)dudas.push('tipo');
-      ejs=[{fecha:f,nombre:q?q.nombre:'Entreno',tipo:q&&q.tipo||'hiit',min:null,kcal:null,fc:null}];
-    }
-    if(doc&&!esDia&&ejs.length>1&&files.length===1)ejs=ejs.slice(0,1);
-    // lo de un entreno no se cuenta como dato del día
-    const corte=ejs.length?leN(texto||'').search(LE_EJ):-1,d=!esDia&&ejs.length?{fecha:f}:leDiaTexto(corte>0?texto.slice(0,corte):texto||'',f);
-    if(doc){
-      if(ejs.length===1&&!esDia){
-        const e=ejs[0];const u=await val('min',/duraci|tiempo total|^tiempo$/,{crudo:true,re:/^\d{1,2}:\d{2}(:\d{2})?$/},'abajo','arriba');if(u)e.min=leMin(u);
-        const k=await val('kcal',/calorias|movimiento/,{miles:true,r:[5,5000]},'abajo','arriba');if(k!=null)e.kcal=k;const c=await val('fc',/cardiaca|pulso|ritmo card/,{r:[40,220]},'abajo','arriba');if(c!=null)e.fc=c;
-      }else{
-        const T=leDiaTexto(doc.texto,f),pon=async(k,re,o,uni)=>{if(d[k]!=null)return;let v=await val(k,re,o,'abajo');if(v==null){const r=await doc.conUnidad(uni,o);if(r){v=r.v;if(!r.seguro)dudas.push(k);}}if(v==null)v=T[k];if(v!=null)d[k]=v;};
-        await pon('pasos',/^pasos/,{miles:true,r:[1,100000],no:/objetivo|meta/},/^pasos/);
-        await pon('kcal',/movimiento|calorias/,{miles:true,r:[1,9000],no:/basal|objetivo/},/^k?cal$/);
-        await pon('fc',/cardiaca|pulso|ritmo card/,{r:[30,220]},/^(?:lpm|ppm|bpm)/);
-        if(d.sueno==null){const h=await doc.horas(/^sueno|dormi/);if(h){d.sueno=h.v;if(!h.seguro)dudas.push('sueno');}else if(T.sueno!=null)d.sueno=T.sueno;}
-      }
+    const esDia=/\bpasos\b|\bsueno\b|\bdormi/.test(leN(texto||''));let ejs=texto?leEjTexto(texto,f):[];
+    const corte=ejs.length?leN(texto).search(LE_EJ):-1,d=!texto||(!esDia&&ejs.length)?{fecha:f}:leDiaTexto(corte>0?texto.slice(0,corte):texto,f);let sinDatos=0,sinFecha=false;
+    const porF={};if(Object.keys(d).length>1)porF[f]=d;
+    if(files.length){
+      // cada captura es una pantalla distinta: se leen por separado y se juntan por día
+      const P=[];for(let i=0;i<files.length;i++){leDice(`Leyendo la captura ${i+1} de ${files.length}… ${Math.round(70+i/files.length*30)} %`);P.push(await lePantalla(doc.hoja(i)));}
+      const con=P.filter(p=>p.util),propia=con.map(p=>p.fecha).filter(Boolean).sort().pop()||leFecha(texto||'');sinDatos=P.length-con.length;
+      const base=propia||(con.some(p=>p.cerrado)?sumarDias(hoy(),-1):fRef||hoy());sinFecha=con.length>0&&!propia;
+      const pr={};con.forEach(p=>{const q=p.fecha||base,D0=porF[q]=porF[q]||{fecha:q};
+        Object.entries(p.v).forEach(([k,x])=>{const id=q+k;if(pr[id]==null?D0[k]==null:x.p>pr[id]){D0[k]=x.v;pr[id]=x.p;const j=dudas.indexOf(k);if(j>=0)dudas.splice(j,1);if(!x.seguro)dudas.push(k);}});
+        if(p.ej){D0.ejercicios=[...(D0.ejercicios||[]),{...p.ej,fecha:q}];dudas.push(...p.dudas);}});
+      if(sinFecha)dudas.push('fecha');
     }
     if(texto&&texto.length>200&&/resumen de salud|analisis|recomend|estres|spo2|oxigeno/.test(leN(texto)))d.salud=texto.slice(0,4000);
-    const porF={};if(Object.keys(d).length>1)porF[f]=d;ejs.forEach(e=>{(porF[e.fecha]=porF[e.fecha]||{fecha:e.fecha}).ejercicios=[...(porF[e.fecha].ejercicios||[]),e];});
-    return {tipo:'diario',mes:f.slice(0,7),dias:Object.values(porF),mensual:null,dudas};
+    ejs.forEach(e=>{(porF[e.fecha]=porF[e.fecha]||{fecha:e.fecha}).ejercicios=[...(porF[e.fecha].ejercicios||[]),e];});
+    return {tipo:'diario',mes:f.slice(0,7),dias:Object.values(porF).filter(x=>Object.keys(x).length>1).sort((a,b)=>a.fecha<b.fecha?-1:1),mensual:null,dudas,sinDatos,sinFecha};
   }finally{if(doc)doc.cerrar();}
 }
 /* Asistente en modo «Cargar datos»: separa balanza, reloj y entrenos sin salir del celular */
@@ -5863,9 +5906,9 @@ const RL_M=[['pasosProm','Pasos por día'],['diasObj','Días con objetivo'],['ej
 function pintarRevReloj(){
   const el=$('rm-rev'),v=rlPend;el.hidden=!v;if(!v){el.innerHTML='';return;}
   const du=v.dudas||[],c=(id,n,x,k,vac)=>`<label class="le-f${vac&&x==null?' vac':''}${du.includes(k)?' duda':''}"><span>${n}</span><input data-r="${id}" type="number" inputmode="decimal" step="any" value="${x!=null?x:''}" placeholder="–"></label>`;
-  const f=(id,n,x,tipo)=>`<label class="le-f${du.includes('mes')&&tipo==='month'?' duda':''}"><span>${n}</span><input data-r="${id}" type="${tipo}" value="${x||''}" max="${tipo==='month'?hoy().slice(0,7):hoy()}"></label>`;
+  const f=(id,n,x,tipo)=>`<label class="le-f${(tipo==='month'?du.includes('mes'):du.includes('fecha'))?' duda':''}"><span>${n}</span><input data-r="${id}" type="${tipo}" value="${x||''}" max="${tipo==='month'?hoy().slice(0,7):hoy()}"></label>`;
   const m=v.mensual||{};
-  el.innerHTML=`<h3 class="le-h">${v.tipo==='mensual'?'Revisá el reporte del mes':'Revisá lo que leí'}</h3><p class="le-p">${du.length?'Fijate en los marcados con ?.':'Comparalo con tu pantalla y guardá.'}</p>`+(v.tipo==='mensual'
+  el.innerHTML=`<h3 class="le-h">${v.tipo==='mensual'?'Revisá el reporte del mes':'Revisá lo que leí'}</h3><p class="le-p">${v.sinFecha?'No vi la fecha en las capturas: revisá el día. ':''}${du.some(x=>x!=='fecha')?'Fijate en los marcados con ?.':'Comparalo con tu pantalla y guardá.'}${v.sinDatos?` ${v.sinDatos===1?'Una imagen no tenía':v.sinDatos+' imágenes no tenían'} datos del reloj.`:''}</p>`+(v.tipo==='mensual'
     ?`<div class="le-g">${f('mes','Mes',v.mes,'month')}${RL_M.map(([k,n])=>c('m.'+k,n,m[k],k,k==='suenoProm')).join('')}</div>`
     :v.dias.map((d,i)=>`<div class="le-g">${f(i+'.fecha','Día',d.fecha,'date')}${RL_D.some(([k])=>d[k]!=null)?RL_D.map(([k,n])=>c(i+'.'+k,n,d[k],k)).join(''):''}${(d.ejercicios||[]).map((e,j)=>`<h4>${esc(e.nombre||'Entreno')}</h4><label class="le-f${du.includes('tipo')?' duda':''}"><span>Tipo</span><select data-r="${i}.e.${j}.tipo">${opcionesTipoCardio(e.tipo||'otro')}</select></label>${RL_E.map(([k,n])=>c(`${i}.e.${j}.${k}`,n,e[k],k)).join('')}`).join('')}</div>`).join(''))
     +`<div class="le-acc"><button type="button" class="ag-pri" id="rm-ok">Guardar</button><button type="button" class="pr-sec" id="rm-no">Descartar</button></div>`;
@@ -7543,6 +7586,9 @@ main:not(#_) #v-registro .le-hist h2::before,main:not(#_) #v-registro .le-card h
 main:not(#_) .le-det .rl-card{padding:0;margin:0;border:0;background:none;box-shadow:none}main:not(#_) .le-det .ag-pri{margin-top:14px;min-height:50px;font-size:15px}main:not(#_) .le-nota{margin:10px 2px 0;font-size:12.500px}
 .rl-rep p{white-space:pre-line}
 @media (prefers-reduced-motion:reduce){.le-esc i{animation:none;top:40%}}
+#ver-aviso{position:fixed;z-index:9000;left:14px;right:14px;top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:430px;margin:0 auto;padding:9px 9px 9px 20px;border-radius:999px;border:1px solid rgb(130 170 255/.7);background:#14205E;color:#fff;font-size:15px;font-weight:600;box-shadow:0 12px 34px rgb(0 0 30/.55)}
+#ver-aviso[hidden]{display:none}#ver-ya{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(100deg,#0AA6FF,#2348FF 60%,#7A45F2);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ver-num{margin:18px 0 0;text-align:center;font-size:12.500px;color:var(--mut)}
 </style>
 </body>
 

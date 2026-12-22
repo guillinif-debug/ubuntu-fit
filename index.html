@@ -6,8 +6,7 @@
 <title>Ubuntu Fit</title>
 <meta name="claude:search" content="Ubuntu Fit, aplicación de seguimiento de gimnasio con diseño de cristal y un atleta en la portada: registra peso y repeticiones de cada serie, muestra gráficos de fuerza, masa muscular, grasa corporal, grasa visceral y cintura, importa datos de un reloj inteligente desde archivo, guarda fotos de progreso, estima calorías de las comidas y arma planes de entrenamiento con figuras de ejercicios. Incluye el lema Ubuntu. Otros nombres: tracker fitness, diario de entrenamiento, calculadora de calorías.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="img/icono-apple-180.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icono-apple-180.png">
 <meta name="theme-color" content="#0B1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ubuntu Fit">
@@ -3566,7 +3565,7 @@ function statsSueno(m){
 function pintarSueno(){
   const pf=$('pf-sueno');if(!pf)return;
   const meses=mesesSueno(),hoyM=hoy().slice(0,7);
-  if(!psMes||(!meses.includes(psMes)&&psMes!==hoyM))psMes=meses.length?meses[meses.length-1]:hoyM;
+  if(!psMes||(!meses.includes(psMes)&&psMes!==hoyM))psMes=hoyM;
   const m=psMes,st=statsSueno(m),pm=mesAnt(m),sp=statsSueno(pm),ds=diasMes(m);
   const opciones=[...new Set([...meses,hoyM])].sort().map(x=>`<option value="${x}"${x===m?' selected':''}>${rmNombre(x)}</option>`).join('');
   const dT=(st.total!=null&&sp.total!=null)?st.total-sp.total:null;
@@ -3700,7 +3699,7 @@ function pintarMet(k){
 const mesCorto=m=>['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][Number(m.slice(5,7))-1];
 function pillaMes(k){
   const C=MET[k],hoyM=hoy().slice(0,7),B=balanceMeses().filter(x=>x[k]!=null);
-  const cur=B.find(x=>x.mes===hoyM)||(B.length?B[B.length-1]:null);
+  const cur=B.find(x=>x.mes===hoyM)||{mes:hoyM,[k]:0};
   const ult=cur?metDias(k,cur.mes).filter(d=>d.v!=null).slice(-7):[];
   const mx=Math.max(1,...ult.map(d=>d.v));
   const tit=cur&&cur.est?'Estimado por el promedio del reporte':'Suma de los días del mes';
@@ -5814,12 +5813,10 @@ function pintarPerfilPills(){
   const grafKc=pfProgreso(pfHistoria('kcalTot'),'#FF453A','#FF9F0A');
   const grafPa=pfProgreso(pfHistoria('pasosProm'),'#64D2FF','#30D158');
   const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  const SB=B.filter(x=>x.sueno!=null),hoyM=hoy().slice(0,7),curS=SB.find(x=>x.mes===hoyM)||(SB.length?SB[SB.length-1]:null);
-  let dsS=[];
-  if(curS){let ac=0;dsS=diasMes(curS.mes).filter(d=>d.h!=null).map(d=>{ac+=d.h;return {...d,acum:ac};});}
-  const ultS=dsS.slice(-4);
-  const ult7S=dsS.slice(-7),mxS=Math.max(1,...ult7S.map(d=>d.h));
-  const suPill=`<button type="button" class="pf-stat pf-stat-mes pf-stat-su" title="Suma de las noches del mes"><span class="su-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><circle cx="18.2" cy="5.2" r="1.3"/><circle cx="21" cy="9.4" r="0.9"/></svg></span><span class="su-txt"><small>Sueño · ${mesCorto(curS?curS.mes:hoy())}</small><b>${curS?nf(curS.sueno):'–'}<span>h</span></b></span>${ult7S.length?`<span class="pm-spark" aria-hidden="true">${ult7S.map(d=>`<i style="height:${Math.max(10,Math.round(d.h/mxS*100))}%"></i>`).join('')}</span>`:''}</button>`;
+  const hoyM=hoy().slice(0,7),hechas=diasMes(hoyM).filter(d=>d.h!=null),tot=hechas.reduce((x,d)=>x+Number(d.h),0);
+  const ant=statsSueno(mesAnt(hoyM)),dm=new Date(Date.UTC(Number(hoyM.slice(0,4)),Number(hoyM.slice(5)),0)).getUTCDate(),dd=Number(hoy().slice(8));
+  const ultS=hechas.slice(-4).reverse();
+  const suPill=`<button type="button" class="pf-stat pf-stat-mes pf-stat-su" aria-label="Sueño de ${rmNombre(hoyM)}: ${nf(tot)} horas en ${hechas.length} noches"><span class="su-izq"><span class="su-cab"><span class="su-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/><circle cx="18.2" cy="5.2" r="1.3"/><circle cx="21" cy="9.4" r="0.9"/></svg></span><small>Sueño · ${mesCorto(hoyM)}</small></span><b>${nf(tot)}<span>h</span></b><em>${hechas.length} ${hechas.length===1?'noche':'noches'}${ant.total!=null?` · ${mesCorto(mesAnt(hoyM))}: ${nf(ant.total)} h`:''}</em><span class="su-prog" aria-hidden="true"><i style="width:${Math.round(dd/dm*100)}%"></i></span><em>Día ${dd} de ${dm}</em></span><span class="su-dias">${ultS.length?ultS.map(d=>`<span><u>${d.f===hoy()?'Hoy':fmt(d.f).slice(0,5)}</u><strong>${nf(d.h)} h</strong></span>`).join(''):'<span class="su-nada">Cargá tu primera noche del mes</span>'}</span></button>`;
   el.innerHTML=pillaMes('kcal')+pillaMes('pasos')+suPill;
 }
 $('pf-pills').addEventListener('click',e=>{
@@ -7135,6 +7132,23 @@ main:not(#_) .neo-fila .pf-racha{position:static;margin:0;text-transform:none;le
 .neo-nada{margin:0 0 10px;padding:12px 16px;border-radius:18px;background:var(--vidrio);border:1px solid var(--linea);text-align:center;font-size:14px}
 .neo-nada[hidden]{display:none}
 #v-perfil #rd-panel{margin:0 0 14px}
+
+/* Sueño: total del mes en grande y las noches al costado */
+main:not(#_) #v-perfil #pf-pills{grid-template-columns:1fr 1fr}
+main:not(#_) #v-perfil #pf-pills .pf-stat-su{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;padding:13px 14px;text-align:left}
+#pf-pills .su-izq{display:flex;flex-direction:column;min-width:0}
+#pf-pills .su-cab{display:flex;align-items:center;gap:8px}
+main:not(#_) #pf-pills .su-cab small{color:var(--mut);font-weight:600}
+main:not(#_) #pf-pills .su-izq>b{margin-top:6px;font-size:33px;font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--tx);white-space:nowrap}
+#pf-pills .su-izq>b span{margin-left:4px;font-size:16px;font-weight:600;color:var(--mut)}
+#pf-pills .su-izq em{margin-top:4px;font-style:normal;font-size:12px;color:var(--mut)}
+#pf-pills .su-prog{height:5px;margin-top:9px;border-radius:5px;background:rgb(var(--v)/.14);overflow:hidden}
+#pf-pills .su-prog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#7C5CFF,#C98BFF)}
+main:not(#_) #v-perfil #pf-pills .su-dias{grid-column:auto;margin:0;gap:0;overflow:visible;display:flex;flex-direction:column;justify-content:center;min-width:0;padding-left:14px;border-left:1px solid rgb(var(--v)/.16)}
+#pf-pills .su-dias>span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:var(--mut)}
+#pf-pills .su-dias>span+span{border-top:1px solid rgb(var(--v)/.10)}
+#pf-pills .su-dias u{text-decoration:none}
+#pf-pills .su-dias strong{font-size:14px;color:var(--tx);font-variant-numeric:tabular-nums}
 
 /* Resto del Perfil en modo oscuro: mismo azul profundo */
 [data-tema=oscuro] main:not(#_) #v-perfil .pf-grupo{border:1.5px solid transparent;background:linear-gradient(125deg,rgb(12 44 128/.92) -10%,rgb(9 17 58/.94) 40%,rgb(24 14 78/.94) 110%) padding-box,linear-gradient(115deg,rgb(47 140 255/.75),rgb(50 60 200/.35) 50%,rgb(150 70 255/.7)) border-box;backdrop-filter:none;-webkit-backdrop-filter:none}

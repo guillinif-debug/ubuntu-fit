@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["android/**", ".github/workflows/apk.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   compilar:
     runs-on: ubuntu-latest
@@ -17,11 +17,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
       - run: gradle -p android :app:assembleRelease --no-daemon
-      - name: Reunir archivos
+      - name: Verificar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir sal
-          cp android/app/build/outputs/apk/release/app-release-unsigned.apk sal/
+          APK=ubuntu-fit-prueba.apk
+          cp android/app/build/outputs/apk/release/app-release.apk $APK
           H=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
-          cp "$H/lib/apksigner.jar" sal/
-      - uses: actions/upload-artifact@v4
-        with: { name: apk-sin-firmar, path: sal, retention-days: 5 }
+          "$H/apksigner" verify --verbose $APK | head -5 > ver.txt
+          "$H/aapt" dump badging $APK | grep -E "^package|sdkVersion|targetSdk|^application-label:|uses-permission|launchable" > info.txt
+          { echo "Versión de prueba de Ubuntu Fit para Android. Está firmada con una clave temporal."; echo; echo '```'; cat ver.txt info.txt; sha256sum $APK; ls -l $APK; echo '```'; } > notas.md
+          gh release create "prueba-$GITHUB_RUN_NUMBER" $APK --prerelease --title "Ubuntu Fit, APK de prueba $GITHUB_RUN_NUMBER" --notes-file notas.md

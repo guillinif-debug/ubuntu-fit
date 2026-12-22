@@ -2541,6 +2541,7 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
     <div class="ob-d" id="ob-d"></div>
   </div>
   <div class="neo pr-h" id="ca-card" hidden></div>
+  <div class="neo pr-h" id="cm-card" hidden></div>
   <div class="neo pr-h">
     <div class="pr-tabs" id="ob-tabs" role="tablist" aria-label="Sobre tu objetivo" style="--i:0"></div>
     <div id="obj-info" role="tabpanel"></div>
@@ -3309,7 +3310,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 11:56';
+const APP_VER='22/12 · 12:10';
 function actualizarSola(){
   const sw=navigator.serviceWorker,habia=!!sw.controller;let ult=0,lista=false;
   const ocupada=()=>T||leOcupado||rlPend||!$('an-cuerpo').hidden||document.querySelector('dialog[open]')||restTimer||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||['e-texto','bl-pega','rm-pega','as-texto'].some(i=>$(i)&&$(i).value.trim());
@@ -7142,12 +7143,23 @@ function pintarPrio(){
   $('mp-c').innerHTML=`<p class="mp-t">Recibe más series que el resto. El resto de la rutina queda igual.</p><div class="cq-t mp-b" role="group" aria-label="Músculo prioritario">${[['','Todo parejo'],...Object.entries(MP_G).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button type="button" data-mp="${k}" class="${(g||'')===k?'on':''}" aria-pressed="${(g||'')===k}">${n}</button>`).join('')}</div>${r}`;
 }
 $('mp-c').onclick=e=>{const b=e.target.closest('[data-mp]');if(!b)return;const k=b.dataset.mp;D.perfil.prio={g:k,f:hoy()};guardar();refrescar();const q=$('mp-c').querySelector(`[data-mp="${k}"]`);if(q)q.focus({preventScroll:true});};
+/* CAMINO AL PESO: para quien quiere pesar más, pero de músculo. Primero la grasa, después subir de a poco */
+function pintarCamino(){
+  const el=$('cm-card'),o=D.perfil.objetivo||'perder',w=ultimoPeso(),m=Number(D.perfil.meta)||0,d=m-w;el.hidden=!w||!(d>=2)||!['recomp','ganar'].includes(o);if(el.hidden)return;
+  const g=ultimaGrasa(),lim=D.perfil.sexo==='h'?16:25,alta=g!=null&&g>lim+1,i0=Math.max(Math.ceil(d/.8),1),i1=Math.max(Math.ceil(d/.43),i0+1),magra=g!=null?w*(1-g/100):null;
+  const P=[['Bajar la grasa',alta?`De ${nf(g)} % a cerca de ${lim} %, cuidando el músculo. El peso casi no se mueve.`:'Ya estás en un buen punto para subir.',!alta?'ya':o==='recomp'?'act':''],['Subir de a poco',`Con calorías algo por encima de lo que gastás y pesos cada vez mayores. Entre 400 y 800 g por mes.`,o==='ganar'?'act':'']];
+  el.innerHTML=`<div class="ca-c"><p class="ul-f"><b>Camino a ${nf(m,m%1?1:0)} kg</b><span>De músculo, no de grasa</span></p><p class="ca-k"><b>+${nf(d)}</b><small>kg por ganar</small></p></div>
+    <ol class="cm-l">${P.map(([n,t,k],i)=>`<li class="${k}"><i aria-hidden="true">${k==='ya'?'✓':i+1}</i><div><b>${n}${k==='act'?'<em>Estás acá</em>':''}</b><span>${t}</span></div></li>`).join('')}</ol>
+    <p class="rs-f"><b>Cuánto lleva</b>${alta?'La segunda etapa lleva':'Lleva'} entre <strong class="rc-s">${i0} y ${i1} meses</strong> si entrenás y comés parejo. Más rápido, lo que sube es sobre todo grasa.${magra?` Hoy tenés unos ${nf(magra)} kg sin contar la grasa: ese es el número que tiene que crecer.`:''}</p>
+    ${o==='recomp'?`<button type="button" class="${alta?'pr-sec':'ag-pri'}" data-camino="ganar">${alta?'Empezar a subir ya':'Pasar a ganar músculo'}</button>`:''}`;
+}
+$('cm-card').onclick=e=>{if(e.target.closest('[data-camino]')){document.querySelector('#obj-seg [data-o=ganar]').click();scrollTo({top:0,behavior:'smooth'});}};
 function refrescar(){
   pintarTuProgreso();pintarProgresoNuevo();pintarObjetivo();pintarPerfilOculto();pintarRecordatorios();
   pintarCalorias();pintarRegistros();pintarGaleria();pintarCintura();pintarDatosRes();
   pintarEvolucion();pintarProgreso();pintarObjetivosProgreso();pintarPasosMes();pintarFuerza();pintarReloj();pintarRelojPeriodo();pintarRelojMes();pintarPerfilResumen();pintarPerfilPills();pintarPillsSueno();pintarMet('pasos');pintarMet('kcal');proyeccion();consejos();
   pintarSelectAlimentos();pintarComidas();pintarBalance();
-  pintarPlan();pintarHistorial();pintarHoyEntreno();pintarPrio();pintarCaloriasMed();pintarRecompDet();pintarSuenoDia();suHora();pintarMaquinas();pintarLiviana();pintarEstanca();pintarInicio();pintarRapido();if(avListo)avSube();
+  pintarPlan();pintarHistorial();pintarHoyEntreno();pintarPrio();pintarCaloriasMed();pintarCamino();pintarRecompDet();pintarSuenoDia();suHora();pintarMaquinas();pintarLiviana();pintarEstanca();pintarInicio();pintarRapido();if(avListo)avSube();
   pintarEstrategia();pintarEstilo();pintarRecomp();pintarObjTab();pintarHiitProgreso();pintarPlanComidas();pintarComposicion();pintarResumenAnalisis();pintarObjAlim();pintarSueno();
 }
 function proyeccion(){
@@ -7568,7 +7580,7 @@ $('tema-b').onclick=()=>{const t=document.documentElement.dataset.tema==='claro'
    los horarios y los textos de los avisos, nunca tus registros. */
 const AV_KEY='gym-avisos-v1',AV_DEF={on:false,e:{on:true,h:'18:00'},c:{on:true,h:'21:00'},b:{on:true,h:'08:00'},r:{on:true,h:'20:00'},f:{on:true,h:'10:00'},s:{on:false,h:'23:00'}};
 let avC=Object.assign({},AV_DEF,leerLS(AV_KEY,{})),avUlt='',avTrab=false;
-const AV_T={e:['Entreno','Los días de tu plan, si todavía no entrenaste'],c:['Comidas','Todos los días, si anotaste menos de tres'],b:['Balanza','El 15 y el 30 de cada mes'],r:['Resumen','Los domingos: cómo fue tu semana'],f:['Foto del mes','El mismo día de cada mes que tu última foto'],s:['Ir a dormir','Todas las noches, para llegar a 8 horas']};
+const AV_T={e:['Entreno','Los días de tu plan, si todavía no entrenaste'],c:['Comidas','Todos los días, si anotaste menos de tres'],b:['Balanza','Todos los lunes, al despertarte'],r:['Resumen','Los domingos: cómo fue tu semana'],f:['Foto del mes','El mismo día de cada mes que tu última foto'],s:['Ir a dormir','Todas las noches, para llegar a 8 horas']};
 function avReglas(){
   const R=[],S=planSemana(),rep={3:[1,3,5],4:[1,2,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5,6]}[S.dias]||[1,3,5];
   if(avC.e.on){
@@ -7576,7 +7588,7 @@ function avReglas(){
     else S.plan.forEach(d=>{const i=diaSem(d.n);R.push({id:'e'+i,h:avC.e.h,dias:[i],t:`Hoy toca ${diaCorto(d.n)}`,b:esCardioDia(d)?'Tocá para empezar.':`${d.e.length} ejercicios. Tocá para empezar.`,v:'plan',salta:'e'});});
   }
   if(avC.c.on)R.push({id:'c',h:avC.c.h,t:'¿Anotaste lo que comiste?',b:'Si repetiste algo de ayer, es un toque.',v:'comidas',salta:'c'});
-  if(avC.b.on)R.push({id:'b',h:avC.b.h,mes:[15,30],t:'Hoy toca la balanza',b:'Mejor en ayunas, antes de desayunar.',v:'registro',salta:'b'});
+  if(avC.b.on)R.push({id:'b',h:avC.b.h,dias:[1],t:'Hoy toca la balanza',b:'En ayunas y después de ir al baño, antes de desayunar.',v:'registro',salta:'b'});
   if(avC.r.on)R.push({id:'r',h:avC.r.h,dias:[0],t:'Tu resumen de la semana',b:'Mirá cómo te fue y en qué enfocarte.',v:'perfil'});
   if(avC.f.on){const u=D.fotos.map(x=>x.f).sort().pop();R.push({id:'f',h:avC.f.h,mes:[u?Math.min(28,Number(u.slice(8))):1],t:'Foto del mes',b:'Tu foto anterior te sirve de guía para repetir la pose.',v:'fotos',salta:'f'});}
   if(avC.s.on)R.push({id:'s',h:avC.s.h,t:'Hora de ir a dormir',b:'Tu meta es dormir de 8 a 9 horas.',v:'sueno'});
@@ -8872,6 +8884,11 @@ main:not(#_) .rc-z{display:flex;justify-content:space-between;margin:15px 0 0;pa
 main:not(#_) .mp-t{margin:2px 0 12px;font-size:14px;color:var(--mut)}main:not(#_) .mp-b{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;margin:0}main:not(#_) .mp-b button{flex:0 0 auto;width:auto;min-height:44px;padding:0 15px;border:1px solid rgb(var(--v)/.2);border-radius:99px;background:rgb(var(--v)/.05);box-shadow:none;color:var(--tx);font-size:14px;font-weight:600}main:not(#_) .mp-b .on{color:#fff;border-color:transparent;background:linear-gradient(90deg,#0A8DFF,#5B3FF0)}
 main:not(#_) #mp-c{padding-bottom:14px}
 [data-tema=claro] main:not(#_):not(#_) #mq-card .pr-cab h2{color:var(--tx)}
+</style>
+<style>
+main:not(#_) #cm-card[hidden]{display:none}main:not(#_) .cm-l{list-style:none;margin:16px 0 0;padding:0}main:not(#_) .cm-l li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:0 0 16px;font-size:14px;line-height:1.45;color:#C6D0FF}.cm-l li:first-child::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:rgb(120 140 255/.35)}
+.cm-l li>i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgb(120 140 255/.45);background:rgb(12 14 56/.8);font-style:normal;font-weight:700;color:#C6D0FF;box-sizing:border-box}.cm-l .act>i{border:0;background:linear-gradient(135deg,#0A8DFF,#6A3FF0);color:#fff}.cm-l .ya>i{border-color:#36E0A0;color:#5FE8B4}.cm-l b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:15.500px;color:#fff}.cm-l em{padding:2px 9px;border-radius:99px;background:rgb(54 224 160/.18);color:#5FE8B4;font-size:12px;font-style:normal;font-weight:600}
+main:not(#_) #cm-card .rs-f{margin-top:0;color:#DCE4FF;background:rgb(60 130 255/.18)}#cm-card .rs-f b{color:#A9B6F2}main:not(#_) #cm-card>button{width:100%;min-height:50px;margin-top:14px}main:not(#_) #cm-card .pr-sec{border:1px solid rgb(120 140 255/.40);border-radius:999px;background:rgb(24 28 92/.6);color:#fff;font-size:15px;font-weight:600}
 </style>
 </body>
 

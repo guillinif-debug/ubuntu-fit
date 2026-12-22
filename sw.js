@@ -23,6 +23,8 @@ async function pagina(req){
 }
 async function archivo(req,ev){
   const c=await caches.open(CACHE),g=await c.match(req);
+  // El lector de capturas pesa unos MB y casi no cambia: se baja una sola vez por versión.
+  if(g&&/\/lector\/.+\.(wasm\.js|gz|min\.js)$/.test(req.url))return g;
   const red=fetch(req).then(async r=>{if(r.ok||r.type==='opaque')await c.put(req,r.clone());return r;});
   if(g){ev.waitUntil(red.catch(()=>{}));return g;}
   return red;

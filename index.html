@@ -4225,13 +4225,13 @@ main:not(#_):not(#_):not(#_):not(#_) .ej-c .tr-lk{display:block;margin:10px auto
       </div>
       <div class="as-modo-fila">
         <button type="button" class="as-modo" id="as-modo" aria-pressed="false">💬 Preguntar</button>
-        <button type="button" class="as-modo" id="as-fuente" hidden></button>
+        <button type="button" class="as-modo" id="as-fuente" hidden></button><button type="button" class="as-modo" id="as-voz" aria-pressed="false" hidden>🔈 Voz</button>
         <button type="button" class="as-modo" id="as-foto">📷 Foto</button><button type="button" class="as-modo" id="as-adjuntar">📎 Adjuntar</button>
         <span class="as-adj-n" id="as-adj-n"></span>
       </div>
       <input type="file" id="as-archivo" accept="image/*" multiple class="oculto"><input type="file" id="as-cam" accept="image/*" capture="environment" class="oculto">
       <div id="as-form" class="as-form">
-        <input type="text" id="as-texto" aria-label="Tu pregunta" autocomplete="off"><button type="button" class="vz-mic" data-voz="as-texto" data-vmsg="as-msg" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button>
+        <input type="text" id="as-texto" aria-label="Tu pregunta" autocomplete="off"><button type="button" class="vz-mic" data-voz="as-texto" data-vmsg="as-msg" data-vfin="as" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button>
         <button type="button" id="as-enviar" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <span class="msg" id="as-msg"></span>
@@ -4792,7 +4792,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='23/12 · 15:38';
+const APP_VER='23/12 · 15:46';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -6199,7 +6199,7 @@ const leEsEj=n=>/duracion|tiempo total|tiempo de entrenamiento/.test(n)&&/calori
 const leSeg=x=>{const s=String(x??'').trim().replace(',','.');if(!s)return null;const a=s.split(':').map(Number);if(a.some(v=>!Number.isFinite(v)||v<0))return null;const v=a.length===3?a[0]*3600+a[1]*60+a[2]:a.length===2?a[0]*60+a[1]:a[0]*60;return v>0&&v<=86400?Math.round(v):null;};
 const ejDur=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+rmPad(m):m)+':'+rmPad(s%60);};
 const ejSg=x=>x.seg||(Number(x.min)>0?Math.round(x.min*60):null);
-const ejNom=x=>{const t=TIPOS_CARDIO[x.tipo]||'HIIT',n=String(x.nota||'').trim();return x.fuente==='reloj'&&n&&n.length<=40?n:t;};
+const ejNom=x=>{const t=TIPOS_CARDIO[x.tipo]||'HIIT',n=String(x.nota||'').trim();return x.fuente==='reloj'&&n&&n.length<=40?n:Object.values(TIPOS_CARDIO).includes(n)&&n!==t?t+' en '+n.toLowerCase():t;};
 const ejDe=f=>(D.hiit||[]).filter(x=>x&&x.f===f),ejKc=f=>ejDe(f).reduce((a,x)=>a+(Number(x.kcal)||0),0);
 /* Calorías del día: el «Movimiento» del reloj ya incluye los ejercicios. Si falta o quedó más bajo, vale la suma de los ejercicios */
 const kcDia=f=>{const r=(D.reloj||{})[f],a=r&&r.kcal!=null?Number(r.kcal):null,b=ejKc(f);return b>0&&(a==null||b>a)?b:a;};
@@ -6428,7 +6428,10 @@ function registrarCardioReloj(e,f){
   const seg=pos(e.seg),min=ro(seg?seg/60:pos(e.min),10),kcal=ro(pos(e.kcal),1),fc=ro(pos(e.fc),1),kact=ro(pos(e.kact),1),km=ro(pos(e.km),100);
   D.hiit=Array.isArray(D.hiit)?D.hiit:[];
   // Es el mismo solo si coinciden tiempo y calorías: dos remos distintos el mismo día son dos ejercicios
-  const ig=(a,b,d)=>a==null||b==null||Math.abs(a-b)<=d,ex=D.hiit.find(x=>x.f===f&&(x.tipo||'hiit')===tipo&&(x.min!=null||x.kcal!=null)&&ig(x.min,min,x.fuente==='reloj'?.11:3)&&ig(x.kcal,kcal,1)&&(min!=null&&x.min!=null||kcal!=null&&x.kcal!=null));
+  const ig=(a,b,d)=>a==null||b==null||Math.abs(a-b)<=d,mis=x=>x.f===f&&((x.tipo||'hiit')===tipo||x.fuente==='app'&&String(x.nota||'')===TIPOS_CARDIO[tipo]),ex=D.hiit.find(x=>mis(x)&&(x.min!=null||x.kcal!=null)&&ig(x.min,min,x.seg||x.fuente==='reloj'?.11:3)&&ig(x.kcal,kcal,1)&&(min!=null&&x.min!=null||kcal!=null&&x.kcal!=null));
+  // El que hiciste con la app en esa misma máquina, sin calorías todavía, se completa con los datos del reloj
+  const ap=min!=null&&!(ex&&ex.kcal!=null)&&D.hiit.find(x=>mis(x)&&x.fuente==='app'&&x.kcal==null&&x.min!=null&&Math.abs(x.min-min)<=3);
+  if(ap){Object.assign(ap,{min,kcal,...(fc?{fc}:{}),...(seg?{seg:Math.round(seg)}:{}),...(kact?{kact}:{}),...(km?{km}:{})});return {tipo,nuevo:false,une:true};}
   if(ex){
     Object.entries({min,kcal,fc,kact,km}).forEach(([k,v])=>{if(ex[k]==null&&v!=null)ex[k]=v;});if(seg&&!ex.seg&&(ex.min==null||Math.abs(ex.min-seg/60)<.11))ex.seg=seg;
     return {tipo,nuevo:false};
@@ -6452,7 +6455,7 @@ function aplicarAnalisis(v){
     const sz=(Array.isArray(d.siestas)?d.siestas:[]).filter(x=>x&&Number(x.m)>=5&&Number(x.m)<=300).map(x=>({h:suMi(x.h)==null?'':suRel(suMi(x.h)),m:Math.round(Number(x.m))}));if(sz.length){if(r.noche)D.reloj[d.fecha]={...(D.reloj[d.fecha]||{}),noche:r.noche};r.siestas=suJunta(d.fecha,sz);}
     ['salud','analisis'].forEach(k=>{if(d[k]!=null&&String(d[k]).trim())r[k]=String(d[k]).trim();});
     let conCardio=false;
-    (Array.isArray(d.ejercicios)?d.ejercicios:[]).forEach(e=>{const c=registrarCardioReloj(e,d.fecha);if(c){conCardio=true;cardio.total++;if(c.nuevo)cardio.nuevos++;cardio.porTipo[c.tipo]=(cardio.porTipo[c.tipo]||0)+1;}});
+    (Array.isArray(d.ejercicios)?d.ejercicios:[]).forEach(e=>{const c=registrarCardioReloj(e,d.fecha);if(c){conCardio=true;cardio.total++;if(c.nuevo)cardio.nuevos++;if(c.une)cardio.unidos=(cardio.unidos||0)+1;cardio.porTipo[c.tipo]=(cardio.porTipo[c.tipo]||0)+1;}});
     if(Object.keys(r).length){D.reloj[d.fecha]={...(D.reloj[d.fecha]||{}),...r};}
     if(Object.keys(r).length||conCardio){nDias++;if(!fechaMax||d.fecha>fechaMax)fechaMax=d.fecha;}
   });
@@ -7805,7 +7808,7 @@ async function guardarRevReloj(){
   if(ar.esMes&&ar.mes){$('rm-mes').value=ar.mes;rmMostrarMes(ar.mes);const ok=await generarReporteMes(ar.mes);msg('msg-rm',`Listo: guardé ${rmNombre(ar.mes,false)}${ok?' y armé el reporte del mes, abajo':''}.`);}
   else if(conN){const tx=`Listo: guardé ${hN&&hS?'tu noche y tu siesta':hS?'tu siesta':'tu noche'}.`;msg('msg-rm',tx);suF=conN;pintarSuenoDia();navB('sueno').click();msg('msg-su',tx);scrollTo(0,0);}
   else if(soloEj){const f=ar.fechaMax,T=ejKc(f),q=EJ.length>1?`${EJ.length} ejercicios`:`${EJ[0].nombre}${EJ[0].seg?', '+ejDur(EJ[0].seg)+' min':''}${EJ[0].kcal?' y '+miles(EJ[0].kcal)+' kcal':''}`;
-    msg('msg-rm',ar.cardio.nuevos?`Listo: guardé ${q}.${ejDe(f).length>1?` ${f===hoy()?'Hoy sumás':'Ese día suma'} ${miles(T)} kcal en ${ejDe(f).length} ejercicios.`:''}`:'Ese ejercicio ya estaba guardado, no lo repetí.');$('rl-ejs').scrollIntoView({behavior:'smooth',block:'center'});}
+    msg('msg-rm',ar.cardio.nuevos||ar.cardio.unidos?`Listo: guardé ${q}.${ejDe(f).length>1?` ${f===hoy()?'Hoy sumás':'Ese día suma'} ${miles(T)} kcal en ${ejDe(f).length} ejercicios.`:''}`:'Ese ejercicio ya estaba guardado, no lo repetí.');$('rl-ejs').scrollIntoView({behavior:'smooth',block:'center'});}
   else msg('msg-rm',`Listo: guardé ${ar.nDias} día${ar.nDias===1?'':'s'} del reloj.${textoCardio(ar.cardio)}`);
 }
 async function leerRel(texto,files){
@@ -9150,7 +9153,7 @@ async function vzEmpieza(btn){
   let loc=false;try{if(SR.available)loc=await SR.available({langs:['es-AR'],processLocally:true})==='available';}catch(e){}
   if(!loc&&!leerLS(VZ_OK,false)){const d=$('vz-dlg');d._b=btn;d.showModal();return;}
   const rec=new SR();rec.lang='es-AR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;if(loc)try{rec.processLocally=true;}catch(e){}
-  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:null};
+  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:(btn.dataset.vfin==='as'?asDictado:null)};
   btn.classList.add('oye');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Terminar de dictar');inp.closest('.vz-c')?.classList.add('oye');vzMsg(btn,'Escuchando… tocá el micrófono para terminar.');
   const yo=vz;
   rec.onresult=e=>{if(vz!==yo)return;yo.ses=vzUne(e.results);yo.vac=0;vzPon();};
@@ -9614,10 +9617,10 @@ async function asPreguntar(conDatos){
   try{
     if(iaPropia&&!usarDatos){
       const g=await asGemini(q);
-      if(g){salida.textContent=g;return;}
+      if(g){salida.textContent=g;asHabla(g);return;}
     }
     const r=await sample(AS_INSTR+'\n\nCONTEXTO COMPLETO:\n'+asContexto()+'\n\nPREGUNTA: '+q,{modelTier:'default',cache:false,onText:({text})=>{salida.textContent=text;}});
-    salida.textContent=(r&&r.text)||'(sin respuesta)';
+    salida.textContent=(r&&r.text)||'(sin respuesta)';asHabla(r&&r.text);
     msg.textContent='';
   }catch(e){
     if(e&&e.code==='not_granted'){
@@ -9631,6 +9634,14 @@ async function asPreguntar(conDatos){
 }
 $('as-enviar').addEventListener('click',()=>asPreguntar());
 $('as-fuente').addEventListener('click',()=>{asConDatos=!asConDatos;pintarModo();$('as-msg').textContent=asConDatos?'Responde Claude, con tus registros.':'Responde Gemini, sin tus registros.';});
+/* VOZ DEL ASISTENTE: la respuesta se puede escuchar. En modo voz, dictás, se envía sola y responde en voz alta. Todo en el navegador. */
+const AS_VOZ_K='gym-as-voz-v1';let asVoz=!!leerLS(AS_VOZ_K,false);
+const asHablaOk=!!window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined';
+function asPintaVoz(){const b=$('as-voz');if(!b)return;b.hidden=!asHablaOk;b.setAttribute('aria-pressed',String(asVoz));b.classList.toggle('on',asVoz);b.textContent=asVoz?'🔊 Voz':'🔈 Voz';b.setAttribute('aria-label',asVoz?'Modo voz activado: dictás, se envía sola y responde en voz alta. Tocá para desactivar':'Modo voz desactivado. Tocá para activarlo');}
+function asHabla(t){if(!asVoz||!asHablaOk||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\[E\d+\]/g,'').replace(/\s+/g,' ').slice(0,1200));u.lang='es-AR';speechSynthesis.speak(u);}catch(e){}}
+function asDictado(t){if(asVoz&&t&&asModo==='preguntar'&&!asOcupado)asPreguntar();}
+$('as-voz').addEventListener('click',()=>{asVoz=!asVoz;ponerLS(AS_VOZ_K,asVoz);if(!asVoz&&asHablaOk)speechSynthesis.cancel();asPintaVoz();$('as-msg').textContent=asVoz?'Modo voz: dictá tu pregunta y te respondo en voz alta.':'Modo voz desactivado.';});
+asPintaVoz();
 $('as-texto').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();asPreguntar();}});
 document.querySelectorAll('#as-panel .as-rap').forEach(b=>b.addEventListener('click',()=>{$('as-texto').value=b.dataset.q;asPreguntar(true);}));
 $('as-info').addEventListener('click',()=>{const t=$('as-info-txt'),on=t.hidden;t.hidden=!on;$('as-info').setAttribute('aria-expanded',String(on));});

@@ -3354,6 +3354,12 @@ main:not(#_) .ex-p .ex-ve{display:grid;grid-template-columns:76px 1fr 18px;align
 .ac-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding:11px 14px;border-radius:18px;border:1px solid rgb(var(--v)/.14);background:rgb(var(--v)/.05)}.ac-f+.ac-f{margin-top:8px}.ac-f[hidden],.ac-n[hidden]{display:none}.ac-f b{display:block;font-size:14.500px;color:var(--tx)}.ac-f small{font-size:13px;line-height:1.35;color:var(--mut)}.ac-f em{flex:none;padding:4px 11px;border-radius:99px;font-style:normal;font-size:12.500px;font-weight:700}.ac-f em:empty{display:none}.ac-f .ok{background:rgb(54 224 160/.16);color:#5FE8B4}.ac-f .nu{background:linear-gradient(100deg,#0AA6FF,#5B3FF0);color:#fff}[data-tema=claro] .ac-f .ok{background:#D9F7EA;color:#0B6B48}
 [data-tema=claro] main:not(#_):not(#_):not(#_) #v-datos .card .pr-cab h2{color:var(--tx)}[data-tema=claro] main:not(#_):not(#_):not(#_) #v-datos .card .pr-cab p{color:var(--mut)}.ac-n{margin-top:12px}.ac-n>b{font-size:14px;color:var(--tx)}.ac-n ul{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--mut)}main:not(#_) .ac-n p{margin:9px 2px 0;font-size:13px;line-height:1.45;color:var(--mut)}main:not(#_) .ac-n>a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;text-decoration:none}main:not(#_) .ac-n .ag-pri{color:#fff}
 main:not(#_) #ac-card .pr-sec{width:100%;min-height:50px;margin-top:12px;border:1px solid rgb(var(--v)/.2);border-radius:99px;background:rgb(var(--v)/.06);color:var(--tx);font-size:15px;font-weight:600}
+/* Avisos de actualización: rojos y con halo, para que no se confundan con la app */
+html body .apk-av,html body #ver-aviso{border:1px solid rgb(255 190 180/.75);background:linear-gradient(100deg,#A80F3C,#D3263A 55%,#E0452B);color:#fff;font-size:15px;font-weight:700;box-shadow:0 0 0 5px rgb(255 70 80/.20),0 0 34px 8px rgb(255 60 75/.55),0 12px 30px rgb(40 0 10/.5);animation:avEntra .45s cubic-bezier(.2,.9,.3,1.2) both,avLate 2.4s ease-in-out .5s infinite}
+html body #apk-ver,html body #ver-ya{background:#fff;color:#A80F3C;font-weight:800}.apk-pt{flex:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgb(255 255 255/.28)}.apk-av .apk-pt{flex:none;margin-right:8px}
+@keyframes avEntra{from{transform:translateY(-90px);opacity:0}}@keyframes avLate{50%{box-shadow:0 0 0 8px rgb(255 70 80/.14),0 0 48px 14px rgb(255 60 75/.70),0 12px 30px rgb(40 0 10/.5)}}
+html body .ac-f .nu{background:linear-gradient(100deg,#A80F3C,#E0452B);color:#fff;box-shadow:0 0 16px rgb(255 60 75/.55)}.ac-f:has(.nu){border-color:rgb(255 90 100/.6);background:rgb(230 40 60/.12)}
+@media (prefers-reduced-motion:reduce){html body .apk-av,html body #ver-aviso{animation:none}}
 </style>
 </head>
 <body>
@@ -4028,7 +4034,7 @@ main:not(#_) #ac-card .pr-sec{width:100%;min-height:50px;margin-top:12px;border:
       <div class="ms-l"><button type="button" class="tr-lk" data-ms="ver">Ver mis registros</button><button type="button" class="tr-lk" data-ms="aju">Cuenta y ajustes</button></div></div>
     <div id="ms-p" hidden><div class="le-esc" aria-hidden="true"><i></i></div><p id="ms-pt" role="status"></p><button type="button" class="tr-lk" id="ms-no">Cancelar</button></div></div>
 </dialog>
-<div id="apk-aviso" class="apk-av" role="status" hidden><span>Hay una app nueva para instalar</span><button type="button" id="apk-ver">Ver</button><button type="button" id="apk-x" aria-label="Más tarde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="apk-aviso" class="apk-av" role="status" hidden><i class="apk-pt" aria-hidden="true"></i><span>Actualización disponible</span><button type="button" id="apk-ver">Ver</button><button type="button" id="apk-x" aria-label="Más tarde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="ver-aviso" role="status" hidden><span>Hay una versión nueva</span><button type="button" id="ver-ya">Actualizar</button></div>
 <dialog id="ses-dlg" class="ia-dlg" aria-labelledby="ses-tit">
   <div class="ia-cab"><h2 id="ses-tit">Entrá a tu cuenta</h2><button type="button" class="ia-cerrar" id="ses-x" aria-label="Cerrar">✕</button></div>
@@ -4685,9 +4691,9 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 21:40';
+const APP_VER='22/12 · 22:02';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
-const AC_K='uf-apk-visto';let acApk=null,acNueva=null;
+const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
   if(v>0)s=String(v);else if(s==null&&/^android-app:\/\/io\.github\.guillinifdebug\.ubuntufit/.test(document.referrer))s='0';
   if(s!=null){acApk=Number(s);try{sessionStorage.setItem('uf-apk',s);}catch(e){}}

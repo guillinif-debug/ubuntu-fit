@@ -4214,13 +4214,13 @@ main:not(#_):not(#_):not(#_):not(#_) .qc-f{display:flex;justify-content:center;g
       </div>
       <div class="as-modo-fila">
         <button type="button" class="as-modo" id="as-modo" aria-pressed="false">💬 Preguntar</button>
-        <button type="button" class="as-modo" id="as-fuente" hidden></button>
+        <button type="button" class="as-modo" id="as-fuente" hidden></button><button type="button" class="as-modo" id="as-voz" aria-pressed="false" hidden>🔈 Voz</button>
         <button type="button" class="as-modo" id="as-foto">📷 Foto</button><button type="button" class="as-modo" id="as-adjuntar">📎 Adjuntar</button>
         <span class="as-adj-n" id="as-adj-n"></span>
       </div>
       <input type="file" id="as-archivo" accept="image/*" multiple class="oculto"><input type="file" id="as-cam" accept="image/*" capture="environment" class="oculto">
       <div id="as-form" class="as-form">
-        <input type="text" id="as-texto" aria-label="Tu pregunta" autocomplete="off"><button type="button" class="vz-mic" data-voz="as-texto" data-vmsg="as-msg" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button>
+        <input type="text" id="as-texto" aria-label="Tu pregunta" autocomplete="off"><button type="button" class="vz-mic" data-voz="as-texto" data-vmsg="as-msg" data-vfin="as" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button>
         <button type="button" id="as-enviar" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <span class="msg" id="as-msg"></span>
@@ -9076,7 +9076,7 @@ async function vzEmpieza(btn){
   let loc=false;try{if(SR.available)loc=await SR.available({langs:['es-AR'],processLocally:true})==='available';}catch(e){}
   if(!loc&&!leerLS(VZ_OK,false)){const d=$('vz-dlg');d._b=btn;d.showModal();return;}
   const rec=new SR();rec.lang='es-AR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;if(loc)try{rec.processLocally=true;}catch(e){}
-  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:null};
+  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:(btn.dataset.vfin==='as'?asDictado:null)};
   btn.classList.add('oye');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Terminar de dictar');inp.closest('.vz-c')?.classList.add('oye');vzMsg(btn,'Escuchando… tocá el micrófono para terminar.');
   const yo=vz;
   rec.onresult=e=>{if(vz!==yo)return;yo.ses=vzUne(e.results);yo.vac=0;vzPon();};
@@ -9540,10 +9540,10 @@ async function asPreguntar(conDatos){
   try{
     if(iaPropia&&!usarDatos){
       const g=await asGemini(q);
-      if(g){salida.textContent=g;return;}
+      if(g){salida.textContent=g;asHabla(g);return;}
     }
     const r=await sample(AS_INSTR+'\n\nCONTEXTO COMPLETO:\n'+asContexto()+'\n\nPREGUNTA: '+q,{modelTier:'default',cache:false,onText:({text})=>{salida.textContent=text;}});
-    salida.textContent=(r&&r.text)||'(sin respuesta)';
+    salida.textContent=(r&&r.text)||'(sin respuesta)';asHabla(r&&r.text);
     msg.textContent='';
   }catch(e){
     if(e&&e.code==='not_granted'){
@@ -9557,6 +9557,14 @@ async function asPreguntar(conDatos){
 }
 $('as-enviar').addEventListener('click',()=>asPreguntar());
 $('as-fuente').addEventListener('click',()=>{asConDatos=!asConDatos;pintarModo();$('as-msg').textContent=asConDatos?'Responde Claude, con tus registros.':'Responde Gemini, sin tus registros.';});
+/* VOZ DEL ASISTENTE: la respuesta se puede escuchar. En modo voz, dictás, se envía sola y responde en voz alta. Todo en el navegador. */
+const AS_VOZ_K='gym-as-voz-v1';let asVoz=!!leerLS(AS_VOZ_K,false);
+const asHablaOk=!!window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined';
+function asPintaVoz(){const b=$('as-voz');if(!b)return;b.hidden=!asHablaOk;b.setAttribute('aria-pressed',String(asVoz));b.classList.toggle('on',asVoz);b.textContent=asVoz?'🔊 Voz':'🔈 Voz';b.setAttribute('aria-label',asVoz?'Modo voz activado: dictás, se envía sola y responde en voz alta. Tocá para desactivar':'Modo voz desactivado. Tocá para activarlo');}
+function asHabla(t){if(!asVoz||!asHablaOk||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\[E\d+\]/g,'').replace(/\s+/g,' ').slice(0,1200));u.lang='es-AR';speechSynthesis.speak(u);}catch(e){}}
+function asDictado(t){if(asVoz&&t&&asModo==='preguntar'&&!asOcupado)asPreguntar();}
+$('as-voz').addEventListener('click',()=>{asVoz=!asVoz;ponerLS(AS_VOZ_K,asVoz);if(!asVoz&&asHablaOk)speechSynthesis.cancel();asPintaVoz();$('as-msg').textContent=asVoz?'Modo voz: dictá tu pregunta y te respondo en voz alta.':'Modo voz desactivado.';});
+asPintaVoz();
 $('as-texto').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();asPreguntar();}});
 document.querySelectorAll('#as-panel .as-rap').forEach(b=>b.addEventListener('click',()=>{$('as-texto').value=b.dataset.q;asPreguntar(true);}));
 $('as-info').addEventListener('click',()=>{const t=$('as-info-txt'),on=t.hidden;t.hidden=!on;$('as-info').setAttribute('aria-expanded',String(on));});

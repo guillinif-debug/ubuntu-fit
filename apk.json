@@ -1,0 +1,10 @@
+{
+ "v": 6,
+ "nombre": "1.2",
+ "fecha": "2026-12-22",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-6/ubuntu-fit.apk",
+ "notas": [
+  "Abre sin el destello blanco",
+  "Te avisa cuando hay una app nueva para instalar"
+ ]
+}

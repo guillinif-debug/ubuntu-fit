@@ -1,0 +1,4 @@
+Dibujos de ejercicios (*.webp)
+Obra original: Everkinetic (https://github.com/everkinetic/data) y Workout Guide, de Bryl Lim (https://github.com/bryllim/workout-guide).
+Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Cambios: trazo unificado, seleccion de poses y union en una tira WebP. Estas versiones se comparten con la misma licencia.

@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Abre al instante con la última guardada y busca la nueva por detrás.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='22/12 · 20:45';
+const VER='22/12 · 21:16';
 const CACHE='ubuntu-fit-v2';
 const BASE=['manifest.json','icon.svg','img/neo-chico3.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/neo-descanso.webp','img/icono-192.png','img/icono-512.png'];
 const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
@@ -37,7 +37,7 @@ async function pagina(){
 async function archivo(req,ev){
   const c=await caches.open(CACHE),g=await c.match(req);
   // El lector de capturas y el de fotos pesan unos MB y casi no cambian: se bajan una sola vez.
-  if(g&&/\/lector\/.+\.(wasm\.js|gz|min\.js)$|\/cuerpo\/(?!cuerpo\.js).+/.test(req.url))return g;
+  if(g&&/\/lector\/.+\.(wasm\.js|gz|min\.js)$|\/cuerpo\/(?!cuerpo\.js).+|\/ej\/.+/.test(req.url))return g;
   const red=fetch(req).then(async r=>{if(r.ok||r.type==='opaque')await c.put(req,r.clone());return r;});
   if(g){ev.waitUntil(red.catch(()=>{}));return g;}
   return red;

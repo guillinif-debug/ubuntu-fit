@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Abre al instante con la última guardada y busca la nueva por detrás.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='22/12 · 21:16';
+const VER='22/12 · 21:40';
 const CACHE='ubuntu-fit-v2';
 const BASE=['manifest.json','icon.svg','img/neo-chico3.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/neo-descanso.webp','img/icono-192.png','img/icono-512.png'];
 const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
@@ -46,6 +46,8 @@ self.addEventListener('fetch',e=>{
   const q=e.request,u=new URL(q.url);
   if(q.method!=='GET')return;
   if(q.mode==='navigate'){if(u.origin===location.origin&&(u.pathname===new URL(self.registration.scope).pathname||u.pathname.endsWith('/index.html')))e.respondWith(pagina());return;}
+  // Lo que dice si hay algo nuevo se pregunta siempre al servidor
+  if(u.origin===location.origin&&/\/(sw\.js|apk\.json)$/.test(u.pathname))return;
   // Las consultas a la cuenta (Supabase) nunca se guardan acá.
   if(u.origin===location.origin||EXTERNOS.includes(u.hostname))e.respondWith(archivo(q,e));
 });

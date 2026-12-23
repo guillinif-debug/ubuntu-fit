@@ -3357,8 +3357,12 @@ main:not(#_) #ac-card .pr-sec{width:100%;min-height:50px;margin-top:12px;border:
 /* Avisos de actualización: rojos y con halo, para que no se confundan con la app */
 html body .apk-av,html body #ver-aviso{border:1px solid rgb(255 190 180/.75);background:linear-gradient(100deg,#A80F3C,#D3263A 55%,#E0452B);color:#fff;font-size:15px;font-weight:700;box-shadow:0 0 0 5px rgb(255 70 80/.20),0 0 34px 8px rgb(255 60 75/.55),0 12px 30px rgb(40 0 10/.5);animation:avEntra .45s cubic-bezier(.2,.9,.3,1.2) both,avLate 2.4s ease-in-out .5s infinite}
 html body #apk-ver,html body #ver-ya{background:#fff;color:#A80F3C;font-weight:800}.apk-pt{flex:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgb(255 255 255/.28)}.apk-av .apk-pt{flex:none;margin-right:8px}
-@keyframes avEntra{from{transform:translateY(-90px);opacity:0}}@keyframes avLate{50%{box-shadow:0 0 0 8px rgb(255 70 80/.14),0 0 48px 14px rgb(255 60 75/.70),0 12px 30px rgb(40 0 10/.5)}}
+@keyframes avEntra{from{transform:translateY(60px);opacity:0}}@keyframes avLate{50%{box-shadow:0 0 0 8px rgb(255 70 80/.14),0 0 48px 14px rgb(255 60 75/.70),0 12px 30px rgb(40 0 10/.5)}}
 html body .ac-f .nu{background:linear-gradient(100deg,#A80F3C,#E0452B);color:#fff;box-shadow:0 0 16px rgb(255 60 75/.55)}.ac-f:has(.nu){border-color:rgb(255 90 100/.6);background:rgb(230 40 60/.12)}
+html body .apk-av,html body #ver-aviso{top:auto;bottom:calc(94px + env(safe-area-inset-bottom));left:0;right:0;width:max-content;max-width:calc(100vw - 32px);gap:8px;padding:3px 4px 3px 13px;font-size:13px;line-height:1.2;box-shadow:0 0 0 3px rgb(255 70 80/.18),0 0 20px 3px rgb(255 60 75/.5),0 6px 16px rgb(40 0 10/.4);animation:avEntra .45s cubic-bezier(.2,.9,.3,1.2) both}
+html body .apk-av{cursor:pointer;gap:0}html body .apk-av .apk-pt{width:7px;height:7px;margin-right:8px;box-shadow:0 0 0 3px rgb(255 255 255/.25)}html body #apk-ver,html body #ver-ya{position:relative;min-height:26px;height:26px;margin-left:9px;padding:0 12px;font-size:12.500px;line-height:1}html body #ver-ya{margin-left:0}html body #apk-x{position:relative;width:28px;min-height:26px;height:26px;margin-left:2px}html body #apk-x svg{width:14px;height:14px}
+/* Chicos a la vista, cómodos al dedo */
+#apk-ver::after,#ver-ya::after,#apk-x::after{content:"";position:absolute;inset:-10px -2px}
 @media (prefers-reduced-motion:reduce){html body .apk-av,html body #ver-aviso{animation:none}}
 </style>
 </head>
@@ -4691,7 +4695,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='22/12 · 22:02';
+const APP_VER='22/12 · 22:27';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -4722,7 +4726,7 @@ async function acAuto(){
 }
 function acIr(){$('apk-aviso').hidden=true;navB('datos').click();setTimeout(()=>$('ac-card').scrollIntoView({behavior:'smooth',block:'center'}),80);}
 function acIniciar(){
-  $('ac-card').hidden=false;acPinta();$('apk-ver').onclick=()=>{acGuarda({pos:acNueva.v,t:Date.now()});acIr();};$('apk-x').onclick=()=>{$('apk-aviso').hidden=true;acGuarda({pos:acNueva.v,t:Date.now()});};
+  $('ac-card').hidden=false;acPinta();$('apk-ver').onclick=()=>{acGuarda({pos:acNueva.v,t:Date.now()});acIr();};$('apk-aviso').onclick=e=>{if(!e.target.closest('button'))$('apk-ver').click();};$('apk-x').onclick=()=>{$('apk-aviso').hidden=true;acGuarda({pos:acNueva.v,t:Date.now()});};
   $('ac-buscar').onclick=async()=>{const b=$('ac-buscar');if(b.disabled)return;b.disabled=true;msg('msg-ac','Buscando…');
     try{const r=await acMira();if(r.web){const g=await navigator.serviceWorker.getRegistration();if(g)await g.update();}
       msg('msg-ac',r.apk?'Hay una app nueva: descargala acá arriba.':r.web?'Hay contenido nuevo. Se actualiza solo en unos segundos.':'Ya tenés todo actualizado.');

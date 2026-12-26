@@ -1,9 +1,11 @@
 {
- "v": 8,
- "nombre": "1.4",
+ "v": 9,
+ "nombre": "1.5",
  "fecha": "2026-12-26",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-8/ubuntu-fit.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-9/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-9.apk",
  "notas": [
+  "Las próximas actualizaciones se descargan e instalan sin salir de la app",
   "Ícono nuevo",
   "Conexión con Samsung Health en Android 14 o más nuevo"
  ]

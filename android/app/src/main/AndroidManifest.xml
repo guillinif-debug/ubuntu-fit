@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET"/>
+  <!-- Para instalar sus propias actualizaciones -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <!-- Salud: solo lectura, y solo si la persona toca Conectar -->
   <uses-permission android:name="android.permission.health.READ_STEPS"/>
   <uses-permission android:name="android.permission.health.READ_SLEEP"/>
@@ -24,6 +26,9 @@
     </activity>
     <activity android:name=".SaludActivity" android:exported="true" android:theme="@style/Inicio">
       <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="ubuntufit" android:host="salud"/></intent-filter>
+    </activity>
+    <activity android:name=".ActualizarActivity" android:exported="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:configChanges="orientation|screenSize|keyboardHidden">
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="ubuntufit" android:host="actualizar"/></intent-filter>
     </activity>
     <activity android:name=".PrivacidadActivity" android:exported="true" android:theme="@style/Inicio">
       <intent-filter><action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/></intent-filter>

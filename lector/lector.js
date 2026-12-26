@@ -157,6 +157,25 @@ window.UFLector={
         }
         return null;
       },
+      /* Número destacado, el más grande de la parte de arriba */
+      async grande(){
+        const {L,S}=hojas[0],c=S.filter(s=>s.y1<Math.min(L.H*.4,1000)&&s.y1-s.y0>58&&/\d/.test(s.t)).sort((a,b)=>(b.y1-b.y0)-(a.y1-a.y0))[0];if(!c)return null;
+        return numero(w,L,cajaNumero(L,c.x0-14,c.y0-14,Math.min(c.x1-c.x0+40,L.W*.55),c.y1-c.y0+28,'abajo',[c.x0,-1e6]));
+      },
+      /* Curva del pulso: se sigue la línea roja, columna por columna, entre las dos líneas de escala */
+      curva(){
+        const {L,S}=hojas[0],E=S.filter(s=>s.x1<L.W*.2&&/^\d{2,3}$/.test(s.t.trim())).map(s=>({v:+s.t,y:(s.y0+s.y1)/2,x1:s.x1})),t=S.filter(s=>/cardiaca/.test(s.n)).pop();if(!t)return null;
+        const A=E.filter(e=>e.y>t.y1&&e.y<t.y1+520&&e.v>=35&&e.v<=230);if(A.length<2)return null;const top=A[0],bot=A[A.length-1];if(top.v<=bot.v)return null;
+        const c=document.createElement('canvas'),x0=Math.round(Math.max(...A.map(a=>a.x1))+4),y0=Math.round(top.y),h=Math.round(bot.y+70-y0);c.width=L.W-x0;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(L.im,x0/L.k,y0/L.k,c.width/L.k,h/L.k,0,0,c.width,h);
+        const p=g.getImageData(0,0,c.width,h).data,W=c.width,at=(i,j)=>(j*W+i)*4,gr=[];
+        const med=(()=>{const q=[];for(let i=0;i<p.length;i+=4*97)q.push(p[i]);q.sort((a,b)=>a-b);return q[q.length>>1];})();
+        for(let j=0;j<h;j++){let n=0;for(let i=0;i<W;i+=3){const k=at(i,j);if(Math.abs(p[k]-p[k+1])<14&&Math.abs(p[k]-p[k+2])<14&&Math.abs(p[k]-med)>22)n++;}if(n>W/3*.62)gr.push(j);}
+        if(gr.length<2)return null;const ya=gr[0],yb=gr[gr.length-1];if(yb-ya<80)return null;
+        const C=[];for(let i=0;i<W;i++){let y=-1;for(let j=Math.max(0,ya-6);j<yb-1;j++){const k=at(i,j),k2=at(i,j+1);if(p[k]-p[k+1]>80&&p[k]-p[k+2]>45&&p[k2]-p[k2+1]>60){y=j;break;}}C.push(y);}
+        const a=C.findIndex(y=>y>=0);let b=C.length-1;while(b>a&&C[b]<0)b--;if(a<0||b-a<W*.4)return null;
+        const V=y=>bot.v+(yb-y-1)/(yb-ya)*(top.v-bot.v),n=90,o=[];for(let i=0;i<n;i++){const u=a+Math.floor(i*(b-a+1)/n),z=Math.max(u+1,a+Math.floor((i+1)*(b-a+1)/n)),q=C.slice(u,z).filter(y=>y>=0);if(!q.length){if(!o.length)return null;o.push(o[o.length-1]);continue;}const m=o.length?o[o.length-1]:null,hi=V(Math.min(...q)),lo=V(Math.max(...q));o.push(Math.round(m==null||Math.abs(hi-m)>=Math.abs(lo-m)?hi:lo));}
+        return o;
+      },
       /* Los títulos muy grandes se leen mejor achicados */
       async titulos(){
         let t='';for(const {L} of hojas)for(const e of [.5,.32]){const h=Math.min(620,L.H);await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});const {data}=await w.recognize(gris(L,0,0,L.W,h,e,true).c);t+='\n'+data.text;}

@@ -1,12 +1,11 @@
 {
- "v": 9,
- "nombre": "1.5",
+ "v": 10,
+ "nombre": "1.6",
  "fecha": "2026-12-26",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-9/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-9.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-10/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-10.apk",
  "notas": [
-  "Las próximas actualizaciones se descargan e instalan sin salir de la app",
-  "Ícono nuevo",
-  "Conexión con Samsung Health en Android 14 o más nuevo"
+  "Ícono nuevo con todos los colores",
+  "Pantalla de inicio a juego"
  ]
 }

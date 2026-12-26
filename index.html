@@ -3634,6 +3634,28 @@ html body nav{-webkit-backdrop-filter:blur(22px) saturate(1.600);backdrop-filter
 @supports not (color:color-mix(in srgb,red,blue)){html body::before,html body::after{opacity:.3}}
 main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #resumen-dia:has(+.co-dia:not([hidden])){border-bottom-color:transparent!important;border-radius:28px 28px 0 0}main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #resumen-dia+.co-dia{border-top-color:rgb(var(--v)/.1)!important;border-radius:0 0 28px 28px;box-shadow:none!important}
 </style>
+<style>
+/* ===================== TU PLATO: lo que detectó la IA y cómo corregirlo ===================== */
+main:not(#_):not(#_) #ia-res{padding:16px;scroll-margin-top:12px}main:not(#_) .plt-h{display:flex;align-items:center;gap:13px}.plt-h img{flex:none;width:68px;height:68px;border-radius:18px;object-fit:cover}.plt-h>div{flex:1;min-width:0}main:not(#_) .plt-h h2{display:block;margin:0;font-size:19px;letter-spacing:-.02em;line-height:1.2;color:var(--tx)}.plt-h small{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}.plt-h strong{flex:none;text-align:right;line-height:1}.plt-h strong b{display:block;font:700 30px/1 var(--num);letter-spacing:-.03em;color:var(--tx)}.plt-h strong u{font-size:13px;font-weight:500;text-decoration:none;color:var(--mut)}
+.plt-ba{display:flex;gap:3px;height:9px;margin-top:15px}.plt-ba i{display:block;min-width:3px;border-radius:9px;background:var(--q)}.plt-ba .c0,.plt-ma .c0{--q:#E0469A}.plt-ba .c1,.plt-ma .c1{--q:#4C8DFF}.plt-ba .c2,.plt-ma .c2{--q:#FF9F45}.plt-ma .c3{--q:rgb(var(--v)/.35)}
+.plt-ma{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:11px}.plt-ma small{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut)}.plt-ma small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--q)}.plt-ma b{display:block;margin-top:1px;font-size:17px;font-weight:700;color:var(--tx)}.plt-ma u{font-size:12px;font-weight:500;text-decoration:none;color:var(--mut)}
+main .plt-l{list-style:none;margin:12px 0 0;padding:0}.plt-l li{padding:12px 0 8px;border-top:1px solid rgb(var(--v)/.12)}.plt-a{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.plt-a b{min-width:0;font-size:16px;font-weight:650;line-height:1.25;color:var(--tx);overflow-wrap:anywhere}.plt-a span{flex:none;font-size:15px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums}
+.plt-c{display:flex;align-items:center;gap:8px;margin-top:5px}.plt-c label{flex:none;display:flex;align-items:center;gap:3px;height:36px;margin:0;padding:0 11px 0 4px;border-radius:12px;background:rgb(var(--v)/.08);font-size:14px;color:var(--mut)}main:not(#_):not(#_) .plt-c input{width:50px;height:36px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:right;font:600 16px inherit;font-family:inherit;color:var(--tx);-moz-appearance:textfield}.plt-c input::-webkit-inner-spin-button{display:none}.plt-c small{flex:1;min-width:0;font-size:12.5px;line-height:1.25;color:var(--mut);font-variant-numeric:tabular-nums}
+main:not(#_):not(#_) .plt-c button{flex:none;display:grid;place-items:center;width:auto;min-height:44px;margin:-4px 0;padding:0 4px;border:0;background:none;box-shadow:none;font:600 13.5px inherit;font-family:inherit;color:var(--tx);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgb(var(--v)/.4);cursor:pointer}main:not(#_):not(#_) .plt-c .x{width:36px;margin-right:-8px;color:var(--mut)}.plt-c .x svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.plt-q{margin-top:12px;padding:14px;border-radius:20px;background:rgb(var(--v)/.06)}main:not(#_) .plt-q h3{margin:0;font-size:16px;font-weight:650;color:var(--tx)}main:not(#_) .plt-q>p:not(.plt-m){margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--mut)}.plt-m{margin:6px 2px 0;font-size:13.5px;line-height:1.4;color:var(--mut)}.plt-m:empty{display:none}.plt-m.err{color:var(--warn)}
+main:not(#_):not(#_) #ia-res :is(#plt-ir,#plt-ag){display:block;width:100%;min-height:50px;margin:12px 0 0}main:not(#_):not(#_) #ia-res #plt-ag{min-height:54px;font-size:16px}main:not(#_):not(#_) #ia-res .tr-lk{display:block;min-height:44px;margin:4px auto 0}main:not(#_) .plt-no{margin:4px 2px 0;font-size:12.5px;line-height:1.45;text-align:center;color:var(--mut)}
+.ms .plt-q{--v:255 255 255;--tx:#fff;--mut:rgb(255 255 255/.72);padding:4px 12px 12px;text-align:left}.ms .plt-ar{margin-top:8px}.ms .plt-ar textarea{display:block;width:100%;box-sizing:border-box;min-height:76px;margin:0;padding:12px 62px 12px 14px;border:1px solid rgb(255 255 255/.24);border-radius:16px;background:rgb(0 0 0/.24);color:#fff;font:400 16px/1.4 inherit;font-family:inherit;resize:none}.ms .plt-ar textarea::placeholder{color:rgb(255 255 255/.55)}.ms .plt-ar .vz-mic{position:absolute;right:9px;bottom:9px}.ms .plt-q .plt-m{margin:6px 2px 0;font-size:13.5px}.ms .plt-q .plt-m.err{color:#FFD08A}.ms .plt-q .pr-sec{display:block;width:100%;min-height:48px;margin-top:10px;border:1px solid rgb(255 255 255/.28);border-radius:999px;background:rgb(255 255 255/.10);color:#fff;font:600 15px inherit;font-family:inherit}.ms .plt-q .tr-lk{display:block;min-height:44px;margin:4px auto -6px}
+[data-tema=claro] main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #ia-res #plt-ir{border:1px solid rgb(var(--v)/.3);background:#fff;color:var(--tx)}[data-tema=claro] main:not(#_):not(#_) #ia-res .vz-mic:not(.oye){background:rgb(var(--v)/.12);color:var(--tx)}#ia-res textarea{resize:none}.plt-c small{white-space:nowrap}@media(max-width:379px){.plt-c small{letter-spacing:-.02em;font-size:12px}main:not(#_):not(#_) .plt-c input{width:42px}}
+@media(max-width:359px){.plt-c small{display:none}.plt-c button:not(.x){margin-left:auto!important}}
+</style>
+<style>
+/* ===================== RESUMEN DE HOY desplegable en Inicio ===================== */
+main:not(#_):not(#_):not(#_) #di-in{padding:0;margin:0 0 12px}main:not(#_):not(#_) .dr-b{display:block;width:100%;padding:15px 16px;border:0;border-radius:inherit;background:none;box-shadow:none;color:var(--tx);text-align:left;font-family:inherit;cursor:pointer}.dr-t{display:flex;align-items:center;justify-content:space-between;gap:12px}.dr-t b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}.dr-t small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--mut)}.dr-t svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}[aria-expanded=true]>.dr-t svg{transform:rotate(180deg)}
+.dr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.dr-g>span{display:flex;align-items:center;gap:8px;min-width:0}.dr-g>span>i{flex:none;position:relative;display:block;width:9px;height:38px;border-radius:9px;overflow:hidden;background:rgb(var(--v)/.14)}.dr-g>span>i>i{position:absolute;left:0;right:0;bottom:0;border-radius:9px}.dr-g>span>span{min-width:0}.dr-g small{display:block;font-size:12px;line-height:1.25;color:var(--mut)}.dr-g b{display:block;font-size:14px;font-weight:650;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+#di-mas{padding:0 16px 16px}main:not(#_):not(#_) .dr-l button{display:block;width:100%;padding:12px 0;border:0;border-top:1px solid rgb(var(--v)/.12);border-radius:0;background:none;box-shadow:none;color:var(--tx);text-align:left;font-family:inherit;cursor:pointer}.dr-a{display:flex;align-items:center;justify-content:space-between}.dr-a small{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mut)}.dr-a small i{width:8px;height:8px;border-radius:50%}.dr-a em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--tx)}.dr-l b{display:block;margin-top:2px;font-size:18px;font-weight:650;letter-spacing:-.02em}.dr-p{display:block;height:6px;margin-top:8px;border-radius:9px;overflow:hidden;background:rgb(var(--v)/.14)}.dr-p i{display:block;height:100%;border-radius:9px}.dr-d{display:block;margin-top:7px;font-size:14px;line-height:1.4;color:var(--mut)}
+main:not(#_) .dr-n{margin:0 0 12px;padding:12px 14px;border-radius:18px;background:rgb(var(--v)/.07);font-size:14.5px;line-height:1.45;color:var(--tx)}.dr-n ul{margin:5px 0 0;padding-left:18px}.dr-n li{margin:3px 0}
+.dr-s>b{font-size:15px;font-weight:600;color:var(--tx)}.dr-s>small{display:block;margin-top:1px;font-size:13px;color:var(--mut)}.dr-s>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}main:not(#_):not(#_) .dr-s button{display:block;min-height:44px;padding:4px 0;border:0;background:none;box-shadow:none;color:var(--mut);text-align:center;font-family:inherit;cursor:pointer}.dr-s button span{display:grid;gap:3px;max-width:30px;margin:0 auto}.dr-s button i{display:block;height:11px;border-radius:4px;background:rgb(var(--v)/.12)}.dr-s button small{display:block;margin-top:5px;font-size:12.5px}
+</style>
 <style id="cristal">
 /* ===================== CRISTAL: mezcla de iOS, One UI y HarmonyOS =====================
    data-estilo = color · data-forma = tipo de cristal · data-tema = claro u oscuro. Los colores salen de --kN. */
@@ -3931,7 +3953,7 @@ main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gy-g :is(.sd,small){color:
           <div class="fila"><button class="pri" id="rd-guardar" type="button">Guardar datos</button><span class="msg" id="rd-msg"></span></div>
         </div>
       </div>
-  <button type="button" class="card ci-inv" id="ci-inv" hidden></button><button type="button" class="card ci-inv di-in" id="di-in" hidden></button>
+  <button type="button" class="card ci-inv" id="ci-inv" hidden></button><div class="card dr" id="di-in" hidden></div>
   <div id="recordatorios"></div>
   <div class="card in-sem" id="in-sem"></div>
   <div class="card av-inv" id="hc-inv" hidden><p><b id="hc-inv-t">Conectá tu reloj</b>Los pasos, el sueño y los ejercicios entran solos, sin subir capturas.</p><div><button type="button" class="pr-sec" id="hc-inv-no">Ahora no</button><button type="button" class="ag-pri" id="hc-inv-si">Conectar</button></div></div>
@@ -4137,6 +4159,7 @@ main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gy-g :is(.sd,small){color:
 
 
 <section id="v-comidas" class="vista">
+  <div class="card" id="ia-res" hidden></div>
   <div class="neo pr-h qc" id="qc"></div>
   <div class="neo est-card" id="ag-card">
     <div class="ag-cab"><svg class="ag-manz" viewBox="0 0 24 24" aria-hidden="true"><g fill="url(#neoG)"><path d="M12.300 6.600c.1-2 1.200-3.600 3.300-4.200.3 2-.9 3.900-3.300 4.200zM16 7.300c-1.700 0-2.700.9-4 .9s-2.300-.9-4-.9c-2.900 0-5 2.500-5 6 0 4.300 2.700 8.300 5.300 8.300 1.400 0 2.100-.7 3.700-.7s2.300.7 3.700.7c2.600 0 5.300-4 5.300-8.300 0-3.500-2.100-6-5-6z"/></g></svg><h2>Agregar alimento</h2>
@@ -4180,7 +4203,6 @@ main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .gy-g :is(.sd,small){color:
       <div class="ag-acc"><button class="ag-pri" id="e-analizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.200 6.300 6.300 2.200-6.300 2.200L12 19.500l-2.200-6.300L3.500 11l6.300-2.200z"/></svg>Analizar con IA</button><span class="msg" id="msg-escribir"></span></div>
     </div>
   </div>
-  <div class="card" id="ia-res" hidden></div>
   <div class="card" id="resumen-dia"></div>
   <div class="card co-dia" id="co-dia" hidden></div>
   <div class="card" id="ag-rap" hidden></div>
@@ -5060,7 +5082,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='26/12 · 17:31';
+const APP_VER='26/12 · 18:00';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -5099,7 +5121,7 @@ async function acAuto(){
 }
 function acIr(){$('apk-aviso').hidden=true;navB('datos').click();setTimeout(()=>$('ac-card').scrollIntoView({behavior:'smooth',block:'center'}),80);}
 /* NOVEDADES: qué cambió en cada versión. La primera sin número es la que se publica ahora */
-const NOVE=[{"t":"Todos los colores juntos e ícono nuevo","l":["Hay un estilo nuevo que mezcla todos: azul, violeta, rosa, naranja y dorado. Se llama Todos y está en el botón de la paleta.","Ícono nuevo con esa misma mezcla: una pesa dentro de una esfera de cristal.","Para ver el ícono en el celular hay que instalar la app 10 (1.6)."]},{"v":"26/12 · 17:25","t":"Cristal nuevo, y elegís el estilo","l":["El verde se fue. Ahora la app es de cristal, con ideas de iOS, One UI y HarmonyOS.","Arriba hay un botón nuevo con una paleta: elegís entre 5 colores, 4 tipos de cristal y fondo claro u oscuro.","Los botones se iluminan donde los tocás.","El estilo queda guardado en cada celular. Tus datos no cambian."]},{"v":"26/12 · 17:02","t":"Diseño nuevo: verde y amarillo","l":["Cambió todo el color: verde monte, amarillo maíz y coral, en modo oscuro y en modo claro.","Tarjetas lisas en lugar de vidrio, letra nueva en títulos y números, y una guarda tejida en Inicio.","El botón principal de cada pantalla es amarillo, para encontrarlo rápido.","La barra de abajo ahora va apoyada en el borde.","No cambian tus datos ni dónde está cada cosa."]},{"v":"26/12 · 15:46","t":"Reconoce que ya entrenaste, y resumen del día","l":["Si ya entrenaste, no te ofrece la rutina del día siguiente. Si querés entrenar otra vez, te propone algo más liviano y con otros músculos.","Si el reloj solo dice «fuerza», te pregunta una vez qué rutina hiciste y la marca.","Resumen del día en Inicio: entreno, comidas, pasos y sueño, con lo que te queda. También podés ver los días anteriores."]},{"v":"26/12 · 14:16","t":"Tu propio avatar","l":["En Inicio, tocá la figura y poné tu foto. La app te recorta y te pone sobre el aro de luz.","La foto se procesa en tu celular y queda solo en tu cuenta. No se manda a la IA."]},{"v":"26/12 · 14:05","t":"Nuevo movimiento entre secciones","l":["La página sale hacia un costado y la nueva entra atrás, con rebote suave. Ya no se enciman ni hay destello.","La cápsula de abajo se estira al moverse, como una gota.","La frase de Inicio ya no cambia sola: movía toda la pantalla."]},{"v":"26/12 · 13:38","t":"Más fluida y versión bien leída","l":["Al cambiar de sección ya no queda la pantalla vacía ni salta: una se funde con la otra.","Saqué la luz que seguía al dedo.","Después de instalar la app, tocás «Ya la instalé» y se abre la nueva."]},{"v":"26/12 · 13:12","t":"Actualizar sin salir de la app","l":["La app nueva se descarga sin mandarte al navegador.","Desde la app 9, tocás Actualizar, ves el avance y se abre la pantalla de instalar."]},{"v":"26/12 · 13:02","t":"Diseño nuevo y agregar en un toque","l":["Toda la app es de vidrio y luz: el brillo sigue tu dedo y cada sección tiene su color.","Con el botón +, sacás una foto y la app reconoce si es comida, máquina, reloj o balanza. Solo te pregunta: sí, no o después.","Lo que dejás para después queda en el botón +, con un puntito.","Si en la foto aparece una persona, no se manda a la IA sin preguntarte.","La conexión con Samsung Health se ofrece en Inicio y dice qué datos llegan y cuáles faltan.","Ícono nuevo. Para verlo en el celular hay que instalar la app 8."]},{"v":"26/12 · 12:07","t":"Samsung Health, caminatas con recorrido y privacidad","l":["La app de Android se conecta con Samsung Health y trae solos los datos del reloj. Está en Registro › Reloj.","También lee capturas de Samsung Health: ejercicio, sueño, actividad diaria y composición corporal.","Caminata, correr y bici tienen su informe con los kilómetros, el ritmo y la forma del recorrido.","Una caminata ya no cuenta como día de gimnasio.","Nueva página que explica qué datos se guardan y quién los ve."]},{"v":"26/12 · 11:14","t":"Informe de cada ejercicio","l":["En Registro › Reloj, tocá un ejercicio y se abre su informe: calorías, duración, pulso con su curva, zonas, carga y recuperación.","En los de fuerza también ves las series y los kilos que hiciste ese día.","Corregido: en algunas capturas se guardaban las calorías activas como si fueran el total. Subí la captura de nuevo y se arregla sola, sin duplicarse."]},{"v":"26/12 · 10:55","t":"Peso propio y novedades de cada versión","l":["En dominadas, flexiones, fondos y otros podés elegir Peso propio, Sumo peso o Con ayuda. La app calcula los kilos con tu último peso.","Las dominadas que ya habías anotado con tu peso se reconocen solas.","Al actualizarse, la app te muestra qué versión tenés y qué cambió. Está siempre en Registro › Datos › Actualizaciones."]},{"v":"26/12 · 10:35","t":"Abdominales repartidos en la semana","l":["Abdominales en polea el día de Espalda y bíceps, y elevación de piernas el día de Hombros.","Pasás de 3 a 9 series de abdomen por semana en el plan de 6 días."]},{"v":"26/12 · 10:25","t":"Hacer otro ejercicio parecido","l":["Con el entreno empezado, cada ejercicio tiene un botón para cambiarlo por otro que trabaja lo mismo.","Podés filtrar por otro equipo o por más fáciles, y ver cómo se hace antes de elegir."]},{"v":"25/12 · 23:35","t":"Total del mes más claro y menos tarjetas","l":["En Progreso › Actividad ves cuánto sumaste en el mes, con cuántos días y el detalle día por día.","Lo que se usa menos quedó junto y plegado al final de cada sección."]},{"v":"25/12 · 13:02","t":"Cerrá tu día","l":["A la noche la app te pregunta si anotaste todo lo que comiste.","La plancha se cuenta en segundos."]},{"v":"25/12 · 12:18","t":"Calendario del gimnasio","l":["Días entrenados, días que no fuiste y feriados de Argentina.","El aviso para subir tus datos llega a las 23:30."]}];NOVE.forEach(x=>{if(!x.v)x.v=APP_VER;});
+const NOVE=[{"t":"Corregí tu plato y resumen con gráfico","l":["Si se equivoca de alimento, escribís o decís qué es y lo rehace mirando la misma foto. También desde el botón +.","Lo que detecta ahora aparece arriba, con tu foto, el total y cada alimento por separado.","Cambiás los gramos y los números se ajustan solos. También podés sacar un alimento o volver a como estaba.","El resumen de hoy muestra un gráfico chico en Inicio. Lo tocás y se despliega con todo, más tus últimos 7 días."]},{"v":"26/12 · 17:31","t":"Todos los colores juntos e ícono nuevo","l":["Hay un estilo nuevo que mezcla todos: azul, violeta, rosa, naranja y dorado. Se llama Todos y está en el botón de la paleta.","Ícono nuevo con esa misma mezcla: una pesa dentro de una esfera de cristal.","Para ver el ícono en el celular hay que instalar la app 10 (1.6)."]},{"v":"26/12 · 17:25","t":"Cristal nuevo, y elegís el estilo","l":["El verde se fue. Ahora la app es de cristal, con ideas de iOS, One UI y HarmonyOS.","Arriba hay un botón nuevo con una paleta: elegís entre 5 colores, 4 tipos de cristal y fondo claro u oscuro.","Los botones se iluminan donde los tocás.","El estilo queda guardado en cada celular. Tus datos no cambian."]},{"v":"26/12 · 17:02","t":"Diseño nuevo: verde y amarillo","l":["Cambió todo el color: verde monte, amarillo maíz y coral, en modo oscuro y en modo claro.","Tarjetas lisas en lugar de vidrio, letra nueva en títulos y números, y una guarda tejida en Inicio.","El botón principal de cada pantalla es amarillo, para encontrarlo rápido.","La barra de abajo ahora va apoyada en el borde.","No cambian tus datos ni dónde está cada cosa."]},{"v":"26/12 · 15:46","t":"Reconoce que ya entrenaste, y resumen del día","l":["Si ya entrenaste, no te ofrece la rutina del día siguiente. Si querés entrenar otra vez, te propone algo más liviano y con otros músculos.","Si el reloj solo dice «fuerza», te pregunta una vez qué rutina hiciste y la marca.","Resumen del día en Inicio: entreno, comidas, pasos y sueño, con lo que te queda. También podés ver los días anteriores."]},{"v":"26/12 · 14:16","t":"Tu propio avatar","l":["En Inicio, tocá la figura y poné tu foto. La app te recorta y te pone sobre el aro de luz.","La foto se procesa en tu celular y queda solo en tu cuenta. No se manda a la IA."]},{"v":"26/12 · 14:05","t":"Nuevo movimiento entre secciones","l":["La página sale hacia un costado y la nueva entra atrás, con rebote suave. Ya no se enciman ni hay destello.","La cápsula de abajo se estira al moverse, como una gota.","La frase de Inicio ya no cambia sola: movía toda la pantalla."]},{"v":"26/12 · 13:38","t":"Más fluida y versión bien leída","l":["Al cambiar de sección ya no queda la pantalla vacía ni salta: una se funde con la otra.","Saqué la luz que seguía al dedo.","Después de instalar la app, tocás «Ya la instalé» y se abre la nueva."]},{"v":"26/12 · 13:12","t":"Actualizar sin salir de la app","l":["La app nueva se descarga sin mandarte al navegador.","Desde la app 9, tocás Actualizar, ves el avance y se abre la pantalla de instalar."]},{"v":"26/12 · 13:02","t":"Diseño nuevo y agregar en un toque","l":["Toda la app es de vidrio y luz: el brillo sigue tu dedo y cada sección tiene su color.","Con el botón +, sacás una foto y la app reconoce si es comida, máquina, reloj o balanza. Solo te pregunta: sí, no o después.","Lo que dejás para después queda en el botón +, con un puntito.","Si en la foto aparece una persona, no se manda a la IA sin preguntarte.","La conexión con Samsung Health se ofrece en Inicio y dice qué datos llegan y cuáles faltan.","Ícono nuevo. Para verlo en el celular hay que instalar la app 8."]},{"v":"26/12 · 12:07","t":"Samsung Health, caminatas con recorrido y privacidad","l":["La app de Android se conecta con Samsung Health y trae solos los datos del reloj. Está en Registro › Reloj.","También lee capturas de Samsung Health: ejercicio, sueño, actividad diaria y composición corporal.","Caminata, correr y bici tienen su informe con los kilómetros, el ritmo y la forma del recorrido.","Una caminata ya no cuenta como día de gimnasio.","Nueva página que explica qué datos se guardan y quién los ve."]},{"v":"26/12 · 11:14","t":"Informe de cada ejercicio","l":["En Registro › Reloj, tocá un ejercicio y se abre su informe: calorías, duración, pulso con su curva, zonas, carga y recuperación.","En los de fuerza también ves las series y los kilos que hiciste ese día.","Corregido: en algunas capturas se guardaban las calorías activas como si fueran el total. Subí la captura de nuevo y se arregla sola, sin duplicarse."]},{"v":"26/12 · 10:55","t":"Peso propio y novedades de cada versión","l":["En dominadas, flexiones, fondos y otros podés elegir Peso propio, Sumo peso o Con ayuda. La app calcula los kilos con tu último peso.","Las dominadas que ya habías anotado con tu peso se reconocen solas.","Al actualizarse, la app te muestra qué versión tenés y qué cambió. Está siempre en Registro › Datos › Actualizaciones."]},{"v":"26/12 · 10:35","t":"Abdominales repartidos en la semana","l":["Abdominales en polea el día de Espalda y bíceps, y elevación de piernas el día de Hombros.","Pasás de 3 a 9 series de abdomen por semana en el plan de 6 días."]},{"v":"26/12 · 10:25","t":"Hacer otro ejercicio parecido","l":["Con el entreno empezado, cada ejercicio tiene un botón para cambiarlo por otro que trabaja lo mismo.","Podés filtrar por otro equipo o por más fáciles, y ver cómo se hace antes de elegir."]},{"v":"25/12 · 23:35","t":"Total del mes más claro y menos tarjetas","l":["En Progreso › Actividad ves cuánto sumaste en el mes, con cuántos días y el detalle día por día.","Lo que se usa menos quedó junto y plegado al final de cada sección."]},{"v":"25/12 · 13:02","t":"Cerrá tu día","l":["A la noche la app te pregunta si anotaste todo lo que comiste.","La plancha se cuenta en segundos."]},{"v":"25/12 · 12:18","t":"Calendario del gimnasio","l":["Días entrenados, días que no fuiste y feriados de Argentina.","El aviso para subir tus datos llega a las 23:30."]}];NOVE.forEach(x=>{if(!x.v)x.v=APP_VER;});
 const NO_K='uf-novedades';let noAnt=false;
 function noHtml(L,cab){return L.map((x,i)=>`<section class="no-v">${cab||i?`<small>Versión ${esc(x.v)}</small>`:''}<h3>${esc(x.t)}</h3><ul>${x.l.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`).join('');}
 function noPinta(n){
@@ -7535,7 +7557,7 @@ $('pf-sueno').addEventListener('change',e=>{if(e.target.id==='ps-mes'){psMes=e.t
   el.addEventListener('change',e=>{if(e.target.id==='pmet-mes-'+k){psMet[k]=e.target.value;pintarMet(k);}});
 });
 /* ===== Agregar alimento: foto, galería, IA o lista ===== */
-let fotoComida=null,iaPend=null,iaTxt=null;
+let fotoComida=null,iaTxt=null;
 let camStream=null,camDestino=null,camDesde=0;
 function cerrarCamara(){
   if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
@@ -7620,9 +7642,9 @@ function valoresDeLista(){
 }
 function usarLista(){
   const v=valoresDeLista();if(!v)return false;
-  iaPend=null;iaTxt={items:[v],lista:true,nota:'La IA no respondió: estos son los valores de la lista de la app.'};pintarTxt();verResultado();return true;
+  iaTxt={items:[v],lista:true,nota:'La IA no respondió: estos son los valores de la lista de la app.'};pintarTxt();verResultado();return true;
 }
-function verResultado(){const r=$('ia-res');if(!r.hidden)r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}
+function verResultado(){const r=$('ia-res');if(!r.hidden)r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
 ['c-foto-cam','c-foto-gal'].forEach(id=>$(id).onchange=e=>{
   const f=e.target.files&&e.target.files[0],img=$('foto-prev');
   if(!f){fotoComida=null;img.style.display='none';img.removeAttribute('src');$('foto-est').textContent='';return;}
@@ -7633,7 +7655,7 @@ async function calcularConIA(){
   const g=gramosElegidos()||0,nombreLista=fotoComida?'':nombreElegido();
   if(!fotoComida&&(!nombreLista||!(num('c-gramos')>0))){msg('msg-comida',nombreLista?'Poné una cantidad mayor que cero.':'Poné un alimento.',true);return;}
   if($('btn-comida').disabled)return;
-  $('foto-re').hidden=true;iaPend=null;iaTxt=null;pintarIA();
+  $('foto-re').hidden=true;iaTxt=null;pintarTxt();
   let sample=null;
   try{sample=await(window.claude&&window.claude.use?window.claude.use('sample'):null);}catch(e){sample=null;}
   if(!sample){if(!fotoComida&&usarLista())return;$('foto-re').hidden=!fotoComida;msg('msg-comida','La IA no está disponible ahora. Probá más tarde.',true);return;}
@@ -7650,49 +7672,18 @@ async function calcularConIA(){
     const gm=iaPropia?await iaComida(usaFoto?'':`${nombreLista}, ${cantidadTxt()}`,usaFoto?fotoComida:null):null;
     if(gm){
       // Gemini separa los alimentos: se muestra con el mismo desglose que la comida escrita.
-      const it=iaItems(gm);if(!it.length)throw iaError('sin_comida','No reconocí comida. Probá con otra foto o describila en Escribir.');
-      iaPend=null;iaTxt={items:it,nota:String(gm.nota||'').slice(0,300)};pintarTxt();verResultado();msg('msg-comida','Listo: revisá y tocá Agregar al día.');return;
+      const it=iaItems(gm);if(!it.length&&!usaFoto)throw iaError('sin_comida','No reconocí ese alimento. Describilo en Escribir.');
+      iaTxt={items:it,nota:String(gm.nota||'').slice(0,300),foto:fotoComida};pintarTxt();verResultado();msg('msg-comida','Listo: revisalo arriba.');return;
     }
     const v=await sample.json(prompt,opts);
     const n=x=>Number.isFinite(Number(x))?Math.max(0,Number(x)):0;
-    iaPend={nombre:String(v.nombre||nombreLista||'Alimento').slice(0,80),g:n(v.gramos)||g,kcal:Math.round(n(v.kcal)),prot:round1(n(v.prot)),carb:round1(n(v.carb)),fat:round1(n(v.fat)),nota:String(v.nota||'').slice(0,300),f:$('c-dia').value||hoy()};
-    iaTxt=null;pintarIA();verResultado();msg('msg-comida','Listo: revisá y tocá Agregar al día.');
+    iaTxt={items:[{nombre:String(v.nombre||nombreLista||'Alimento').slice(0,80),g:n(v.gramos)||g,kcal:Math.round(n(v.kcal)),prot:round1(n(v.prot)),carb:round1(n(v.carb)),fat:round1(n(v.fat)),fib:0}],nota:String(v.nota||'').slice(0,300),foto:usaFoto?fotoComida:null};
+    pintarTxt();verResultado();msg('msg-comida','Listo: revisalo arriba.');
   }catch(e){
     if(!usaFoto&&(!e||e.code!=='sin_sesion')&&usarLista()){msg('msg-comida','Listo: revisá y tocá Agregar al día.');return;}
     $('foto-re').hidden=!usaFoto;
     msg('msg-comida',iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No se pudo calcular. Probá de nuevo.')),true);
   }finally{$('btn-comida').disabled=false;}
-}
-function pintarIA(){
-  const el=$('ia-res');
-  if(!iaPend){el.hidden=true;el.innerHTML='';return;}
-  const p=iaPend,k=p.kcal;
-  const pct=x=>k?Math.min(100,Math.round(x/k*100)):0;
-  const FUEGO='M12 3c.6 3 4.5 5.2 4.5 9.5A4.5 4.5 0 0 1 7.5 12.5c0-2 1-3.3 2-4.3.2 1.6.8 2.6 1.8 3-.6-2.8.2-5.8.7-8.2z';
-  const PESA='M6 8v8M18 8v8M3.5 10v4M20.5 10v4M6 12h12';
-  const AGUA='M12 3c2.6 0 4.6 3.2 4.6 7.2 0 4.6-2.4 8.8-4.6 8.8S7.4 14.8 7.4 10.2C7.4 6.2 9.4 3 12 3zM14.2 14a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0';
-  const TRIGO='M12 21V9M12 12c-2.2-.4-3.4-2-3.4-4.4 2.2.2 3.4 2 3.4 4.4zM12 12c2.2-.4 3.4-2 3.4-4.4-2.2.2-3.4 2-3.4 4.4zM12 16.5c-2.2-.4-3.4-2-3.4-4.4 2.2.2 3.4 2 3.4 4.4zM12 16.5c2.2-.4 3.4-2 3.4-4.4-2.2.2-3.4 2-3.4 4.4z';
-  const mac=(p,id,c1,c2,d,k,v)=>`<div class="mac"><div class="mac-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle class="mac-pista" cx="32" cy="32" r="27"/><circle class="mac-arco" cx="32" cy="32" r="27" pathLength="100" stroke="url(#${id})" stroke-dasharray="${p} 100" transform="rotate(-90 32 32)"/></svg><span class="mac-ico"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="${c1}"><path d="${d}"/></svg></span></div><div class="mac-txt"><span class="k">${k}</span><span class="v">${v}</span></div></div>`;
-  el.hidden=false;
-  el.innerHTML=`<h2><span class="ttl-ico">${ICO_IA}</span>Calculado con IA</h2>
-    <p class="mut">${esc(p.nota)}</p>
-    <div class="ia-head"><b>${esc(p.nombre)}</b><span class="sub-pill">${nf(p.g,0)} g</span></div>
-    <div class="mac-grid">
-      ${mac(k?100:0,'ia-k','#FF453A','#FF9F0A',FUEGO,'Calorías',k+' kcal')}
-      ${mac(pct(p.prot*4),'ia-p','rgb(var(--k44))','rgb(var(--k45))',PESA,'Proteína',nf(p.prot)+' g')}
-      ${mac(pct(p.fat*9),'ia-g','#FFD60A','#2FC0F3',AGUA,'Grasas',nf(p.fat)+' g')}
-      ${mac(pct(p.carb*4),'ia-c','#82D9FF','rgb(var(--k45))',TRIGO,'Carbohidratos',nf(p.carb)+' g')}
-    </div>
-    <div class="fila"><button class="pri" id="ia-agregar" type="button">Agregar al día</button><button class="sec" id="ia-descartar" type="button">Descartar</button></div>`;
-  $('ia-agregar').onclick=()=>{
-    const f=$('c-dia').value||hoy(),q=iaPend;
-    (D.comidas[f]=D.comidas[f]||[]).push({n:q.nombre,g:q.g,kcal:q.kcal,prot:q.prot,carb:q.carb,fat:q.fat,hora:ahora()});
-    $('c-busca').value='';guardar();iaPend=null;fotoComida=null;
-    const img=$('foto-prev');img.style.display='none';img.removeAttribute('src');$('foto-est').textContent='';
-    $('c-foto-cam').value='';$('c-foto-gal').value='';
-    pintarIA();refrescar();msg('msg-comida','Agregado al día.');
-  };
-  $('ia-descartar').onclick=()=>{iaPend=null;pintarIA();};
 }
 /* Escribir la comida: la IA separa los alimentos y calcula kcal, proteínas, carbohidratos, grasas y fibra */
 const ICO_MAC={fuego:'M12 3c.6 3 4.5 5.2 4.5 9.5A4.5 4.5 0 0 1 7.5 12.5c0-2 1-3.3 2-4.3.2 1.6.8 2.6 1.8 3-.6-2.8.2-5.8.7-8.2z',pesa:'M6 8v8M18 8v8M3.5 10v4M20.5 10v4M6 12h12',agua:'M12 3c2.6 0 4.6 3.2 4.6 7.2 0 4.6-2.4 8.8-4.6 8.8S7.4 14.8 7.4 10.2C7.4 6.2 9.4 3 12 3zM14.2 14a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0',trigo:'M12 21V9M12 12c-2.2-.4-3.4-2-3.4-4.4 2.2.2 3.4 2 3.4 4.4zM12 12c2.2-.4 3.4-2 3.4-4.4-2.2.2-3.4 2-3.4 4.4zM12 16.5c-2.2-.4-3.4-2-3.4-4.4 2.2.2 3.4 2 3.4 4.4zM12 16.5c2.2-.4 3.4-2 3.4-4.4-2.2.2-3.4 2-3.4 4.4z'};
@@ -7718,42 +7709,91 @@ async function analizarTexto(){
     const v=(iaPropia&&await iaComida(texto,null))||await sample.json(prompt,{modelTier:'default',cache:false});
     const items=iaItems(v);
     if(!items.length)throw new Error('sin alimentos');
-    iaPend=null;iaTxt={items,nota:String(v.nota||'').slice(0,300)};
-    pintarTxt();msg('msg-escribir','Listo: revisá el cálculo abajo.');
+    iaTxt={items,nota:String(v.nota||'').slice(0,300)};
+    pintarTxt();verResultado();msg('msg-escribir','Listo: revisalo arriba.');
   }catch(e){
     msg('msg-escribir',iaMotivo(e,e&&e.code==='not_granted'?'No diste permiso para la IA.':(e&&e.code==='rate_limited'?'Llegaste al límite por ahora. Esperá un rato.':'No pude separar la comida. Probá describirla con más detalle.')),true);
   }finally{$('e-analizar').disabled=false;}
 }
-function pintarTxt(){
-  const el=$('ia-res');
-  if(!iaTxt){el.hidden=true;el.innerHTML='';return;}
-  const p=iaTxt,T=p.items.reduce((a,x)=>({kcal:a.kcal+x.kcal,prot:a.prot+x.prot,carb:a.carb+x.carb,fat:a.fat+x.fat,fib:a.fib+x.fib}),{kcal:0,prot:0,carb:0,fat:0,fib:0});
-  const k=T.kcal;
-  const pct=x=>k?Math.min(100,Math.round(x/k*100)):0;
-  const anillo=(pc,id,c1,c2,d,etq,val)=>`<div class="mac"><div class="mac-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle class="mac-pista" cx="32" cy="32" r="27"/><circle class="mac-arco" cx="32" cy="32" r="27" pathLength="100" stroke="url(#${id})" stroke-dasharray="${pc} 100" transform="rotate(-90 32 32)"/></svg><span class="mac-ico"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="${c1}"><path d="${d}"/></svg></span></div><div class="mac-txt"><span class="k">${etq}</span><span class="v">${val}</span></div></div>`;
-  el.hidden=false;
-  el.innerHTML=`<h2><span class="ttl-ico">${ICO_IA}</span>${p.lista?'Valores de la lista':'Calculado con IA'}</h2>
-    <p class="mut">${esc(p.nota||'Son estimaciones aproximadas. Si tenés la etiqueta del producto, usala como referencia.')}</p>
-    <div class="mac-grid">
-      ${anillo(100,'tx-k','#FF453A','#FF9F0A',ICO_MAC.fuego,'Calorías',k+' kcal')}
-      ${anillo(pct(T.prot*4),'tx-p','rgb(var(--k44))','rgb(var(--k45))',ICO_MAC.pesa,'Proteínas',nf(T.prot)+' g')}
-      ${anillo(pct(T.fat*9),'tx-g','#FFD60A','#2FC0F3',ICO_MAC.agua,'Grasas',nf(T.fat)+' g')}
-      ${anillo(pct(T.carb*4),'tx-c','#82D9FF','rgb(var(--k45))',ICO_MAC.trigo,'Carbohidratos',nf(T.carb)+' g')}
-    </div>
-    <p class="mut" style="margin:10px 0 0">Fibra total: ${nf(T.fib)} g</p>
-    <ul class="ag-desg">${p.items.map(x=>`<li><b>${esc(x.nombre)}</b>${x.g?` <span class="mut">· ${nf(x.g,0)} g</span>`:''}<small class="mut">${x.kcal} kcal · P ${nf(x.prot)} g · C ${nf(x.carb)} g · G ${nf(x.fat)} g${x.fib?` · F ${nf(x.fib)} g`:''}</small></li>`).join('')}</ul>
-    <div class="fila"><button class="pri" id="tx-agregar" type="button">Agregar al día</button><button class="sec" id="tx-descartar" type="button">Descartar</button></div>`;
-  $('tx-agregar').onclick=()=>{
-    $('c-busca').value='';pintarAyuda();
-    const f=$('c-dia').value||hoy(),lista=D.comidas[f]=D.comidas[f]||[];
-    p.items.forEach(x=>lista.push({n:x.nombre,g:x.g,kcal:x.kcal,prot:x.prot,carb:x.carb,fat:x.fat,fib:x.fib,hora:ahora()}));
-    guardar();iaTxt=null;$('e-texto').value='';pintarTxt();
-    quitarFoto();
-    refrescar();
-    msg('msg-escribir',`Agregados ${p.items.length} ${p.items.length===1?'alimento':'alimentos'} al día.`);
-  };
-  $('tx-descartar').onclick=()=>{iaTxt=null;pintarTxt();};
+/* CORREGIR LO DETECTADO: la persona dice qué es, escrito o hablado, y la IA rehace la lista mirando la misma foto */
+const cmNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const cmClave=L=>L.map(x=>cmNorm(x.nombre)+Math.round(x.g)).sort().join('|');
+function cmTexto(L,dicho){
+  const a=`Lo que hay de verdad, según quien lo comió: "${dicho.replace(/"+/g,"'").slice(0,260)}". Eso vale más que lo que parece en la foto. `;
+  if(!L.length)return a;
+  const b='Lista anterior, que puede estar mal: ',c='. Lo que la persona no nombró queda igual, con los mismos gramos.';let l='';
+  for(const x of L){const s=(l?'; ':'')+x.nombre.replace(/"+/g,'').slice(0,40)+(x.g?` ${Math.round(x.g)} g`:'');if((a+b+l+s+c).length>690)break;l+=s;}
+  return a+b+l+c;
 }
+async function cmRehace(L,foto,dicho){
+  const q=cmTexto(L,dicho);let v=iaPropia?await iaComida(q,foto||null):null;
+  if(!v){
+    let s=null;try{s=await(window.claude&&window.claude.use?window.claude.use('sample'):null);}catch(e){}
+    if(!s)throw iaError('ia','La IA no está disponible ahora. Probá más tarde.');
+    v=await s.json(`Sos un nutricionista que estima valores nutricionales de comidas. ${q} Separá cada alimento. Respondé SOLO con JSON válido con esta forma: {"items":[{"nombre":"nombre corto en español","gramos":número,"kcal":número,"prot":número,"carb":número,"fat":número,"fib":número}],"nota":"explicación breve"}. Los valores son totales de cada ítem. No des consejos médicos.`,{modelTier:'default',cache:false,...(foto?{images:[foto]}:{})});
+  }
+  // Lo que no cambió conserva los números que ya estaban
+  const N=iaItems(v).map(x=>L.find(y=>cmNorm(y.nombre)===cmNorm(x.nombre)&&Math.abs(y.g-x.g)<=Math.max(5,y.g*.1))||x);
+  if(!N.length)throw iaError('ia','No entendí qué alimento es. Decilo con el nombre y, si sabés, la cantidad.');
+  return {L:N,nota:String(v.nota||'').slice(0,300),igual:cmClave(N)===cmClave(L)};
+}
+const cmCaja=(id,val,ph,fin)=>`<div class="vz-c vz-area plt-ar"><textarea id="${id}" class="ag-texto" rows="2" maxlength="260" placeholder="${ph}" aria-label="Contale a la IA qué es">${esc(val||'')}</textarea><button type="button" class="vz-mic" data-voz="${id}" data-vmsg="${id}-m" data-vfin="${fin}" aria-pressed="false" aria-label="Dictar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a2.900 2.900 0 0 1 2.900 2.900v5.300a2.900 2.900 0 0 1-5.800 0V6.100A2.900 2.900 0 0 1 12 3.200zM5.800 11.200a6.200 6.200 0 0 0 12.400 0M12 17.400v3.400M8.800 20.800h6.400"/></svg></button></div><p class="plt-m" id="${id}-m" role="status"></p>`;
+const cmTot=L=>L.reduce((a,x)=>({kcal:a.kcal+x.kcal,prot:a.prot+x.prot,carb:a.carb+x.carb,fat:a.fat+x.fat,fib:a.fib+(x.fib||0)}),{kcal:0,prot:0,carb:0,fat:0,fib:0});
+function cmNumeros(){
+  const p=iaTxt,T=cmTot(p.items),e=[T.prot*4,T.carb*4,T.fat*9],s=e[0]+e[1]+e[2]||1;
+  $('plt-k').textContent=miles(T.kcal);$('plt-ag').textContent=`Agregar al día · ${miles(T.kcal)} kcal`;
+  $('plt-ba').innerHTML=e.map((x,i)=>`<i style="width:${(x/s*100).toFixed(1)}%" class="c${i}"></i>`).join('');
+  $('plt-ma').innerHTML=[['Proteína',T.prot],['Carbos',T.carb],['Grasas',T.fat],['Fibra',T.fib]].map(([n,v],i)=>`<span class="c${i}"><small>${n}</small><b>${nf(v,0)}<u> g</u></b></span>`).join('');
+}
+const cmSub=x=>`P ${nf(x.prot,0)} · C ${nf(x.carb,0)} · G ${nf(x.fat,0)}`;
+function pintarTxt(){
+  const el=$('ia-res');if(vz&&el.contains(vz.inp))vzPara(' ');
+  if(!iaTxt){if(el._u)URL.revokeObjectURL(el._u);el._u=el._f=null;el.hidden=true;el.innerHTML='';return;}
+  const p=iaTxt,n=p.items.length,f=$('c-dia').value||hoy();
+  if(p.foto&&el._f!==p.foto){if(el._u)URL.revokeObjectURL(el._u);el._u=URL.createObjectURL(p.foto);el._f=p.foto;}
+  const u=p.foto?el._u:p.url;$('foto-prev').style.display='none';el.hidden=false;
+  el.innerHTML=`<div class="plt-h">${u?`<img src="${u}" alt="Foto de tu plato">`:''}<div><h2>${n?(u?'En tu plato':p.lista?'Valores de la lista':'Tu comida'):'No reconocí la comida'}</h2><small>${n?`${n} ${n===1?'alimento':'alimentos'} · ${f===hoy()?'hoy':fmt(f)}`:'Contame qué es y la calculo'}</small></div>${n?'<strong><b id="plt-k"></b><u>kcal</u></strong>':''}</div>
+    ${n?`<div class="plt-ba" id="plt-ba" aria-hidden="true"></div><div class="plt-ma" id="plt-ma"></div>
+    <ul class="plt-l">${p.items.map((x,i)=>`<li><div class="plt-a"><b>${esc(x.nombre)}</b><span id="plt-k${i}">${miles(x.kcal)} kcal</span></div><div class="plt-c"><label><input type="number" inputmode="decimal" min="1" max="5000" step="any" value="${x.g?Math.round(x.g):''}" data-cmg="${i}" aria-label="Gramos de ${esc(x.nombre)}"${x.g?'':' disabled'}>g</label><small id="plt-s${i}">${cmSub(x)}</small><button type="button" data-cmn="${i}">No es esto</button><button type="button" class="x" data-cmx="${i}" aria-label="Sacar ${esc(x.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></li>`).join('')}</ul>`:''}
+    <div class="plt-q"><h3>${n?'¿Hay algo mal?':'¿Qué es?'}</h3><p>${n?'Escribilo o tocá el micrófono y contámelo. Lo rehago con la misma foto.':'Escribilo o tocá el micrófono.'}</p>${cmCaja('plt-t',p.dicho,n?'Ej: no es pollo, es cerdo, y el puré es de calabaza':'Ej: guiso de lentejas con arroz, un plato','cm')}
+      <button type="button" class="pr-sec" id="plt-ir">${n?'Corregir':'Calcular'}</button>${p.antes?'<button type="button" class="tr-lk" id="plt-vu">Volver a como estaba</button>':''}</div>
+    ${n?`<button type="button" class="ag-pri" id="plt-ag"></button>`:''}<button type="button" class="tr-lk" id="plt-de">Descartar</button>
+    <p class="plt-no">${esc((p.nota?p.nota+' ':'')+'Son valores aproximados.')}</p>`;
+  if(n)cmNumeros();
+}
+async function cmVa(){
+  const p=iaTxt,i=$('plt-t'),b=$('plt-ir');if(!p||!i||b.disabled)return;const q=i.value.trim(),m=$('plt-t-m');
+  if(q.length<3){m.textContent='Contame qué alimento es.';m.classList.add('err');i.focus();return;}
+  if(vz&&vz.inp===i)vzPara(' ');
+  p.dicho=q;b.disabled=true;b.textContent=p.foto?'Mirando la foto otra vez…':'Calculando…';m.textContent='';m.classList.remove('err');
+  $('ia-res').querySelectorAll('.plt-l button,.plt-l input,#plt-ag,#plt-vu').forEach(x=>x.disabled=true);
+  try{
+    const r=await cmRehace(p.items,p.foto,q);if(iaTxt!==p)return;
+    if(!r.igual){p.antes={items:p.items,nota:p.nota};p.items=r.L;p.nota=r.nota;p.lista=false;p.dicho='';}
+    pintarTxt();$('plt-t-m').textContent=r.igual?'La IA no cambió nada. Probá decirlo de otra forma, por ejemplo: «es cerdo, 150 gramos».':'Listo, lo corregí. Revisalo arriba.';if(!r.igual)verResultado();
+  }catch(e){if(iaTxt!==p)return;pintarTxt();const z=$('plt-t-m');z.textContent=iaMotivo(e,'No se pudo corregir. Probá de nuevo.');z.classList.add('err');}
+}
+$('ia-res').addEventListener('input',e=>{
+  const p=iaTxt,k=e.target.dataset.cmg;if(!p)return;if(e.target.id==='plt-t'){p.dicho=e.target.value;return;}if(k==null)return;
+  const x=p.items[k],g=Number(e.target.value);if(!(g>0)||g>5000)return;
+  const o=x._o||(x._o={g:x.g,kcal:x.kcal,prot:x.prot,carb:x.carb,fat:x.fat,fib:x.fib||0}),r=g/o.g;x.g=g;x.kcal=Math.round(o.kcal*r);['prot','carb','fat','fib'].forEach(c=>x[c]=round1(o[c]*r));
+  $('plt-k'+k).textContent=miles(x.kcal)+' kcal';$('plt-s'+k).textContent=cmSub(x);cmNumeros();
+});
+$('ia-res').addEventListener('change',e=>{const k=e.target.dataset.cmg;if(iaTxt&&k!=null)e.target.value=Math.round(iaTxt.items[k].g);});
+$('ia-res').addEventListener('click',e=>{
+  const b=e.target.closest('button'),p=iaTxt;if(!b||!p)return;const d=b.dataset;
+  if(d.cmn!=null){const i=$('plt-t'),s=`No es ${p.items[d.cmn].nombre.toLowerCase()}, es `;i.value=p.dicho=(i.value.trim()?i.value.trim().replace(/[.,]?$/,'. '):'')+s;i.focus();i.setSelectionRange(i.value.length,i.value.length);i.scrollIntoView({block:'center'});}
+  else if(d.cmx!=null){p.antes={items:p.items,nota:p.nota};p.items=p.items.filter((x,i)=>i!==Number(d.cmx));pintarTxt();}
+  else if(b.id==='plt-ir')cmVa();
+  else if(b.id==='plt-vu'){Object.assign(p,p.antes);p.antes=null;pintarTxt();}
+  else if(b.id==='plt-de'){iaTxt=null;pintarTxt();quitarFoto();msg('msg-comida','');msg('msg-escribir','');}
+  else if(b.id==='plt-ag'){
+    const f=$('c-dia').value||hoy(),lista=D.comidas[f]=D.comidas[f]||[];
+    p.items.forEach(x=>lista.push({n:x.nombre,g:x.g,kcal:x.kcal,prot:x.prot,carb:x.carb,fat:x.fat,fib:x.fib||0,hora:ahora()}));
+    guardar();iaTxt=null;$('e-texto').value='';$('c-busca').value='';pintarAyuda();pintarTxt();quitarFoto();refrescar();
+    const s=`${p.items.length===1?'Agregado':`Agregados ${p.items.length} alimentos`} al día.`;msg('msg-escribir',s);msg('msg-comida',s);
+  }
+});
 let confirmarBorrado=null;
 $('btn-borrar').onclick=async()=>{
   const b=$('btn-borrar');
@@ -9872,7 +9912,8 @@ function auResu(x){
   return {ti:'Foto de tu cuerpo',de:'Se guarda en tu progreso. No sale de tu cuenta.',p:'¿La guardo con fecha de hoy?'};
 }
 function auPinta(){
-  const el=$('ms-au');if(!el)return;const P=deLee(),L=[...auL,...P.filter(p=>!auL.some(x=>x.id===p.id)).map(p=>({...p,st:p.st||'ok',pend:1}))];
+  const el=$('ms-au');if(!el)return;if(vz&&el.contains(vz.inp)){clearTimeout(auPinta.t);auPinta.t=setTimeout(auPinta,500);return;}
+  const ac=document.activeElement,af=ac&&ac.tagName==='TEXTAREA'&&el.contains(ac)?[ac.id,ac.selectionStart]:null;const P=deLee(),L=[...auL,...P.filter(p=>!auL.some(x=>x.id===p.id)).map(p=>({...p,st:p.st||'ok',pend:1}))];
   el.hidden=!L.length;$('ms-in').classList.toggle('con-au',auL.length>0);$('ms-b').classList.toggle('pend',P.length>0||msG.length>0);if(auL.length)$('ms-t').textContent=auL.some(x=>x.st==='mira')?'Un segundo…':auL.every(x=>x.st==='si')?'Listo':'¿Lo agrego?';
   const I=x=>x.mini?`<img src="${x.mini}" alt="">`:`<span class="au-i">${(MS_I[x.t]||MS_I.com)[1]}</span>`,B=(k,x,t,c='pr-sec')=>`<button type="button" class="${c}" data-au="${k}:${x.id}">${t}</button>`;
   el.innerHTML=(auL.length?'':'<h3 class="ms-h3">Para después</h3>')+L.filter(x=>!auL.length||!x.pend).map(x=>{
@@ -9882,7 +9923,18 @@ function auPinta(){
     if(x.st==='si')return `<div class="au ok"><div class="au-h">${I(x)}<div><b>${esc(x.ok)}</b>${x.pq?`<small>${esc(x.pq.t)}</small>`:''}</div></div>${x.pq?`<div class="au-b">${B('rut',x,'Sí, sumar','ag-pri')}${B('norut',x,'No')}</div>`:x.antes?`<div class="au-b una">${B('des',x,'Deshacer')}</div>`:''}</div>`;
     const r=auResu(x),du=(r.du||[]).length;
     return `<div class="au"><div class="au-h">${I(x)}<div><small>${AU_T[x.t]}</small><b>${esc(r.ti)}</b></div>${r.k?`<strong>${r.k}<u>${r.u}</u></strong>`:''}</div>${r.li?`<ul>${r.li.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('')}</ul>`:r.de?`<p>${esc(r.de)}</p>`:''}${r.no?`<p class="au-n">${esc(r.no)}</p>`:''}${du?'<p class="au-n">Hay algún número que no se leyó del todo claro. Fijate antes de agregarlo.</p>':''}
-      <p class="au-p">${r.p}</p><div class="au-b tres">${B('si',x,'Sí','ag-pri')}${B('no',x,'No')}${B(x.pend?'corr':'des-p',x,x.pend?'Ver':'Después')}</div>${x.t!=='fot'&&!x.pend?`<button type="button" class="tr-lk" data-au="corr:${x.id}">Corregir antes de agregar</button>`:''}</div>`;}).join('')+(auL.length&&auL.every(x=>x.st==='si')?'<button type="button" class="tr-lk" data-au="fin:0">Cerrar</button>':'');
+      <p class="au-p">${r.p}</p><div class="au-b tres">${B('si',x,'Sí','ag-pri')}${B('no',x,'No')}${B(x.pend?'corr':'des-p',x,x.pend?'Ver':'Después')}</div>${x.t==='com'&&!x.pend?(x.ab?`<div class="plt-q">${cmCaja('au-t'+x.id,x.dicho,'Ej: no es pollo, es cerdo','au')}<button type="button" class="pr-sec" data-au="arr:${x.id}">Corregir</button><button type="button" class="tr-lk" data-au="corr:${x.id}">Cambiar cantidades o sacar algo</button></div>`:`<button type="button" class="tr-lk" data-au="abre:${x.id}">No es eso, lo corrijo</button>`):x.t!=='fot'&&!x.pend?`<button type="button" class="tr-lk" data-au="corr:${x.id}">Corregir antes de agregar</button>`:''}</div>`;}).join('')+(auL.length&&auL.every(x=>x.st==='si')?'<button type="button" class="tr-lk" data-au="fin:0">Cerrar</button>':'');
+  if(af){const i=$(af[0]);if(i){i.focus({preventScroll:true});i.setSelectionRange(af[1],af[1]);}}
+}
+$('ms-au').addEventListener('input',e=>{const x=auL.find(z=>'au-t'+z.id===e.target.id);if(x)x.dicho=e.target.value;});
+async function auArregla(id){
+  const x=auL.find(z=>'au-t'+z.id===id);if(!x||x.st!=='ok')return;const q=(x.dicho||'').trim(),dice=(t,m)=>{const e=$(id+'-m');if(e){e.textContent=t;e.classList.toggle('err',!!m);}};
+  if(q.length<3){dice('Contame qué alimento es.',true);return;}
+  if(vz&&vz.inp.id===id)vzPara(' ');
+  x.st='mira';x.tx='Corrigiendo…';auPinta();let t='',m=false;
+  try{const r=await cmRehace(x.d.L,x.f,q);if(r.igual){t='La IA no cambió nada. Probá decirlo de otra forma, por ejemplo: «es cerdo, 150 gramos».';m=true;}else{x.d={...x.d,L:r.L,nota:r.nota};x.dicho='';x.ab=0;}}
+  catch(e){t=iaMotivo(e,'No se pudo corregir. Probá de nuevo.');m=true;}
+  if(!auL.includes(x))return;x.st='ok';auPinta();if(t)dice(t,m);
 }
 /* Guarda sin salir de donde estás. Devuelve el texto de confirmación */
 async function auGuarda(x){
@@ -9909,7 +9961,7 @@ async function auDespues(x){
 }
 function auCorrige(x){
   auL=auL.filter(z=>z!==x);dePon(deLee().filter(p=>p.id!==x.id));msCierra();scrollTo(0,0);
-  if(x.t==='com'){navB('comidas').click();iaPend=null;iaTxt={items:x.d.L,nota:x.d.nota||''};pintarTxt();setTimeout(verResultado,120);}
+  if(x.t==='com'){navB('comidas').click();iaTxt={items:x.d.L,nota:x.d.nota||'',foto:x.f||null,url:x.mini||''};pintarTxt();setTimeout(verResultado,120);}
   else if(x.t==='rel'){navB('registro').click();irCM('reloj');rlPend=x.d.v;pintarRevReloj();setTimeout(()=>$('rm-rev').scrollIntoView({block:'start'}),120);}
   else if(x.t==='maq'){irAjuste('mq-card');mqAbre();mqRevisa({id:'m'+Date.now().toString(36),...x.d});}
   else if(x.t==='bal'){if(x.f)msVa('bal',[x.f]);else{navB('registro').click();irCM('balanza');$('an-manual').click();Object.entries(x.d.valores).forEach(([k,v])=>{const i=document.querySelector(`#an-cuerpo [data-an="${k}"],#an-${k}`);if(i)i.value=v;});}}
@@ -9931,6 +9983,7 @@ async function auEmpieza(files){
 document.addEventListener('click',async e=>{
   const b=e.target.closest&&e.target.closest('[data-au]');if(!b||b.disabled)return;const [k,id]=b.dataset.au.split(':'),x=auL.find(z=>z.id===id)||(p=>p&&{...p,st:'ok',pend:1})(deLee().find(p=>p.id===id));
   if(k==='fin'){auL=[];msCierra();return;}if(!x)return;b.disabled=true;
+  if(k==='abre'){x.ab=1;auPinta();const i=$('au-t'+x.id);if(i)i.focus();return;}if(k==='arr'){await auArregla('au-t'+x.id);return;}
   if(k==='si')await auSi(x);else if(k==='des-p')await auDespues(x);else if(k==='corr')auCorrige(x);else if(k==='otra')await auAnaliza(x,x.que);
   else if(k==='no'){luzPolvo(b.closest('.au'));dePon(deLee().filter(p=>p.id!==id));auL=auL.filter(z=>z.id!==id);auPinta();if(!auL.length&&!deLee().length){$('ms-t').textContent='¿Qué querés cargar?';}}
   else if(k==='des'){if(JSON.stringify({...D,fotos:[]})!==x.antes.h){x.ok='Ya hubo otros cambios. Corregilo desde su sección.';x.antes=null;}else{const F=D.fotos;D=JSON.parse(x.antes.a);D.fotos=F;guardar();refrescar();x.st='ok';x.pq=null;}auPinta();}
@@ -9995,7 +10048,7 @@ async function vzEmpieza(btn){
   let loc=false;try{if(SR.available)loc=await SR.available({langs:['es-AR'],processLocally:true})==='available';}catch(e){}
   if(!loc&&!leerLS(VZ_OK,false)){const d=$('vz-dlg');d._b=btn;d.showModal();return;}
   const rec=new SR();rec.lang='es-AR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;if(loc)try{rec.processLocally=true;}catch(e){}
-  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:(btn.dataset.vfin==='as'?asDictado:null)};
+  vz={rec,inp,btn,base:inp.value.trim(),b0:inp.value.trim(),ses:'',vac:0,t:0,fin:btn.dataset.vfin==='1'?vzLee:btn.dataset.vfin==='as'?asDictado:btn.dataset.vfin==='cm'?cmVa:btn.dataset.vfin==='au'?()=>auArregla(inp.id):null};
   btn.classList.add('oye');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Terminar de dictar');inp.closest('.vz-c')?.classList.add('oye');vzMsg(btn,'Escuchando… tocá el micrófono para terminar.');
   const yo=vz;
   rec.onresult=e=>{if(vz!==yo)return;yo.ses=vzUne(e.results);yo.vac=0;vzPon();};
@@ -10932,7 +10985,7 @@ function diDatos(f){
   const T4=L.filter(x=>x.n),ok=T4.filter(x=>x.ok).length,hay=hizo||C.length||R.pasos!=null||s!=null||!!pe,q=k=>L.find(x=>x.k===k),TI=[];
   if(es){if(mc&&C.length&&pr<mc.p*.9)TI.push(`Te faltan ${Math.round(mc.p-pr)} g de proteína.`);if(!C.length)TI.push('Anotá lo que comiste para saber cómo venís.');else if(mk&&kc<mk*.9)TI.push(`Te quedan ${miles(mk-kc)} kcal para tu meta.`);else if(mk&&kc>mk*1.12)TI.push(`Te pasaste ${miles(kc-mk)} kcal de tu meta.`);if(pm&&R.pasos!=null&&R.pasos<pm)TI.push(`Te faltan ${miles(pm-R.pasos)} pasos. Una caminata suave ayuda.`);if(s!=null&&s<SU_MIN-.5)TI.push('Dormiste poco: hoy acostate más temprano.');if(s==null)TI.push('Cargá el sueño de anoche.');}
   let ba=null;if(!es&&R.kcal!=null&&C.length&&coOk(f)===true){const z=kc-R.kcal,o=D.perfil.objetivo||'perder',bi=o==='ganar'?z>=100&&z<=600:o==='mantener'?Math.abs(z)<=250:z<0;ba={z,t:`Comiste ${miles(kc)} y gastaste ${miles(R.kcal)} kcal`,x:z===0?'Quedaste igualado.':`${miles(Math.abs(z))} kcal ${z>0?'de más':'de menos'}. ${bi?'Va con tu objetivo.':o==='ganar'?(z<100?'Para ganar músculo hace falta comer un poco más.':'Es bastante más de lo que hace falta.'):o==='mantener'?'Se aleja de mantener.':'Para bajar grasa tendría que quedar en menos.'}`};}
-  return {f,es,L,T4,ok,hay,TI:TI.slice(0,3),ba,pe,hizo,libre};
+  return {f,es,L,T4,ok,hay,kc,TI:TI.slice(0,3),ba,pe,hizo,libre};
 }
 function diFrase(R){const n=R.T4.length;if(!R.hay)return R.es?'Todavía no hay datos de hoy.':'No hay datos de ese día.';if(R.ok===n)return R.es?'¡Día completo! Cumpliste todo.':'Día completo: cumpliste todo.';const b=R.T4.filter(x=>x.ok).map(x=>({ent:'entrenaste',com:'comiste bien',pas:'caminaste lo tuyo',sue:'dormiste bien'})[x.k]);if(!b.length)return R.es?'El día recién empieza a llenarse.':'Fue un día flojo. Mañana se retoma.';const t=b.length>1?b.slice(0,-1).join(', ')+' y '+b[b.length-1]:b[0];return t.charAt(0).toUpperCase()+t.slice(1)+'.';}
 function diPinta(){
@@ -10952,9 +11005,27 @@ $('di').addEventListener('click',e=>{
   else if(k){const n=sumarDias(diF,Number(k));if(n<=hoy()){diF=n;diPinta();const q=$('di-c').querySelector(`[data-di="${k}"]`);if(q)q.focus({preventScroll:true});}}
   else if(v){$('di').close();navB({ent:'plan',com:'comidas',pas:'registro',sue:'sueno'}[v]).click();if(v==='pas')irCM('reloj');}
 });
-/* En Inicio es una sola línea. Cuando toca cerrar el día, esa tarjeta ocupa su lugar */
-function pintarDiIn(){const el=$('di-in');if(!el)return;const R=diDatos(hoy());el.hidden=!R.hay||!$('ci-inv').hidden;if(el.hidden)return;el.innerHTML=`<span><b>Resumen de hoy</b><small>${R.ok} de ${R.T4.length} · ${diFrase(R)}</small></span><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;}
-$('di-in').onclick=()=>diAbre(hoy());
+/* En Inicio: cerrada muestra un gráfico chico de las cuatro metas; al tocarla se despliega ahí mismo con todo. */
+var diAb=false;
+function diBar(x){return Math.max(0,Math.min(100,x.ok?100:x.p||0)).toFixed(0);}
+function pintarDiIn(){
+  const el=$('di-in');if(!el)return;const R=diDatos(hoy());el.hidden=!R.hay;if(el.hidden)return;
+  const cv={ent:x=>x.ok?'Hecho':x.n?'Falta':'Libre',com:x=>(R.kc?miles(R.kc):'–'),pas:x=>x.p?x.v:'–',sue:x=>x.p?x.v:'–'};
+  let h=`<button type="button" class="dr-b" id="di-b" aria-expanded="${diAb}" aria-controls="di-mas"><span class="dr-t"><span><b>Resumen de hoy</b><small>${R.ok} de ${R.T4.length} · ${diFrase(R)}</small></span><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>${diAb?'':`<span class="dr-g">${R.L.map(x=>`<span><i aria-hidden="true"><i style="height:${diBar(x)}%;background:${x.c}"></i></i><span><small>${x.t}</small><b>${cv[x.k](x)}</b></span></span>`).join('')}</span>`}</button>`;
+  if(diAb){
+    const S=[6,5,4,3,2,1,0].map(n=>diDatos(sumarDias(hoy(),-n)));
+    h+=`<div id="di-mas"><div class="dr-l">${R.L.map(x=>`<button type="button" data-dv="${x.k}"><span class="dr-a"><small><i style="background:${x.c}"></i>${x.t}</small>${x.ok?'<em>Cumplido</em>':''}</span><b>${esc(x.v)}</b>${x.k==='ent'?'':`<span class="dr-p" aria-hidden="true"><i style="width:${diBar(x)}%;background:${x.c}"></i></span>`}${x.d?`<span class="dr-d">${esc(x.d)}</span>`:''}</button>`).join('')}</div>
+    ${R.pe?`<p class="dr-n"><b>Peso de hoy:</b> ${nf(R.pe.peso,1)} kg</p>`:''}${R.TI.length?`<div class="dr-n"><b>Lo que queda de hoy</b><ul>${R.TI.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+    <div class="dr-s"><b>Últimos 7 días</b><small>Cada color es una meta cumplida</small><div>${S.map(d=>`<button type="button" data-dd="${d.f}" aria-label="${neoFecha(d.f)}: ${d.ok} de ${d.T4.length}"><span aria-hidden="true">${d.L.slice().reverse().map(x=>`<i style="${x.ok?'background:'+x.c:''}"></i>`).join('')}</span><small>${'DLMXJVS'[new Date(d.f+'T12:00:00').getDay()]}</small></button>`).join('')}</div></div></div>`;
+  }
+  el.innerHTML=h;
+}
+$('di-in').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='di-b'){diAb=!diAb;pintarDiIn();const q=$('di-b');if(q)q.focus({preventScroll:true});return;}
+  if(b.dataset.dd){diAbre(b.dataset.dd);return;}
+  const v=b.dataset.dv;if(v){navB({ent:'plan',com:'comidas',pas:'registro',sue:'sueno'}[v]).click();if(v==='pas')irCM('reloj');}
+});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

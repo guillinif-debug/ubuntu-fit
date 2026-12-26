@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Abre al instante con la última guardada y busca la nueva por detrás.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='26/12 · 18:30';
+const VER='26/12 · 18:48';
 const CACHE='ubuntu-fit-v3';
 const BASE=['manifest.json','letra/sora.woff2','icon.svg','img/neo-chico3.webp','img/neo-chico3-todos.webp','img/neo-cuerpo-todos.webp','img/neo-descanso-todos.webp','img/neo-cuerpo.webp','img/neo-bol.webp','img/neo-descanso.webp','img/icono-192.png','img/icono-512.png'];
 const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';

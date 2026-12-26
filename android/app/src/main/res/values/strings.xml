@@ -1,4 +1,4 @@
 <resources>
   <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://guillinif-debug.github.io\"}}]</string>
-  <color name="fondo">#0b1030</color>
+  <color name="fondo">#100A20</color>
 </resources>

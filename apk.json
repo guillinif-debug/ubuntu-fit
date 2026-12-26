@@ -1,10 +1,10 @@
 {
- "v": 6,
- "nombre": "1.2",
- "fecha": "2026-12-22",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-6/ubuntu-fit.apk",
+ "v": 7,
+ "nombre": "1.3",
+ "fecha": "2026-12-26",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-7/ubuntu-fit.apk",
  "notas": [
-  "Abre sin el destello blanco",
-  "Te avisa cuando hay una app nueva para instalar"
+  "Se conecta con Samsung Health y trae solos los pasos, el sueño, los ejercicios, el pulso y el peso",
+  "Necesita Android 14 o más nuevo. Vos elegís qué datos compartir"
  ]
 }

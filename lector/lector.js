@@ -159,8 +159,8 @@ window.UFLector={
       },
       /* Número destacado, el más grande de la parte de arriba */
       async grande(){
-        const {L,S}=hojas[0],c=S.filter(s=>s.y1<Math.min(L.H*.4,1000)&&s.y1-s.y0>58&&/\d/.test(s.t)).sort((a,b)=>(b.y1-b.y0)-(a.y1-a.y0))[0];if(!c)return null;
-        return numero(w,L,cajaNumero(L,c.x0-14,c.y0-14,Math.min(c.x1-c.x0+40,L.W*.55),c.y1-c.y0+28,'abajo',[c.x0,-1e6]));
+        const {L,S}=hojas[0],c=S.filter(s=>s.y1<L.H*.82&&s.y1-s.y0>58&&/\d/.test(s.t)).sort((a,b)=>(b.y1-b.y0)-(a.y1-a.y0))[0];if(!c)return null;
+        const r=await numero(w,L,cajaNumero(L,c.x0-14,c.y0-14,Math.min(c.x1-c.x0+40,L.W*.55),c.y1-c.y0+28,'abajo',[c.x0,-1e6]));return r&&{...r,y:c.y0};
       },
       /* Curva del pulso: se sigue la línea roja, columna por columna, entre las dos líneas de escala */
       curva(){
@@ -175,6 +175,42 @@ window.UFLector={
         const a=C.findIndex(y=>y>=0);let b=C.length-1;while(b>a&&C[b]<0)b--;if(a<0||b-a<W*.4)return null;
         const V=y=>bot.v+(yb-y-1)/(yb-ya)*(top.v-bot.v),n=90,o=[];for(let i=0;i<n;i++){const u=a+Math.floor(i*(b-a+1)/n),z=Math.max(u+1,a+Math.floor((i+1)*(b-a+1)/n)),q=C.slice(u,z).filter(y=>y>=0);if(!q.length){if(!o.length)return null;o.push(o[o.length-1]);continue;}const m=o.length?o[o.length-1]:null,hi=V(Math.min(...q)),lo=V(Math.max(...q));o.push(Math.round(m==null||Math.abs(hi-m)>=Math.abs(lo-m)?hi:lo));}
         return o;
+      },
+      /* Recorrido dibujado en el mapa: se guarda solo la forma de la línea, sin calles ni lugares.
+         o.tope: hasta qué altura buscar. Devuelve trazos entre 0 y 1000, salida y llegada */
+      ruta(o={}){
+        const {L}=hojas[0],W=640,k=W/L.W,H=Math.round(Math.min(L.H,o.tope||L.H)*k);if(H<160)return null;
+        const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(L.im,0,0,L.im.naturalWidth,H/k/L.k,0,0,W,H);
+        const p=g.getImageData(0,0,W,H).data,N=W*H,M=new Uint8Array(N),O=new Uint8Array(N);
+        for(let i=0;i<N;i++){const r=p[i*4],v=p[i*4+1],b=p[i*4+2];if(v>105&&v-r>55&&v-b>32)M[i]=1;else if(r>200&&v>70&&v<150&&b<90)O[i]=1;}
+        // Grupos conectados
+        const gru=(A,sep)=>{const id=new Int32Array(N),G=[];for(let s=0;s<N;s++)if(A[s]&&!id[s]){const q=[s];id[s]=G.length+1;let x0=W,x1=0,y0=H,y1=0;for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=(i/W)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(let dy=-sep;dy<=sep;dy++)for(let dx=-sep;dx<=sep;dx++){const a=x+dx,b=y+dy;if(a<0||b<0||a>=W||b>=H)continue;const j=b*W+a;if(A[j]&&!id[j]){id[j]=G.length+1;q.push(j);}}}G.push({q,x0,x1,y0,y1});}return G.sort((a,b)=>b.q.length-a.q.length);};
+        // Marcador: un disco blanco encerrado por el color. La punta queda debajo del centro
+        const B=new Uint8Array(N);for(let i=0;i<N;i++)if(p[i*4]>200&&p[i*4+1]>200&&p[i*4+2]>195)B[i]=1;
+        const dis=gru(B,1).filter(z=>{const w=z.x1-z.x0+1,h=z.y1-z.y0+1;return w>14&&w<60&&h>14&&h<60&&Math.abs(w-h)<w*.3;}).map(z=>({x:(z.x0+z.x1)/2,y:(z.y0+z.y1)/2,r:(z.x1-z.x0+1)/2}));
+        let ini=null,fin=null;const alr=(A,d)=>{let n=0;for(let a=0;a<24;a++){const x=Math.round(d.x+Math.cos(a/12*Math.PI)*d.r*1.13),y=Math.round(d.y+Math.sin(a/12*Math.PI)*d.r*1.13);if(x>=0&&y>=0&&x<W&&y<H&&A[y*W+x])n++;}return n;};
+        dis.forEach(d=>{const t={x:d.x,y:d.y+d.r*1.75};if(!ini&&alr(M,d)>14)ini={...t,d};else if(!fin&&alr(O,d)>14)fin={...t,d};});
+        if(ini){const d=ini.d;for(let y=Math.max(0,d.y-d.r*1.6|0);y<Math.min(H,d.y+d.r*1.7);y++)for(let x=Math.max(0,d.x-d.r*1.6|0);x<Math.min(W,d.x+d.r*1.6);x++){const an=y<=d.y?d.r*1.45:d.r*1.45*(1-(y-d.y)/(d.r*2.1));if(Math.hypot(x-d.x,y-d.y)<d.r*1.42||y>d.y&&Math.abs(x-d.x)<an)M[y*W+x|0]=0;}}
+        const G=gru(M,5).filter(z=>z.q.length>120);if(!G.length)return null;
+        const cerca=(z,t)=>!t?1e9:z.q.reduce((m,i)=>Math.min(m,Math.hypot(i%W-t.x,((i/W)|0)-t.y)),1e9),R=G.filter(z=>z.q.length>G[0].q.length*.12&&(z===G[0]||cerca(z,ini)<16||cerca(z,fin)<16));
+        if(Math.max(R[0].x1-R[0].x0,R[0].y1-R[0].y0)<40||R[0].q.length>N*.12)return null;
+        // Línea de un punto de ancho (Zhang-Suen), con los huecos chicos cerrados antes
+        let A=new Uint8Array(N);R.forEach(z=>z.q.forEach(i=>{A[i]=1;}));const pasa=(A,v)=>{const Z=new Uint8Array(N);for(let y=3;y<H-3;y++)for(let x=3;x<W-3;x++){let s=v?1:0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(dx*dx+dy*dy<10){const q=A[(y+dy)*W+x+dx];if(v?!q:q){s=v?0:1;dy=9;break;}}Z[y*W+x]=s;}return Z;};A=pasa(pasa(A,0),1);
+        const V=[-W,-W+1,1,W+1,W,W-1,-1,-W-1];let cam=true,vu=0;const lista=[];for(let i=0;i<N;i++)if(A[i])lista.push(i);
+        while(cam&&vu++<60){cam=false;for(const f of [0,1]){const q=[];for(const i of lista){if(!A[i])continue;const n=V.map(d=>A[i+d]||0),s=n.reduce((a,b)=>a+b,0);if(s<2||s>6)continue;let t=0;for(let k=0;k<8;k++)if(!n[k]&&n[(k+1)%8])t++;if(t!==1)continue;if(f?n[0]*n[2]*n[6]||n[0]*n[4]*n[6]:n[0]*n[2]*n[4]||n[2]*n[4]*n[6])continue;q.push(i);}q.forEach(i=>{A[i]=0;});if(q.length)cam=true;}}
+        const ve=i=>V.map(d=>i+d).filter(j=>A[j]),P=lista.filter(i=>A[i]);if(P.length<30)return null;
+        // Del extremo más cercano a la salida, se recorre la línea; en una vuelta cerrada, hasta volver
+        const XY=i=>[i%W,(i/W)|0],usa=new Set(),T=[];const des=ini||fin,di=i=>{const [x,y]=XY(i);return des?Math.hypot(x-des.x,y-des.y):0;};
+        let ex=P.filter(i=>ve(i).length===1);const sig=()=>{const L=(ex.filter(i=>!usa.has(i)).length?ex:P).filter(i=>!usa.has(i));return L.length?L.reduce((a,b)=>di(b)<di(a)?b:a):null;};
+        for(let s=sig();s!=null&&T.length<12;s=sig()){const q=[s];usa.add(s);let a=s,dx=0,dy=0;for(;;){const L=ve(a).filter(j=>!usa.has(j));if(!L.length)break;const [x,y]=XY(a),b=L.reduce((m,j)=>{const [u,v]=XY(j),w=(u-x)*dx+(v-y)*dy;return w>m.w?{j,w}:m;},{j:L[0],w:-1e9}).j,[u,v]=XY(b);dx=dx*.8+(u-x);dy=dy*.8+(v-y);usa.add(b);L.forEach(j=>{if(j!==b&&ve(j).length<3)usa.add(j);});q.push(b);a=b;}if(q.length>14)T.push(q.map(XY));ex=ex.filter(i=>!usa.has(i));}
+        if(!T.length)return null;
+        const rdp=(L,e)=>{if(L.length<3)return L;const [a,b]=[L[0],L[L.length-1]],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let m=0,k=0;for(let i=1;i<L.length-1;i++){const d=l<2?Math.hypot(L[i][0]-a[0],L[i][1]-a[1]):Math.abs((b[0]-a[0])*(a[1]-L[i][1])-(a[0]-L[i][0])*(b[1]-a[1]))/l;if(d>m){m=d;k=i;}}return m>e?[...rdp(L.slice(0,k+1),e).slice(0,-1),...rdp(L.slice(k),e)]:[a,b];};
+        // Los nombres de las calles tapan la línea: se unen los trazos que siguen uno al otro
+        if(ini&&T.length){const f=T[0],D=(q,t)=>Math.hypot(q[0]-t.x,q[1]-t.y);if(D(f[f.length-1],ini)<D(f[0],ini))f.reverse();}
+        for(let q=true;q&&T.length>1;){q=false;const a=T[0],u=a[a.length-1];let b=null;T.slice(1).forEach((t,i)=>{[[t[0],0],[t[t.length-1],1]].forEach(([e,r])=>{const d=Math.hypot(e[0]-u[0],e[1]-u[1]);if(d<W*.17&&(!b||d<b.d))b={d,i:i+1,r};});});if(b){const t=T.splice(b.i,1)[0];T[0]=a.concat(b.r?t.reverse():t);q=true;}}
+        if(ini)T[0].unshift([ini.x,ini.y]);if(fin&&T.length){const u=T.map(t=>Math.hypot(t[t.length-1][0]-fin.x,t[t.length-1][1]-fin.y)),k=u.indexOf(Math.min(...u));if(u[k]<40)T[k].push([fin.x,fin.y]);}
+        const S=T.map(t=>rdp(t,1.6)),F=S.flat(),x0=Math.min(...F.map(q=>q[0])),x1=Math.max(...F.map(q=>q[0])),y0=Math.min(...F.map(q=>q[1])),y1=Math.max(...F.map(q=>q[1])),e=1000/Math.max(x1-x0,y1-y0,1),n=q=>[Math.round((q[0]-x0)*e),Math.round((q[1]-y0)*e)];
+        return {t:S.map(t=>t.map(n)),w:Math.round((x1-x0)*e),h:Math.round((y1-y0)*e),i:ini?n([ini.x,ini.y]):null,f:fin?n([fin.x,fin.y]):null};
       },
       /* Los títulos muy grandes se leen mejor achicados */
       async titulos(){

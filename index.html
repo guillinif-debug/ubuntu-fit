@@ -1998,8 +1998,7 @@ html body::before,html body::after{display:none!important}*{-webkit-tap-highligh
 #fondo{position:fixed;inset:-14%;z-index:-1;pointer-events:none;contain:strict}
 #fondo i{position:absolute;inset:0;opacity:0;transition:opacity .5s linear;will-change:opacity;background:radial-gradient(48% 36% at 14% 8%,rgb(var(--a)/.6),transparent 74%),radial-gradient(44% 34% at 96% 34%,rgb(var(--b)/.48),transparent 74%),radial-gradient(52% 34% at 72% 94%,rgb(var(--c)/.34),transparent 74%),radial-gradient(36% 26% at 4% 66%,rgb(var(--b)/.32),transparent 74%)}#fondo i.on{opacity:1}[data-tema=claro] #fondo{opacity:.34}
 #fondo .f-inicio{--a:47 107 255;--b:122 69 242;--c:20 184 230}#fondo .f-plan{--a:47 107 255;--b:20 184 230;--c:91 63 240}#fondo .f-comidas{--a:31 169 138;--b:47 107 255;--c:224 138 58}#fondo .f-progreso{--a:122 69 242;--b:47 107 255;--c:210 73 155}
-::view-transition{pointer-events:none}::view-transition-group(root){animation:none}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:linear}::view-transition-old(root){animation-duration:.13s}
+main{overflow-x:clip}.vista.on,.vista.sale{will-change:transform}html body .barra{-webkit-backdrop-filter:blur(14px) saturate(1.500)!important;backdrop-filter:blur(14px) saturate(1.500)!important}#frase,.pf-frase{overflow-anchor:none}.vista.sale{display:block!important;position:fixed;z-index:1;pointer-events:none;margin:0}html body nav.pa-nav{position:fixed;margin:0;pointer-events:none;z-index:4}html .barra .lente{transition:transform .46s linear(0,0.03828,0.1293,0.2456,0.369,0.488,0.5959,0.6895,0.7679,0.8315,0.8818,0.9205,0.9494,0.9704,0.9852,0.9951,1.001,1.005,1.007,1.008,1.008,1.006,1.004,1.002,1),width .4s ease}
 #v-perfil *,#v-comidas *,#v-comidas *::before,#v-comidas *::after{animation-iteration-count:2!important}
 #ac-ya{width:100%;margin-top:4px}
 @media(prefers-reduced-motion:reduce){#fondo i{transition:none}}
@@ -4962,7 +4961,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='26/12 · 13:38';
+const APP_VER='26/12 · 14:05';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -5001,7 +5000,7 @@ async function acAuto(){
 }
 function acIr(){$('apk-aviso').hidden=true;navB('datos').click();setTimeout(()=>$('ac-card').scrollIntoView({behavior:'smooth',block:'center'}),80);}
 /* NOVEDADES: qué cambió en cada versión. La primera sin número es la que se publica ahora */
-const NOVE=[{"t":"Más fluida y versión bien leída","l":["Al cambiar de sección ya no queda la pantalla vacía ni salta: una se funde con la otra.","Saqué la luz que seguía al dedo.","Después de instalar la app, tocás «Ya la instalé» y se abre la nueva."]},{"v":"26/12 · 13:12","t":"Actualizar sin salir de la app","l":["La app nueva se descarga sin mandarte al navegador.","Desde la app 9, tocás Actualizar, ves el avance y se abre la pantalla de instalar."]},{"v":"26/12 · 13:02","t":"Diseño nuevo y agregar en un toque","l":["Toda la app es de vidrio y luz: el brillo sigue tu dedo y cada sección tiene su color.","Con el botón +, sacás una foto y la app reconoce si es comida, máquina, reloj o balanza. Solo te pregunta: sí, no o después.","Lo que dejás para después queda en el botón +, con un puntito.","Si en la foto aparece una persona, no se manda a la IA sin preguntarte.","La conexión con Samsung Health se ofrece en Inicio y dice qué datos llegan y cuáles faltan.","Ícono nuevo. Para verlo en el celular hay que instalar la app 8."]},{"v":"26/12 · 12:07","t":"Samsung Health, caminatas con recorrido y privacidad","l":["La app de Android se conecta con Samsung Health y trae solos los datos del reloj. Está en Registro › Reloj.","También lee capturas de Samsung Health: ejercicio, sueño, actividad diaria y composición corporal.","Caminata, correr y bici tienen su informe con los kilómetros, el ritmo y la forma del recorrido.","Una caminata ya no cuenta como día de gimnasio.","Nueva página que explica qué datos se guardan y quién los ve."]},{"v":"26/12 · 11:14","t":"Informe de cada ejercicio","l":["En Registro › Reloj, tocá un ejercicio y se abre su informe: calorías, duración, pulso con su curva, zonas, carga y recuperación.","En los de fuerza también ves las series y los kilos que hiciste ese día.","Corregido: en algunas capturas se guardaban las calorías activas como si fueran el total. Subí la captura de nuevo y se arregla sola, sin duplicarse."]},{"v":"26/12 · 10:55","t":"Peso propio y novedades de cada versión","l":["En dominadas, flexiones, fondos y otros podés elegir Peso propio, Sumo peso o Con ayuda. La app calcula los kilos con tu último peso.","Las dominadas que ya habías anotado con tu peso se reconocen solas.","Al actualizarse, la app te muestra qué versión tenés y qué cambió. Está siempre en Registro › Datos › Actualizaciones."]},{"v":"26/12 · 10:35","t":"Abdominales repartidos en la semana","l":["Abdominales en polea el día de Espalda y bíceps, y elevación de piernas el día de Hombros.","Pasás de 3 a 9 series de abdomen por semana en el plan de 6 días."]},{"v":"26/12 · 10:25","t":"Hacer otro ejercicio parecido","l":["Con el entreno empezado, cada ejercicio tiene un botón para cambiarlo por otro que trabaja lo mismo.","Podés filtrar por otro equipo o por más fáciles, y ver cómo se hace antes de elegir."]},{"v":"25/12 · 23:35","t":"Total del mes más claro y menos tarjetas","l":["En Progreso › Actividad ves cuánto sumaste en el mes, con cuántos días y el detalle día por día.","Lo que se usa menos quedó junto y plegado al final de cada sección."]},{"v":"25/12 · 13:02","t":"Cerrá tu día","l":["A la noche la app te pregunta si anotaste todo lo que comiste.","La plancha se cuenta en segundos."]},{"v":"25/12 · 12:18","t":"Calendario del gimnasio","l":["Días entrenados, días que no fuiste y feriados de Argentina.","El aviso para subir tus datos llega a las 23:30."]}];NOVE.forEach(x=>{if(!x.v)x.v=APP_VER;});
+const NOVE=[{"t":"Nuevo movimiento entre secciones","l":["La página sale hacia un costado y la nueva entra atrás, con rebote suave. Ya no se enciman ni hay destello.","La cápsula de abajo se estira al moverse, como una gota.","La frase de Inicio ya no cambia sola: movía toda la pantalla."]},{"v":"26/12 · 13:38","t":"Más fluida y versión bien leída","l":["Al cambiar de sección ya no queda la pantalla vacía ni salta: una se funde con la otra.","Saqué la luz que seguía al dedo.","Después de instalar la app, tocás «Ya la instalé» y se abre la nueva."]},{"v":"26/12 · 13:12","t":"Actualizar sin salir de la app","l":["La app nueva se descarga sin mandarte al navegador.","Desde la app 9, tocás Actualizar, ves el avance y se abre la pantalla de instalar."]},{"v":"26/12 · 13:02","t":"Diseño nuevo y agregar en un toque","l":["Toda la app es de vidrio y luz: el brillo sigue tu dedo y cada sección tiene su color.","Con el botón +, sacás una foto y la app reconoce si es comida, máquina, reloj o balanza. Solo te pregunta: sí, no o después.","Lo que dejás para después queda en el botón +, con un puntito.","Si en la foto aparece una persona, no se manda a la IA sin preguntarte.","La conexión con Samsung Health se ofrece en Inicio y dice qué datos llegan y cuáles faltan.","Ícono nuevo. Para verlo en el celular hay que instalar la app 8."]},{"v":"26/12 · 12:07","t":"Samsung Health, caminatas con recorrido y privacidad","l":["La app de Android se conecta con Samsung Health y trae solos los datos del reloj. Está en Registro › Reloj.","También lee capturas de Samsung Health: ejercicio, sueño, actividad diaria y composición corporal.","Caminata, correr y bici tienen su informe con los kilómetros, el ritmo y la forma del recorrido.","Una caminata ya no cuenta como día de gimnasio.","Nueva página que explica qué datos se guardan y quién los ve."]},{"v":"26/12 · 11:14","t":"Informe de cada ejercicio","l":["En Registro › Reloj, tocá un ejercicio y se abre su informe: calorías, duración, pulso con su curva, zonas, carga y recuperación.","En los de fuerza también ves las series y los kilos que hiciste ese día.","Corregido: en algunas capturas se guardaban las calorías activas como si fueran el total. Subí la captura de nuevo y se arregla sola, sin duplicarse."]},{"v":"26/12 · 10:55","t":"Peso propio y novedades de cada versión","l":["En dominadas, flexiones, fondos y otros podés elegir Peso propio, Sumo peso o Con ayuda. La app calcula los kilos con tu último peso.","Las dominadas que ya habías anotado con tu peso se reconocen solas.","Al actualizarse, la app te muestra qué versión tenés y qué cambió. Está siempre en Registro › Datos › Actualizaciones."]},{"v":"26/12 · 10:35","t":"Abdominales repartidos en la semana","l":["Abdominales en polea el día de Espalda y bíceps, y elevación de piernas el día de Hombros.","Pasás de 3 a 9 series de abdomen por semana en el plan de 6 días."]},{"v":"26/12 · 10:25","t":"Hacer otro ejercicio parecido","l":["Con el entreno empezado, cada ejercicio tiene un botón para cambiarlo por otro que trabaja lo mismo.","Podés filtrar por otro equipo o por más fáciles, y ver cómo se hace antes de elegir."]},{"v":"25/12 · 23:35","t":"Total del mes más claro y menos tarjetas","l":["En Progreso › Actividad ves cuánto sumaste en el mes, con cuántos días y el detalle día por día.","Lo que se usa menos quedó junto y plegado al final de cada sección."]},{"v":"25/12 · 13:02","t":"Cerrá tu día","l":["A la noche la app te pregunta si anotaste todo lo que comiste.","La plancha se cuenta en segundos."]},{"v":"25/12 · 12:18","t":"Calendario del gimnasio","l":["Días entrenados, días que no fuiste y feriados de Argentina.","El aviso para subir tus datos llega a las 23:30."]}];NOVE.forEach(x=>{if(!x.v)x.v=APP_VER;});
 const NO_K='uf-novedades';let noAnt=false;
 function noHtml(L,cab){return L.map((x,i)=>`<section class="no-v">${cab||i?`<small>Versión ${esc(x.v)}</small>`:''}<h3>${esc(x.t)}</h3><ul>${x.l.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`).join('');}
 function noPinta(n){
@@ -7964,7 +7963,7 @@ restPintar();
 let pfEstado=null;
 const PF_FRASE={perder:'Menos grasa, más energía ⚡',ganar:'Fuerza que se construye día a día 💪',recomp:'Cuerpo nuevo sin dejar de disfrutarlo ✨',mantener:'Constancia que se nota 🌊'};
 const FRASES_MOT=['Cada entrenamiento te acerca a tu mejor versión 💪','Constancia hoy, resultados mañana ✨','Tu cuerpo responde a lo que le das 🌱','Un paso más es un paso a favor 🚶','Soy porque somos: entrenar también es comunidad 🤝','Lo que medís, lo podés mejorar 📈','No hace falta ser perfecto, hace falta volver 🔁','Hacé hoy tu mejor versión de hoy 🔥'];
-let frIdx=0;
+let frIdx=new Date().getDate();
 function mostrarFrase(rotar){
   const el=$('pf-frase');if(!el)return;
   const sinDatos=!D.perfil.nombre&&!D.perfil.peso&&!D.perfil.edad;
@@ -7975,7 +7974,7 @@ function mostrarFrase(rotar){
   el.classList.add('salir');
   setTimeout(()=>{el.textContent=txt;el.classList.remove('salir');},300);
 }
-setInterval(()=>mostrarFrase(true),6500);
+
 function pintarPerfilHero(){
   const p=D.perfil;
   const completo=[p.nombre,p.apellido].filter(Boolean).join(' ').trim();
@@ -10415,6 +10414,7 @@ $('as-texto').addEventListener('blur',()=>setTimeout(asAjustarTeclado,300));
 function cargarTodo(){cargarPerfil();syncPlan();refrescar();}
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  if(window.paListo)paSale(b.dataset.v);
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.vista').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   try{localStorage.setItem('gym-vista-v1',b.dataset.v);}catch(e){}
@@ -10476,7 +10476,7 @@ function sincBarra(v){
 NAV.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>sincBarra(b.dataset.v)));
 document.querySelectorAll('#barra button:not(#ms-b)').forEach(b=>b.onclick=()=>{
   if(b.classList.contains('on')&&GRUPOS[b.dataset.g].length<2){scrollTo({top:0,behavior:'smooth'});return;}
-  const g=b.dataset.g,v=b.classList.contains('on')?GRUPOS[g][0]:(ultGrupo[g]||GRUPOS[g][0]);pasa(()=>navB(v).click());
+  const g=b.dataset.g,v=b.classList.contains('on')?GRUPOS[g][0]:(ultGrupo[g]||GRUPOS[g][0]);navB(v).click();
 });
 sincBarra('perfil');
 $('neo-aj').onclick=irDatos;
@@ -10678,15 +10678,31 @@ const luzPolvo=el=>luzPart(el,'no'),luzChispas=el=>luzPart(el,'si');
 const FONDO=document.createElement('div');FONDO.id='fondo';FONDO.setAttribute('aria-hidden','true');FONDO.innerHTML=['inicio','plan','comidas','progreso'].map(k=>`<i class="f-${k}"></i>`).join('');document.body.prepend(FONDO);
 function luzSec(v){const g=Object.keys(GRUPOS).find(k=>GRUPOS[k].includes(v)),k=v==='plan'?'plan':g==='comidas'||g==='progreso'?g:'inicio';[...FONDO.children].forEach(e=>e.classList.toggle('on',e.className.includes('f-'+k)));document.body.dataset.vs=v;}
 NAV.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)luzSec(b.dataset.v);});luzSec('perfil');
-/* Al tocar una sección, la de antes se funde con la nueva. Lo que cambia la app sola sigue siendo directo */
-const vistaOn=()=>[...document.querySelectorAll('.vista')].findIndex(v=>v.classList.contains('on'));
-function pasa(fn){
-  if(LZ_Q.matches||document.hidden)return fn();const a=vistaOn();
-  const va=()=>{fn();const n=vistaOn();if(n<0||n===a)return;const el=document.querySelectorAll('.vista')[n];el.animate([{transform:'translate3d(0,10px,0)',...(VT?{}:{opacity:.35})},{transform:'none',opacity:1}],{duration:VT?260:220,easing:'cubic-bezier(.2,.8,.2,1)'});};
-  if(!VT)return va();const t=document.startViewTransition(va);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}));
+/* Cambio de sección: la página sale entera hacia un costado y la nueva entra pegada atrás, con resorte y profundidad. Nunca se enciman */
+const PA_O=['perfil','plan','comidas','progreso','objetivo','sueno','registro','datos'],PA_E=window.CSS&&CSS.supports('animation-timing-function','linear(0,1)')?'linear(0,0.03828,0.1293,0.2456,0.369,0.488,0.5959,0.6895,0.7679,0.8315,0.8818,0.9205,0.9494,0.9704,0.9852,0.9951,1.001,1.005,1.007,1.008,1.008,1.006,1.004,1.002,1)':'cubic-bezier(.2,.9,.25,1)',PA_T={duration:460,easing:PA_E};
+let paFin=null;
+function paSale(v){
+  if(paFin)paFin();const a=document.querySelector('.vista.on'),n=$('v-'+v);
+  if(!a||!n||a===n||LZ_Q.matches||document.hidden||T||document.documentElement.classList.contains('uf-ar')||document.querySelector('dialog[open]'))return;
+  const r=a.getBoundingClientRect(),y=scrollY,W=innerWidth,H=innerHeight,s=PA_O.indexOf(v)>PA_O.indexOf(a.id.slice(2))?1:-1,A=[];let c=null;
+  if(!NAV.hidden&&!GRUPOS[Object.keys(GRUPOS).find(k=>GRUPOS[k].includes(v))].includes(a.id.slice(2))){const q=NAV.getBoundingClientRect();c=NAV.cloneNode(true);c.inert=true;c.className+=' pa-nav';Object.assign(c.style,{left:q.left+'px',top:q.top+'px',width:q.width+'px'});}
+  const nav0=!NAV.hidden;Object.assign(a.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});a.classList.add('sale');a.inert=true;if(c)document.body.append(c);
+  paFin=()=>{paFin=null;A.forEach(x=>x.cancel());a.classList.remove('sale');a.inert=false;a.style.left=a.style.top=a.style.width='';if(c)c.remove();};
+  /* La nueva se dibuja primero, invisible y en su lugar; recién ahí empieza el movimiento, así no arranca trabado */
+  const hr=document.querySelector('header.hero'),oc=[n];n.style.opacity='.01';if(y>30)oc.push(hr);oc.push(NAV);const ve=()=>oc.forEach(e=>{e.style.opacity='';});
+  const f0=paFin;paFin=()=>{ve();f0();};const fin=paFin;
+  queueMicrotask(()=>{if(paFin!==fin)return;if(c||!nav0){if(y>30)hr.style.opacity='0';NAV.style.opacity='0';}else if(y>30)hr.style.opacity='0';});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(paFin!==fin)return;ve();const m=(e,k,o)=>{const x=e.animate(k,PA_T);A.push(x);return x;},eje=e=>{e.style.transformOrigin=`50% ${Math.round(H*.45-e.getBoundingClientRect().top)}px`;};
+    eje(a);eje(n);const fuera=x=>`translate3d(${x*W}px,0,0) scale(.93)`,z=m(n,[{transform:fuera(s)},{transform:'none'}]);m(a,[{transform:'none'},{transform:fuera(-s)}]);
+    if(c)m(c,[{transform:'none'},{transform:`translate3d(${-s*W}px,0,0)`}]);if(!NAV.hidden&&!(nav0&&!c))m(NAV,y>30?[{opacity:0},{opacity:0,offset:.8},{opacity:1}]:[{opacity:0,transform:`translate3d(${s*14}px,0,0)`},{opacity:1,transform:'none'}]);
+    if(y>30)m(hr,[{opacity:0},{opacity:0,offset:.8},{opacity:1}]);
+    z.onfinish=()=>{if(paFin===fin)fin();n.style.transformOrigin='';};
+  }));
 }
-const VT=typeof document.startViewTransition==='function';
-NAV.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||!e.isTrusted||b.classList.contains('on'))return;e.stopPropagation();e.preventDefault();pasa(()=>b.click());},true);
+window.paListo=true;
+/* La cápsula de abajo se estira al viajar y el ícono responde, como una gota */
+BARRA.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||LZ_Q.matches)return;const i=b.querySelector('span'),l=BARRA.querySelector('.lente');if(i)i.animate([{scale:.8},{scale:1.14,offset:.45},{scale:1}],{duration:420,easing:'ease-out'});l.animate([{scale:'1 1'},{scale:'1.22 .88',offset:.35},{scale:'.97 1.03',offset:.75},{scale:'1 1'}],{duration:480,easing:'ease-out'});});
 auPinta();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

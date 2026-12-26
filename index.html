@@ -4409,9 +4409,9 @@ const PLANES={
  ],
  6:[
   {n:'Día 1 · Pecho y tríceps',e:[['Press de banca','c'],['Press inclinado con mancuernas','a'],['Aperturas en polea','a'],['Press francés','a']]},
-  {n:'Día 2 · Espalda y bíceps',e:[['Dominadas o jalón','c'],['Remo con barra','c'],['Remo con mancuerna','a'],['Curl martillo','a']]},
+  {n:'Día 2 · Espalda y bíceps',e:[['Dominadas o jalón','c'],['Remo con barra','c'],['Remo con mancuerna','a'],['Curl martillo','a'],['Abdominales en polea','a']]},
   {n:'Día 3 · Piernas A',e:[['Sentadilla','c'],['Peso muerto rumano','c'],['Prensa de piernas','a'],['Elevación de gemelos','a']]},
-  {n:'Día 4 · Hombros',e:[['Press militar','c'],['Vuelos laterales','a'],['Pájaros (aperturas inversas)','a'],['Extensión de tríceps','a']]},
+  {n:'Día 4 · Hombros',e:[['Press militar','c'],['Vuelos laterales','a'],['Pájaros (aperturas inversas)','a'],['Extensión de tríceps','a'],['Elevación de piernas','a']]},
   {n:'Día 5 · Piernas B',e:[['Peso muerto','c'],['Sentadilla búlgara','c'],['Hip thrust','a'],['Extensión de cuádriceps','a'],['Curl femoral','a']]},
   {n:'Día 6 · Cuerpo completo',e:[['Press de banca','c'],['Remo con barra','c'],['Curl de bíceps','a'],['Plancha','p']]}
  ]
@@ -4854,7 +4854,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='26/12 · 10:25';
+const APP_VER='26/12 · 10:35';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}

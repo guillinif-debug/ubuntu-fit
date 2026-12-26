@@ -29,5 +29,12 @@
     }
   ],
   "id": "/ubuntu-fit/",
-  "scope": "./"
+  "scope": "./",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "io.github.guillinifdebug.ubuntufit"
+    }
+  ]
 }

@@ -768,7 +768,7 @@ button:active{transform:scale(.97)}
 .rest-msg{display:inline-block;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,transparent)}
 
 /* ===== Registro en pastel, pestañas tipo píldora y desplazamiento fluido ===== */
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 nav{scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 nav button{scroll-snap-align:center}
 #v-registro #cm-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:6px 0 16px;background:none;border:0;box-shadow:none}
@@ -1991,6 +1991,18 @@ button.pri{background:linear-gradient(135deg,#0A84FF,#BF5AF2);color:#fff;box-sha
 :is(#pf-sueno,#pf-pasos,#pf-kcal) .ps-fila b{font-variant-numeric:tabular-nums}
 :is(#pf-sueno,#pf-pasos,#pf-kcal) .ps-ac{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 :is(#pf-sueno,#pf-pasos,#pf-kcal) .ps-vacio{padding:14px;margin:0;font-size:13px}
+
+/* ===================== FLUIDEZ ===================== */
+html body::before,html body::after{display:none!important}*{-webkit-tap-highlight-color:transparent}
+.vista.on{animation:none!important}.ilum::before,.ilum::after{animation:none!important}
+#fondo{position:fixed;inset:-14%;z-index:-1;pointer-events:none;contain:strict}
+#fondo i{position:absolute;inset:0;opacity:0;transition:opacity .5s linear;will-change:opacity;background:radial-gradient(48% 36% at 14% 8%,rgb(var(--a)/.6),transparent 74%),radial-gradient(44% 34% at 96% 34%,rgb(var(--b)/.48),transparent 74%),radial-gradient(52% 34% at 72% 94%,rgb(var(--c)/.34),transparent 74%),radial-gradient(36% 26% at 4% 66%,rgb(var(--b)/.32),transparent 74%)}#fondo i.on{opacity:1}[data-tema=claro] #fondo{opacity:.34}
+#fondo .f-inicio{--a:47 107 255;--b:122 69 242;--c:20 184 230}#fondo .f-plan{--a:47 107 255;--b:20 184 230;--c:91 63 240}#fondo .f-comidas{--a:31 169 138;--b:47 107 255;--c:224 138 58}#fondo .f-progreso{--a:122 69 242;--b:47 107 255;--c:210 73 155}
+::view-transition{pointer-events:none}::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:linear}::view-transition-old(root){animation-duration:.13s}
+#v-perfil *,#v-comidas *,#v-comidas *::before,#v-comidas *::after{animation-iteration-count:2!important}
+#ac-ya{width:100%;margin-top:4px}
+@media(prefers-reduced-motion:reduce){#fondo i{transition:none}}
 </style>
 <style>
 /* Consultar a Claude desde fuera de claude.ai */
@@ -2435,8 +2447,8 @@ main:not(#_) .ciclo-chip{background:color-mix(in srgb,var(--azul) 13%,var(--tarj
 /* ===================== PERFIL según la imagen de referencia ===================== */
 :root{--neon:linear-gradient(115deg,#2FA8FF,#2A62FF 38%,#3B35C9 62%,#9A3DFF)}
 /* Fondo casi negro con un haz de luz azul, solo en Perfil y modo oscuro */
-[data-tema=oscuro] body:has(#v-perfil.on){--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(70 40 200/.34);--l4:rgb(20 50 150/.26)}
-[data-tema=oscuro] body:has(#v-perfil.on)::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),radial-gradient(44% 34% at 30% 62%,var(--l4),transparent 72%)}
+[data-tema=oscuro] body[data-vs=perfil]{--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(70 40 200/.34);--l4:rgb(20 50 150/.26)}
+[data-tema=oscuro] body[data-vs=perfil]::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),radial-gradient(44% 34% at 30% 62%,var(--l4),transparent 72%)}
 
 /* Encabezado */
 .hero .brand-pill{gap:9px;overflow:visible}
@@ -2578,8 +2590,8 @@ main:not(#_) #v-perfil #pf-pills .su-dias{grid-column:auto;margin:0;gap:0;overfl
 </style>
 <style>
 /* ===================== COMIDAS según la imagen de referencia ===================== */
-[data-tema=oscuro] body:has(#v-comidas.on){--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
-[data-tema=oscuro] body:has(#v-comidas.on)::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
+[data-tema=oscuro] body[data-vs=comidas]{--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
+[data-tema=oscuro] body[data-vs=comidas]::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
 #ag-card{padding:16px 13px 20px}
 #ag-card svg{width:20px;height:20px;fill:currentColor;flex:none}
 #ag-card svg.ln,#bal-tog svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2671,8 +2683,8 @@ main:not(#_) #v-comidas>.bal-card>h2{margin:0}
 </style>
 <style>
 /* ===================== ENTRENAMIENTO según la imagen de referencia ===================== */
-[data-tema=oscuro] body:has(#v-plan.on){--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
-[data-tema=oscuro] body:has(#v-plan.on)::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
+[data-tema=oscuro] body[data-vs=plan]{--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
+[data-tema=oscuro] body[data-vs=plan]::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
 .neo-camp::before{content:"";position:absolute;inset:2px 0;border-radius:50%;border:1px solid rgb(var(--v)/.16);background:rgb(var(--v)/.05)}
 #ds{overflow:hidden;padding:14px 13px 14px}
 #ds svg{width:20px;height:20px;fill:currentColor;flex:none}
@@ -2725,7 +2737,7 @@ main:not(#_) #ds .ds-msg:empty{display:none}
 <style>
 /* ===================== PROGRESO ===================== */
 [data-tema=oscuro] body{--l1:rgb(10 70 190/.42);--l2:rgb(30 90 230/.40);--l3:rgb(90 40 210/.36);--l4:rgb(20 50 150/.26)}
-[data-tema=oscuro] body:not(:has(#v-perfil.on))::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
+[data-tema=oscuro] body:not([data-vs=perfil])::after{background:linear-gradient(118deg,transparent 47%,rgb(30 100 255/.34) 54%,rgb(60 60 255/.10) 58%,transparent 63%),linear-gradient(-38deg,transparent 16%,rgb(140 50 255/.30) 19%,transparent 23%)}
 [data-tema=oscuro] main:not(#_) :is(.pr-p,#v-composicion,#cp-cuerpo,#v-objetivo,#v-registro,#v-datos)>.card{border:1.500px solid transparent;border-radius:26px;background:linear-gradient(118deg,rgb(14 58 158) -14%,rgb(10 28 96) 22%,rgb(9 16 60) 52%,rgb(12 14 56) 76%,rgb(46 20 122) 112%) padding-box,linear-gradient(115deg,rgb(47 168 255/.75),rgb(42 98 255/.45) 45%,rgb(154 61 255/.70)) border-box;box-shadow:0 0 18px -6px rgb(40 100 255/.40),inset 0 0 22px rgb(50 110 255/.14)}
 main:not(#_) .pr-p[hidden],main:not(#_) .pr-p [hidden]{display:none!important}
 main:not(#_) #v-progreso .pr-p{display:block}
@@ -3566,8 +3578,8 @@ main:not(#_):not(#_):not(#_):not(#_) .pa-mes{padding:18px 16px 12px}main:not(#_)
 </style>
 <style>
 /* ===================== LUZ Y VIDRIO ===================== */
-@property --z1{syntax:'<color>';inherits:true;initial-value:#2F6BFF}@property --z2{syntax:'<color>';inherits:true;initial-value:#7A45F2}@property --z3{syntax:'<color>';inherits:true;initial-value:#14B8E6}
-html{transition:--z1 1.100s ease,--z2 1.100s ease,--z3 1.100s ease}
+
+
 [data-tema=oscuro]{--liso:linear-gradient(158deg,rgb(168 190 255/.17),rgb(120 142 255/.075) 42%,rgb(146 120 255/.12));--liso-b:rgb(178 198 255/.17);--brillo:inset 0 1px 0 rgb(255 255 255/.2),inset 0 -1px 0 rgb(255 255 255/.045)}
 [data-tema=claro]{--brillo:inset 0 1px 0 #fff,0 10px 26px rgb(58 84 180/.09)}
 html[data-tema=oscuro] body{background:#060818}
@@ -3584,8 +3596,6 @@ html body::after{opacity:1;inset:-14%;background:radial-gradient(52% 34% at 72% 
 main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .ag-pri:not(:disabled),.ms .ag-pri:not(:disabled),.tr .ag-pri,.inf .ag-pri{background:radial-gradient(120% 90% at 50% -20%,rgb(255 255 255/.42),transparent 58%),linear-gradient(100deg,#2E63FF,#6B4BFF 60%,#9A4DFF)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.45),inset 0 -1px 0 rgb(20 10 90/.35),0 10px 24px rgb(70 80 255/.34)!important}
 button,summary{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:no-preference){button:not(:disabled):not(.lente){transition:scale .32s cubic-bezier(.3,1.700,.5,1)}button:not(:disabled):active{scale:.965;transition-duration:.09s}.barra button:active{scale:.9}}
-/* luz que sigue al dedo */
-#luz{position:fixed;z-index:2147483000;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .45s ease;mix-blend-mode:screen}#luz.on{opacity:1;transition-duration:.08s}#luz i{position:absolute;left:-110px;top:-110px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgb(190 225 255/.62),rgb(120 150 255/.26) 42%,transparent);will-change:transform}[data-tema=claro] #luz{mix-blend-mode:normal}[data-tema=claro] #luz i{background:radial-gradient(closest-side,rgb(90 120 255/.28),rgb(90 120 255/.1) 45%,transparent)}
 .polvo{position:fixed;inset:0;width:100vw;height:100dvh;z-index:2147483001;pointer-events:none}
 /* barra: cápsula de vidrio líquido */
 html body .barra{background:linear-gradient(180deg,rgb(150 172 255/.2),rgb(70 84 180/.2))!important;border:1px solid rgb(190 208 255/.24)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.32),inset 0 -8px 18px rgb(120 140 255/.12),0 16px 38px rgb(2 4 24/.6)!important;-webkit-backdrop-filter:blur(26px) saturate(1.700);backdrop-filter:blur(26px) saturate(1.700)}
@@ -3598,15 +3608,12 @@ html body nav{-webkit-backdrop-filter:blur(22px) saturate(1.600);backdrop-filter
 .ms-c{border-radius:34px 34px 0 0!important;border-color:rgb(180 200 255/.28)!important;background:radial-gradient(90% 260px at 12% 0,rgb(80 120 255/.42),transparent 75%),radial-gradient(80% 240px at 100% 0,rgb(150 80 255/.3),transparent 75%),rgb(10 14 48/.975)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.3);-webkit-backdrop-filter:blur(30px) saturate(1.500);backdrop-filter:blur(30px) saturate(1.500)}.ms::backdrop{background:rgb(3 5 22/.55)!important}
 .in-ca:not(.ma){background:linear-gradient(160deg,rgb(160 184 255/.2),rgb(110 130 255/.08) 50%,rgb(146 120 255/.13))!important;border-color:rgb(180 200 255/.2)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18)}
 .tr{background:radial-gradient(80% 42% at 12% -4%,rgb(47 107 255/.62),transparent 76%),radial-gradient(70% 36% at 104% 12%,rgb(122 69 242/.48),transparent 76%),radial-gradient(80% 34% at 60% 108%,rgb(20 184 230/.26),transparent 76%),#060818!important}
-/* entrada con profundidad */
-@media(prefers-reduced-motion:no-preference){.vista.entra>*{animation:luzEntra .62s cubic-bezier(.2,.9,.25,1) both}.vista.entra>:nth-child(2){animation-delay:.05s}.vista.entra>:nth-child(3){animation-delay:.1s}.vista.entra>:nth-child(n+4){animation-delay:.14s}}
-@keyframes luzEntra{from{opacity:0;transform:perspective(900px) translate3d(0,26px,-60px) rotateX(5deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html body::before,html body::after{animation:none}}
 @supports not (color:color-mix(in srgb,red,blue)){html body::before,html body::after{opacity:.3}}
 main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #resumen-dia:has(+.co-dia:not([hidden])){border-bottom-color:transparent!important;border-radius:28px 28px 0 0}main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #resumen-dia+.co-dia{border-top-color:rgb(var(--v)/.1)!important;border-radius:0 0 28px 28px;box-shadow:none!important}
 </style>
 </head>
-<body>
+<body data-vs="perfil">
 <div id="uf-ini" aria-hidden="true"><img alt="" src="data:image/webp;base64,UklGRqggAABXRUJQVlA4WAoAAAAQAAAA1wAA1wAAQUxQSJYJAAAB8EVtm2nbtm19EX80ddu2bdu2h23b7rZt127bVm3dtptbVfz//13UUlVqKRFp3EXEBKAFhigpBQw8x6LLr7bpIT/+81GnnH39g09NfP3dT76cNqOrp0+NtNzbPWPqpM8/+fDdt15+8u6rzznlyN98ZctVl1lgPAYOkiQEtP0oKaHxQhvueMg/Lrzp4dc+nWlscpv2Qed91571j+/utPZ8aCxJYtsKMUkAgHELb/+D/9zxyiQO2s1UVc28/5C8sZmqqjkH65+/fNfp3910vgQAQVIMbScmQf9ltvzTxS93sbFmVVVzZ9O7m6pqVjae+tzFv9p8MfQXCe0jiAQAafVDz35qBvt7zmrubIHuplnZcNJjZx2xQgQQJbaDEBMALPm189/sI0nTbM6W65bVSLL7xTMPWRgAUmxxIQEIG/79vh6SzGrOFu6qSpJTbvvpGgCChNYlAmCdv3eSpGZztkG3bCTzI79cGYDElhQkAgv95GElXdXZRl2VZM8935gHiNJyggDY4PQvSGZj+3XLJN8/Zk0gxNYiAPa8i6Sas027Ktl3zRZAjK0jRqSDHiWpzrbuSvLmbQGJrSEkYO8nSVO2f1cnO9YBJLQAAVbuIFVZiOrUc5YHZLQFwYQ/TqUZC1LJST8TSBhVEdj0KVJZlp7J+9dHiKNIMPafxuwsTs/UvwlktATB6o/TjUWqzntWhIyOEHDIFGaWqmdOPhQSRkFEPJJUFqySf0IITSeY9Saqs2jNePZYxCYTzPsAM0vXM2+YFbGpBIs8zcwCzrx7TsQmEizQycwiznx0XsSmiZjrKWYWcuZDs4bYJCGMv4eZxdzHG1MMTREkdDCzoDPPh4RmSPgH+1jUmX9AagLBIcwsa1fuDBmxiLWnmxcWzT9dBnGEgkyYSGVxKx8SCSMjOJKZBZ75B8iICLYw9RJz7V0PcQRCnPVlGovc+FQaCcHfmFnomT+CDFsMy84wLzWzLxcNcdhwFZXFrjwPMkyCbalebm55PcjwxPAglQWvvAlxWAQ70lj05ttAhiPiPmrZKR+IcRgEW9NY+MYtIEOLuIVaesorEYcUsWqPs/i9eyXEoQiOo5af8gTIEEKY9xNa+Rk/mgthcAnfpLICjQcgDS7gXq8C9VsQBxWxcq+zBp29KyAOJuEPzFVA5S+RBhPGPEuthYcQBhGxnjvr0Nm9AuJACX9irgQqf4Y0UIz3U+vhTsQBIhbvoteCc+qCiI0SvkJlNRr3hTQSXMBcD9lPRmoQEF+l1YNxoiD0i1i9l14Pzt6VEfslfJXKilQeAuknOIe5JjJPahTGPEerCeVjIQCIWKabXhPOyYsiAoIdaaxK4zYQIOHPzHWh/BkSILi8NjLPQ0LAuFdodaF8NCAELNxFrwvnlPkRBNvQWZ0bQcbgW9TaMB6KlPBP5trI/DNSxI3U2lBehgh00urjSQTM9Sm9NpwfzQasmWukawVgGzrrg5sC+zJXB5W7A7+ukcwfA2dS60N5LNBRJ1cAD9TJvZjlJVp9GJ8fu9BH9Bp5d77lZtSIc+rSqxqr1FfbjpW6+RH0GnHu/xNajRi//Zda+c3R1BpR/uekWjnl3Fo5//paufZeWo0Y73iyVh7qrJVnX6PXiPOVd2vlrY9r5cMva+XzaaxS5+SuOiGn99RKV3et9Gqt5HqxWnH+39WqJdeKVkvurZbuWumulhnTamXqF/QacX75Ya188m6tvPtarbzWSasRY+fjtfLEXbVydwe1RpQd59XKhafWymn/q5Uj/0CrEeMfv18rP9yXXiPOQzZjpW65qtaJr7bMNHp9OKcvu9CHdfLRQuNeoNWH8aUJuIdaH8r7gCvq5FrghDo5FfgNc438Hti/RjIPADan14dza2D5LnptOG1tYPz7tPr4ZE4AT9eH8Tkg4ipqbSivR0z4B3NtZP4bKeFwam0ov4sxgvWcXhnOLSEB806qDef0+REC5FlaXRhfGocAwSXMdZF5BQRI+CW1Nv6OBAi2ptWFcScIELHYVHpNOGcujQggyNO0mlA+PyYAgOB05rq4DNIv4XBqXXwLqV/EKn30enDPayP2C5CXaPVgfDMh9IPgHM/1kHkBBA0TDqbVg/IrSI0iFplGrwVn1+KIjRBxB3MtKO+LEQMm/JJaC5l/QRooYrU+rwXXdRAHQoiPUutA+WwKGGTCL2oh889Ig4lYtodeBZ7XhAwGAXe51oD6gwgYdMIhtCrgN5AGF8Ic79HKzzhpfoTBQfA/avkpT4VgiBEr9bgXn/etgTgURFxFLT31mxExZMEG5qVn3BlpaIi4jVp2yifGBAyjYJvSM+4KGQ5E3EItOeWjMWKY1uo1LzdX7gAZHgjOo5absgMRwxzDklPNS81t5gph2CD4KXOpKf8KwbAHkYepZWacOC6G4UPEOn3qJeaqm0EwkoLfMpdY5tEQjGgQ3E4tL+Mz4yWMDGJY9BNaablNXwURIy3YydULK/ObEIx8wi/YV1Z9PAYJTRgSzmUuqcybREIzIMSxdzOXU+Zjs4eI5gyY437mUsp8dn5ENGvEnI8yl1HmCwtC0LwR8zzAXEKZTy0MQTNHzH4zsxdP5oPzQtDcEeMupVnZuPLaWSFo9gj8ldSSMfJIIKL5Q8AeHzN7sWR2fQcxYFQmLHMHqWVixqfWhgSMUkH4ZTezl4dn8uRZkDB6Y8A6D5HqhaHkxB2BiFEtSD/8kNSSUGfX0bNDAkZ5BBY5LdO1FMzIq9cEBKM/JGCty0lXLwBT8p5tAQloiUGALW8lqdbeXJ18Yl8gRrTMGIHNL+oiTb1duSrJew8ICIKWGgOw0pFvkczqbcgyyamXbQlA0HIlAnPud+1MkqreTtzUSX3gR4sBQQJacRQAy/zwzhkkLZu3AzdVkuz8+7oARNCyg0QAy//w9i9JUrN6K3PTTJL61LGbRAAporXHFAEssNsxT88gSdOs7i3HTbOx/3tX/mClCEAi2mGUCABL73vMI5PY0HJW81bgZpqVDfXljh9sPB4AkgS0zSAJ/Rfb/EdnPvCpsaFrVlVzbz53U1XNxsbTX7/xmH1WGQsAMcWAdhuTBPSfa7V9f3X2w+9O52DdTFXVzPsPzfubqaqaOQdrHz13zV+/udn8E9BfkgS06yiS0Hjs0pvs/YtTOx7ofG+KssltxsevPHTLxf86bPu1ZkfjmCQGtPsQYhojAQOOn3/pVTc/+Ed//O8p53fc/eRLb7z3yZfTuvJgcvf0SZ9++Parz9x3/QWnHf23X3xlq9WWW3g2DBxTkhDQAgFWUDgg7BYAANBkAJ0BKtgA2AA+VSaQRaOiIZQZncg4BUSxNxh9aWAaQUzGq2pRehuf/M88K2f7D8kdFgnPvWze+j/9U/933AP1d6c37l+o/9kv+X/ofd9/0v7Te9L+6+oB/TP8V6XfsafuT7BX7T+m/+53wbf1j/f/uD8Cn7Gf//2AP//6gHBAdb6ht9ovAIe50afQ4mZRX3g0eUewB+cf+F7Q/+T5NvrL2Bv1x6yf7n+xv+ppwxc0iQGtKGWdLMoXpIO9kGNcVzkR/iNclfm7chDsgFGR3rnkyXnlpGz007kaBTIKmKZ8/DJiTY1Kasww57Ms1HWrHkoDRcnwik1VFaFZapfung7qQ+u1jwCKQkUadt/fnM3I7nf4s2CzZQultyPReSbNsyGS0L3xoAAWpIxoGHo6GKZcRuhn3ww+MzxqSUQbGF/WTtC14mFH+n8M7RH1d5MflLlXVIae1gOzR6deLvs2H1+x6f6PsqQ7m0dCp9xZpyykm///wdvMwsTUJkz8jFdpeVvgeNZbSIyt/Euik61JxA319/l9OqusN1RCLZXi18uqw86Ixg23Vkx/PrBM8kyGnFcDezsG9O3YfO0NBk07xv2xmXcWZ2BEd7WM59/FKwF7MK+jnfKz12TnuJbbTf5znuf7Oon9YFAtNhwxyXLDZ2Sf6ixQDD3cVx/+oXdbyTQXheVcM91W6KW22vMLwJP0KLnACoIzR4mO3PrvWVnjDxn+8EkcqbXhk+lyYT8+JqlunoJFZJ6q8NCeX3iwHHlIv9tdpDB7aKjEsPCfeooVR11vr43uUVLEj6n5B9pTHzmki/zJsspLsLCZQUCdg+v9qwISbYiAu7jH9YdPY1IhfnrCCIB8o32mfj2Ygzqv53rEIdW0JFmJwy2/Fxe1naXz+BDfAPaZsvKdPCQfK51tkxN04lGGNYaCX7hQ33C/yQ+2BlFr10h08F4qbADq8mEmI5XnsqVIQC8p3/b/bG1tjJo3UPvt290q0ZDH/6dNu1rTE2c81vJju2N3os4WbKYLHziVb8PxOdGtyeP9xfGSuO/+mQeiQopvX5kPhqK9RYVSV5zQECQL851IBG4qBj4gAP79tOkP/j+CHMG3DJF+j+isIzi6/6fAmDqNm036ut9NLu+VSxhPMNF+w9/w34Munc+VdACt9gLZsslGDZExrP+aCqPA0n989ZXHHt/aEncZJh5eZjPoA4mwy6zjJ2/EMPDFJ99Nxfj0xGk5JL1dIcWA0W+DDLBTKsjNSVTc8DRtaF/VXwVeqR+pd73or34JFunTlebZFt1JnRHLzv+urxovfwWZJyxuIZsRbe8mlTE/R5kKYrY0tE9FtLmHlf7egOHgpIJ/oMJHqLJpoUtNJXT1sZsq4KGrzXiJbn8rBaln6/3l8lLbW5oexoBASqUs+51ziXUqgsm8HGEjKERCIIpWHvBJ52XkDAwDUcvheVUiNzL4FTsLlE/mF3P2DX/3+Cis48vpAhI4ChoR1nG12AaIrLeRYvMiD3QWr2bOFmJ5ic4I8vGr+TCVy/eVIyzS7QZY5Z8zb6VF/VJO0kvP+3tYf6dhssAUbM4r4HjZEEaVs+keB9tnWBz3xHXDtUuL6v3WSLWQOn/3eK+WekQoWuzV6LrLx3E4oNAy3Kfa6rcyES4wD+i8cnp+vn98UUKIFxacphgOaz/kZFyqEeKKAShPpa5ewBbXLhahzTWZskuf/rIAX3/8X2niFHC17+xMhrjxnzlXlm3Vnev6hJjNdyfQ8yb4Dn+I+1prC6rYtepPGd2PaDD13GCOA3L2+fWpkzEt3U8OE4igS/skGTaXR0AEUPj8ntILfomsCqlmhlyoDRPlLfSTeI8sf+O9OK1bnKxlGyaS5go1fBbdwZ9jhF0SsXqrX+V4gjqFH2RREKf0EsHyWFcTYtU6YUXmE58DOSkIeHSkoWWiOx3jTWgKs1X4YedkbB848auLqG3OlYKD+EsaLepIdAFN5dvFueNbmZbNRQ9wNJ64RK36GiSUxl4eaLSZNi6PutrmcoOMsyfip3MqWINQb5akdbYV2/oKDg62ItJ6K7/9MyCszaKqkriK9deW2whXHiMUD/djaD8pugEFXkyddDat53SU7WwAwmzqSb9B4473BF/yT41pQD6uEkt0f1/6ZJjI34qBxRsdsXLRyQMjHeJCzhluxXWQazRG1cP4HvByY5czIKzaH4IenNh1jfPp93dozgafIonpPhXye2cHe3nWXiWXn5oAtZlO6CqkF9my/dnBxN9EaSImRRnjv8Gg/FHZ0nKRAPqY2ydWB6G6Ss8AYIA8UgPq/dYEt7plRULbKWyqOv9/FbBLa610+KQ6MykxYNh3Zl3h2RBYlArb1pG0kVQkHUO8fMr92mtyMMjyd9n+1YxAEZJFTmzEBo6NTcwh/td/l4ITLUDtdkW9k5w4dJjJqOQKozvSdm6j9CiGi3wHtb7PyvnnekmAtF0R96YxIyqzPg1dcDK8CdaPYLoy5LEiW9bSr5MukW4efUKKAxUhZxDXBWRGaHM7/14zqH8MzNQBwRQLhVPepCC4L5ZjPEmKHwf6Z9n96ranFNecvSXLECjwQRpx1VX8a809H5mvKprJbGxV70d3aOOmLdm0qeMMb6E4zZSbbXykzucbbLn/zMEwRA+IMXK6nP/f5LCEXqhn+DDHbhiHVetvobCMdxo0zvgx20mZVuHHTYBDA4yn7d+pHTir6Sb5+uLbF5KgoNmkXxkWnL1rHgcMJr+7gRlbUHCapWkZZNtFVguVjwlAv1CBvBszUxYJFt1WTaxGLThxwRbP+yrAqJKCJ+3oJsdY0sonJKvCxGmoKrcUpq3P5TfmfsQNQF/ZOJV+paQ3S/iZ21m+co14iLJ/eNHCqufnNk9ZZhzyANxbXesIYjeZ2l/lBrzrkSWW3bPvefx3AwFlvGyt3TGd8Bqj6A6dWk6XtlQhrdp2XSnPhqSoLD5fAZ0OS/GSeehgs3PDT4HGW9qwTkyQcfdiksVqanOKOYyfvSr/kCdMXKAbU7OaAnl2PvvkntKYawcdTlDm0FCVVgb3Y6yOcbGgAss4rVQCQ8Qmlq+0vhB6f9y2jLwQtKCynv9ZO/ELABvCg/Emkb10gQEaOzbslP+0NzmrI7FxO/LLsPYmjpRYw/+8Ze5v4pLu27hEpLMzdXiiP1n3rYXTyc7lfBWdAQLbCksWnQTH/t2oGMcqiLuupIAmG3ONU17inQiDVPyuAe2ByTaSQm9YNAEijdXTLWhF5lwRJCzqbWjUJrOmodgkfZjPAiBW7wToeohEULAOSfDFFKFEX50SeSNm4X+vDqnSY610Vzy9vNZd9Odwb777mktZWkBFTC+3pj+hhiuWUWPeiNXuNuQNo5liO7jibGU8E7hnBVv5E1P62+UswWCLm8NC+meGFXSP15bqHyN429IqVvMGdAR1mBb29NK6HXMzKT06/Te+9SBaXeCkYqqep7qTnoZrd6ldCLWuT9e88um5zx9+EU/ecxaedFVGffDTo7qkcq1Aj2l+kgB5NqP8yei10QVSor2vKA3S53B2R9yCRiNxkGFi/pvdzmK6uFAfR4AKcGb7C1Q2mUe0KDTU06cE5krKLzP1BAOLCkpPvN8/OYLOjYdX3scWYPmf6NLWGX5JIPxu/E8qWXQIFYODynqnuqGUGNSaee5Ri+NwQz1eqFjCP2SBZ7t3LikjwZHtsGw+1Y7TS4MgNCUqYj9+vniSAQXlR5nseGz45BcsDAxOdTx2pg9UCT5f+JV9BEt9PFxrlxg/SdAGP0rZHCZyi9OuNhrRa3TLHizk40IeR0k3PE3BJyDi/MBcmxNcd2L4knDdbjIO2NybigA12gVGCgmrhEGJGyCRK816lqrd36GkLMhGcakIqrpRPVduv/KkQWsTNZOVIQnvku7kFNF48V2KorRDUfSYOCzYVPAOUne3fVE5vF5SyNGlkK+RRqcDrqeM/v5TqDtM+m5dTcRU2/qSCFnkxNFa4EIMDENetHcsLzQmWkEwe/7pDW/Ql9khNtbnxYeTtbnWvioMTvdq6A1L6WDUDOyZWXwPqbUFiT4MmAPZ4qaW/2c3R30aw98zSJ9TchnF5jO2VpjpiJS6IAvUlo7t/gYZvLPiBJtAvXb0vhTQnqaIA4mDEd5HzApYZ657oWB8azIQDh5gwTrBLgUNALfrwBQN4VQ8IbMWZ2cR6UJZB+jH+IEjE+Sc7IGin5iMp65Nk95WVSwkRsmoQdBHEfcIMohNPTBfXDfDw+Aa8lHLf2wULhpJh8Nk4P3cScXnGvoJFF/GvgPAmXsL+WuRZkfgh4LB3ZZEVt6hk+67yZbPzaTozAsqUfID5YSTW+Q5rv5Qu5l6WF3rYO+p1oiaEafq2+qg1YGeiHdQ9ae+uZMkW+ANa/K5zvGx+xiYdtpt/JqOPC0JtDmAX3pr2dZIL1YQmZJuZcvDujMPOHxJtIkJVuQPJc9SR+vz9V2GZWkiwhwuiVnWxpOrkKrT1aRNFgjbo7ZEEWdKiY8iKD4e9ZoziASvrzi+F/98dt0uzpaMYqtPAnyVfwPykVhoAC7BMgunoUOmJTUseVp4wlUuaEEqbx52D3K1ecXuV6br3vAee0sScXgOfQaQWE1re8s9ux6B/FWFLWNxaqW4xpGHEbcDNfNQDMBIS414uH7OyX4f7N1k3Tg02MqhmKCK+lTDmBf7IIeX0y800QB3QYNaporxE8k/snmIJ8ppmXUFzy3FOFE1V/OxVPazxW3C6OesGYFCw4V/9cryNc2yFtf+9VTV1Henww7I10H8zLMHfhi8qlBwrADH82miiiczBW+vXFrPyFcIdEV1Ae0UytYgq0HSyKq3ujHFW0pGFfgXGyEUSmIp4fGj2A//K42KhFixJvjPtL8yg363RQpTEU/2YXGVfXUdK29ReQhneymO+JRQEWiqVsvCzhWDQDLWi8qIQl9PWI8nelX+37cYmWJHcR4VVrs/GIYRXPFs9KisCMgECuDT/H+4AhJ7a7mVta88z0kbkML64LTnEX7/dludk6whSLztPZBpvRaoIa/byLGHdr88m3Jqn+U6EpDt/fGURcIXLxQzdvRcottd+8pwRYTvRCVfGqGqFCnPmwoCXFU1ru5iJAhv5ZsLAvVGhB8tYdBnEnHdsjaiRio+lkM4v8MhpVBSLWiwP7PeUjwnNO0xN1ftT+Z64wQO0oGdqOh6wo/B6lqWRN8ax0XDU47U9WxdvsHFx0KSDQtJq2G7MJ8ZdfeY1/zVPvfDPYBNAMibsa/KwVJKXIN+l0PYuoDuHVZLC0qmYEKrmK/QaUHp5Uaogp680cDploVDqBRTGqFrHiwMNsxJ/ZM6gE3O9YApFh4y1yva1GpweNguFzGjA/JGqVLt44UoY934Q1QgG2MhLqP3n06IL1Ebz5M6lcyQ14GRtfusWDysd66Sv77YPvTgLDAAYFLypv80xoF9nssw+fYUWcwjTDFMr3NR0htYYhYM0sNRRTHlDtGgVT2B9mekjtFLOLbNUVPqdJbMVTgb6v7tlSgAFFMRDUmQhP6saXh/EfoHJrb1JA4tLI80zMKqj+KfTue7nhkuZk9V/uJrpA84p0AX4T+ZNQ6NS/FJ9OdLhfq6L9/5vOYX30JmNGtNObRaNEvHcvEonjG1rlfcpcQhCqMlWC7twHuNRjco9oqsmYHVh9Xe0ZuYHD+52PNLxcEcOK1nUEX7NLAslW/7V5uVlXpeZtXk36RgunstfaLIPPAtN13r/vQ4S4h3cMpGihNMJIcwQhwd5VWTxhjPV+VoSjyAFwegFb6b6gLvzImmAH/daBaOXd2LovSdLPXCBUr2u10+dPGMI67KZhIvCGCfMmXYnIHykLLABZkgkBBbT+a6b67MyMxyMUV/Dw/lss+k36sNjwIkNsMUbEnZXlnH8Lh2LmVzvFmr1eo6xcylfKXq9YgxoLxC/fWZPPmEE0PFuCVR8wGkXFGJj3H+HP9i14f2TC6vzFe05PV2NKymvI1XqWuKnQg7NJcRvEVncqfCJD3vNaJSe8LEPVIgAMWA5bYjJFS9yLLRt/JmMKHqTo4SNq3WOivfUc4oCy36wRKBc6ew1fc8FV8k2X/nEi+zv7AttqkhH+9yC/9tBUIs4bmWRln6LUD8yNNgMMlD86hqsb45AvNCPrgz8RkL28bY5h+itC80gjVzK67B1amSSDT3kAqm37F6VN2lO1Bf/Sv3XNJP/LHbNMbvvXeIkzT5q6KspeKbFuDUYWATxmt8Q6LIY9P5nbiASZgdAQp2fi9rCfi86cGfCGGGFfzl7PItkJTWn70BFUiCmSjyV73XF5QIQeI6ITtCV1sLt0Co5tMH6oDoa7K1MGdSF/Bv/oAnt61hYqM7CwTfe5pOYAalH3HlFwtkl6zyeYJPHYp37xEqyZtC7ExEXeJtOrBM3DiaBkQgn8Aga6R1uDoLzoRBguDqdUYGrHTOISB9RNotnaSfZjPGkqdlX2GJMcTw096gucMDWC4WZTLRRMoTL1KpQ7XXZW+KJ6u7YTcx5qIbhuK9UqSjio8C1+svyzuC1w12QYfp8T1MJQ9yHSpP9ePbQ1II3B6br2IUL3Cu989i7H3PO5UwNqmD/s/oEM7HAd46/HjamdX1N+7TP5n5PVfnEHlmdKwk9z+Vz4vK6fU7tGyaOhzljjvj4NyBJygppvIG0UnX72LyxkrnJQPoSvaNsXqXObZbQpuxFujSeIUxlQA+5AhWJADprcn4/bpuVN3T9oT9Psgk4nzMutBl1W1ovgTsBP4UYpUVBQ0GLGLdgYWWAUOulPDq08Abyl4ZhlmUdnUmxbVW5VU5q4IhiofmEk9F7S1Tb0Cc4nCruaWAC+sPMTwhtE8aq3Fzgw/wYlXlUrkrRsAdB42sgfJxXDVWlPiWvF/rLBmAD/2Sae+9BfpMkjny1zkLfd8uTRcHX8Nb5HryrVgOTkCxoqENYh/ekmx+JftOF/lnZ326M7QsP32jhvpRv7VGVzvNTjQ4IrviO9kex33yMqLafpPnfopszLSzpt3sHjLo6vfnKJCU2khuNDx3FO2RJ/AkHyF0PeypP+/M44y035FRF7stcMw/dF7rrUyVSuOw5kMYqCvdNDM5qTHG3GtZFygv8fg3T2BVCktMA54p5p+wfrE5SxyshwsHw+pwHzrLwtcn2LN96wpi+4SJ/Ixx74AJSlv4Z0WFb0DEjtZZyECNtKLDE6yDQptRU6rUfQNuMLqJ6qoNNq8kvmwcUvw16PbP0P2gnP3hBX216K67DKs7YOsLb2LEK5qIu6MMu4dASR5Qr8gKOlzJOgjPyrKHqMklnZ491WoqZr3/jVWV5r15I8pyEa7N+FKbmpvJXYI2gxAMA6cYNu/XfiT//9bs//WwH/60PWImxnnG2FMqL3l6T75DOyigoAAAA582f8Dg6kfIDpdNqYKq02RQZT4MCGYrMhSY1dUoDQuNbli3vB30FWSivHY37Q1+N+JVfWGTbpkJQaW7bjbmED/4We81TVx78ULp4oRmgB9qv+hHRwk1Lg8OUKtjH6D6oswl52Nhrs7GPKc1G5zzePFWU6JUtQ5j0DqagZC20mjyFUHBdYAJzYv4QM5KYIjjMErmAD0vvwJS97At7FJjR3ep4DigibJWyZciGmnDJC8yjExNNiEZt9AixXXcCCzRbjnm/8iWDFxdG55UmACoU7lqPS86C+Zeeq1E/eNj/wCA5NULfupOSrAD/ZATw80jOfCnHhYeZRefwTDQVpk2nJMOu1+knjNo/XZj2oYirlTRnJ5M0l53JBvp5MVeT06aja5BPU0CF1PuZ9vFWeHqV+Oul5KLRfdoVIVM41AAAAAAAA=="></div>
 <div id="cam-ov" class="cam-ov" hidden role="dialog" aria-modal="true" aria-label="Cámara">
   <video id="cam-vid" playsinline autoplay muted></video>
@@ -4216,7 +4223,7 @@ main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #resumen-dia:has(+.co-dia:n
     <div class="ac-f"><span><b>Contenido de la app</b><small id="ac-w"></small></span><em id="ac-we"></em></div>
     <div class="ac-q"><b>Qué cambió en esta versión</b><div id="ac-nov"></div><button type="button" class="tr-lk" id="ac-his">Ver cambios anteriores</button></div>
     <div class="ac-f" id="ac-af" hidden><span><b>App instalada (APK)</b><small id="ac-a"></small></span><em id="ac-ae"></em></div>
-    <div id="ac-n" class="ac-n" hidden><b>Qué trae</b><ul id="ac-l"></ul><a class="ag-pri" id="ac-bajar">Actualizar ahora</a><p id="ac-pa"></p></div>
+    <div id="ac-n" class="ac-n" hidden><b>Qué trae</b><ul id="ac-l"></ul><a class="ag-pri" id="ac-bajar">Actualizar ahora</a><p id="ac-pa"></p><button type="button" class="pr-sec" id="ac-ya">Ya la instalé</button></div>
     <p class="ios-msg le-msg" id="msg-ac" role="status"></p><button type="button" class="pr-sec" id="ac-buscar">Buscar actualización</button></div>
   <div class="card" id="av-card"><div class="pr-cab"><span class="pr-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6.500 6.500 0 0 0-6.500 6.500v4.300L3.700 16.200a1 1 0 0 0 .9 1.500h14.800a1 1 0 0 0 .9-1.500l-1.800-3.400V8.500A6.500 6.500 0 0 0 12 2zM9.300 19.300a2.800 2.800 0 0 0 5.400 0z"/></svg></span><div><h2>Recordatorios</h2><p>Llegan aunque la app esté cerrada</p></div></div>
     <div id="av-cont"></div><p class="ios-msg le-msg" id="msg-av" role="status"></p></div>
@@ -4955,7 +4962,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='26/12 · 13:12';
+const APP_VER='26/12 · 13:38';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -4972,23 +4979,29 @@ async function acMira(){
 }
 /* Desde la app 9, la descarga y el instalador se abren adentro. Antes, el archivo baja con el descargador del celular */
 const AC_ADEN=9,AC_INT='intent://actualizar#Intent;scheme=ubuntufit;package=io.github.guillinifdebug.ubuntufit;end';
+/* Después de instalar, el celular vuelve a mostrar la página de antes, abierta por la app vieja. Esto la reabre con la nueva */
+const AC_RE='uf-reabre';
+function acReabre(){try{localStorage.setItem(AC_RE,Date.now());}catch(e){}location.href='intent://salud#Intent;scheme=ubuntufit;package=io.github.guillinifdebug.ubuntufit;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?reabre=no')+';end';}
+const acVuelta=()=>{let t=0;try{t=Number(localStorage.getItem(AC_RE))||0;localStorage.removeItem(AC_RE);}catch(e){}return Date.now()-t<12e4;};
+async function acListo(){navB('datos').click();$('ac-card').scrollIntoView({block:'start'});msg('msg-ac','Mirando qué versión quedó…');try{await acMira();}catch(e){}acPinta();msg('msg-ac',acHay()?`Todavía tenés ${acApk?'la versión '+acApk:'la anterior'}. Falta tocar Instalar en el cartel del celular.`:`Listo: tenés la versión ${acApk}.`,acHay());}
+async function acRel(){try{if(acApk==null||!acNueva||!navigator.getInstalledRelatedApps)return;const a=(await navigator.getInstalledRelatedApps()).find(x=>x.id==='io.github.guillinifdebug.ubuntufit');if(a&&a.version&&a.version===acNueva.nombre&&acApk<acNueva.v){acApk=acNueva.v;try{sessionStorage.setItem('uf-apk',acApk);}catch(e){}$('apk-aviso').hidden=true;acPinta();}}catch(e){}}
 const acHay=()=>acApk!=null&&!!acNueva&&acNueva.v>acApk;
 function acPinta(web){
   const an=/Android/i.test(navigator.userAgent),h=acHay(),est=(e,ok)=>{e.textContent=ok?'Al día':'Nueva';e.className=ok?'ok':'nu';};
   $('ac-w').textContent='Versión '+APP_VER;if(web!==undefined&&web)est($('ac-we'),web===APP_VER);
-  $('ac-af').hidden=acApk==null&&!an;$('ac-ae').textContent='';$('ac-ae').className='';
+  $('ac-af').hidden=acApk==null&&!an;$('ac-ya').hidden=!h||!acApk;$('ac-ae').textContent='';$('ac-ae').className='';
   if(acApk==null)$('ac-a').textContent=acNueva?`Última: versión ${acNueva.v}. Ahora la estás usando desde el navegador.`:'Ahora la estás usando desde el navegador.';
   else{$('ac-a').textContent=(acApk?`Tenés la versión ${acApk}`:'Tenés una anterior')+(h?`. Ya está la ${acNueva.v}`:'');if(acNueva)est($('ac-ae'),!h);}
   const ver=!!acNueva&&(h||(acApk==null&&an));$('ac-n').hidden=!ver;if(ver){$('ac-l').innerHTML=(acNueva.notas||[]).slice(0,6).map(x=>`<li>${esc(String(x).slice(0,140))}</li>`).join('');const ad=acApk>=AC_ADEN,l=$('ac-bajar');l.className=h?'ag-pri':'pr-sec';l.textContent=h?(ad?'Actualizar ahora':'Descargar la app nueva'):'Descargar la app';if(ad){l.href=AC_INT;l.removeAttribute('download');}else{l.href=acNueva.archivo;l.setAttribute('download','ubuntu-fit.apk');}$('ac-pa').innerHTML=ad?'Se descarga acá mismo y después tocás <b>Actualizar</b>. Tus datos quedan.':'Se descarga sin salir de acá. No desinstales la anterior: tus datos quedan.';}
 }
 async function acAuto(){
-  let r;try{r=await acMira();}catch(e){return;}if(!r.apk)return;const v=acVisto();
+  let r;try{r=await acMira();}catch(e){return;}await acRel();if(!r.apk||!acHay())return;const v=acVisto();
   if(v.pos!==acNueva.v||Date.now()-(v.t||0)>3*864e5)if(!T&&!document.querySelector('dialog[open]'))$('apk-aviso').hidden=false;
   if(v.noti!==acNueva.v&&'Notification'in window&&Notification.permission==='granted'){acGuarda({noti:acNueva.v});navigator.serviceWorker.ready.then(g=>g.showNotification('Actualización de Ubuntu Fit',{body:'Hay una app nueva para descargar. Tocá para verla.',icon:'img/icono-192.png',tag:'apk',data:{v:'datos'}})).catch(()=>{});}
 }
 function acIr(){$('apk-aviso').hidden=true;navB('datos').click();setTimeout(()=>$('ac-card').scrollIntoView({behavior:'smooth',block:'center'}),80);}
 /* NOVEDADES: qué cambió en cada versión. La primera sin número es la que se publica ahora */
-const NOVE=[{"t":"Actualizar sin salir de la app","l":["La app nueva se descarga sin mandarte al navegador.","Desde la app 9, tocás Actualizar, ves el avance y se abre la pantalla de instalar."]},{"v":"26/12 · 13:02","t":"Diseño nuevo y agregar en un toque","l":["Toda la app es de vidrio y luz: el brillo sigue tu dedo y cada sección tiene su color.","Con el botón +, sacás una foto y la app reconoce si es comida, máquina, reloj o balanza. Solo te pregunta: sí, no o después.","Lo que dejás para después queda en el botón +, con un puntito.","Si en la foto aparece una persona, no se manda a la IA sin preguntarte.","La conexión con Samsung Health se ofrece en Inicio y dice qué datos llegan y cuáles faltan.","Ícono nuevo. Para verlo en el celular hay que instalar la app 8."]},{"v":"26/12 · 12:07","t":"Samsung Health, caminatas con recorrido y privacidad","l":["La app de Android se conecta con Samsung Health y trae solos los datos del reloj. Está en Registro › Reloj.","También lee capturas de Samsung Health: ejercicio, sueño, actividad diaria y composición corporal.","Caminata, correr y bici tienen su informe con los kilómetros, el ritmo y la forma del recorrido.","Una caminata ya no cuenta como día de gimnasio.","Nueva página que explica qué datos se guardan y quién los ve."]},{"v":"26/12 · 11:14","t":"Informe de cada ejercicio","l":["En Registro › Reloj, tocá un ejercicio y se abre su informe: calorías, duración, pulso con su curva, zonas, carga y recuperación.","En los de fuerza también ves las series y los kilos que hiciste ese día.","Corregido: en algunas capturas se guardaban las calorías activas como si fueran el total. Subí la captura de nuevo y se arregla sola, sin duplicarse."]},{"v":"26/12 · 10:55","t":"Peso propio y novedades de cada versión","l":["En dominadas, flexiones, fondos y otros podés elegir Peso propio, Sumo peso o Con ayuda. La app calcula los kilos con tu último peso.","Las dominadas que ya habías anotado con tu peso se reconocen solas.","Al actualizarse, la app te muestra qué versión tenés y qué cambió. Está siempre en Registro › Datos › Actualizaciones."]},{"v":"26/12 · 10:35","t":"Abdominales repartidos en la semana","l":["Abdominales en polea el día de Espalda y bíceps, y elevación de piernas el día de Hombros.","Pasás de 3 a 9 series de abdomen por semana en el plan de 6 días."]},{"v":"26/12 · 10:25","t":"Hacer otro ejercicio parecido","l":["Con el entreno empezado, cada ejercicio tiene un botón para cambiarlo por otro que trabaja lo mismo.","Podés filtrar por otro equipo o por más fáciles, y ver cómo se hace antes de elegir."]},{"v":"25/12 · 23:35","t":"Total del mes más claro y menos tarjetas","l":["En Progreso › Actividad ves cuánto sumaste en el mes, con cuántos días y el detalle día por día.","Lo que se usa menos quedó junto y plegado al final de cada sección."]},{"v":"25/12 · 13:02","t":"Cerrá tu día","l":["A la noche la app te pregunta si anotaste todo lo que comiste.","La plancha se cuenta en segundos."]},{"v":"25/12 · 12:18","t":"Calendario del gimnasio","l":["Días entrenados, días que no fuiste y feriados de Argentina.","El aviso para subir tus datos llega a las 23:30."]}];NOVE.forEach(x=>{if(!x.v)x.v=APP_VER;});
+const NOVE=[{"t":"Más fluida y versión bien leída","l":["Al cambiar de sección ya no queda la pantalla vacía ni salta: una se funde con la otra.","Saqué la luz que seguía al dedo.","Después de instalar la app, tocás «Ya la instalé» y se abre la nueva."]},{"v":"26/12 · 13:12","t":"Actualizar sin salir de la app","l":["La app nueva se descarga sin mandarte al navegador.","Desde la app 9, tocás Actualizar, ves el avance y se abre la pantalla de instalar."]},{"v":"26/12 · 13:02","t":"Diseño nuevo y agregar en un toque","l":["Toda la app es de vidrio y luz: el brillo sigue tu dedo y cada sección tiene su color.","Con el botón +, sacás una foto y la app reconoce si es comida, máquina, reloj o balanza. Solo te pregunta: sí, no o después.","Lo que dejás para después queda en el botón +, con un puntito.","Si en la foto aparece una persona, no se manda a la IA sin preguntarte.","La conexión con Samsung Health se ofrece en Inicio y dice qué datos llegan y cuáles faltan.","Ícono nuevo. Para verlo en el celular hay que instalar la app 8."]},{"v":"26/12 · 12:07","t":"Samsung Health, caminatas con recorrido y privacidad","l":["La app de Android se conecta con Samsung Health y trae solos los datos del reloj. Está en Registro › Reloj.","También lee capturas de Samsung Health: ejercicio, sueño, actividad diaria y composición corporal.","Caminata, correr y bici tienen su informe con los kilómetros, el ritmo y la forma del recorrido.","Una caminata ya no cuenta como día de gimnasio.","Nueva página que explica qué datos se guardan y quién los ve."]},{"v":"26/12 · 11:14","t":"Informe de cada ejercicio","l":["En Registro › Reloj, tocá un ejercicio y se abre su informe: calorías, duración, pulso con su curva, zonas, carga y recuperación.","En los de fuerza también ves las series y los kilos que hiciste ese día.","Corregido: en algunas capturas se guardaban las calorías activas como si fueran el total. Subí la captura de nuevo y se arregla sola, sin duplicarse."]},{"v":"26/12 · 10:55","t":"Peso propio y novedades de cada versión","l":["En dominadas, flexiones, fondos y otros podés elegir Peso propio, Sumo peso o Con ayuda. La app calcula los kilos con tu último peso.","Las dominadas que ya habías anotado con tu peso se reconocen solas.","Al actualizarse, la app te muestra qué versión tenés y qué cambió. Está siempre en Registro › Datos › Actualizaciones."]},{"v":"26/12 · 10:35","t":"Abdominales repartidos en la semana","l":["Abdominales en polea el día de Espalda y bíceps, y elevación de piernas el día de Hombros.","Pasás de 3 a 9 series de abdomen por semana en el plan de 6 días."]},{"v":"26/12 · 10:25","t":"Hacer otro ejercicio parecido","l":["Con el entreno empezado, cada ejercicio tiene un botón para cambiarlo por otro que trabaja lo mismo.","Podés filtrar por otro equipo o por más fáciles, y ver cómo se hace antes de elegir."]},{"v":"25/12 · 23:35","t":"Total del mes más claro y menos tarjetas","l":["En Progreso › Actividad ves cuánto sumaste en el mes, con cuántos días y el detalle día por día.","Lo que se usa menos quedó junto y plegado al final de cada sección."]},{"v":"25/12 · 13:02","t":"Cerrá tu día","l":["A la noche la app te pregunta si anotaste todo lo que comiste.","La plancha se cuenta en segundos."]},{"v":"25/12 · 12:18","t":"Calendario del gimnasio","l":["Días entrenados, días que no fuiste y feriados de Argentina.","El aviso para subir tus datos llega a las 23:30."]}];NOVE.forEach(x=>{if(!x.v)x.v=APP_VER;});
 const NO_K='uf-novedades';let noAnt=false;
 function noHtml(L,cab){return L.map((x,i)=>`<section class="no-v">${cab||i?`<small>Versión ${esc(x.v)}</small>`:''}<h3>${esc(x.t)}</h3><ul>${x.l.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`).join('');}
 function noPinta(n){
@@ -5007,9 +5020,9 @@ function noMira(){
 }
 function acIniciar(){
   $('ac-nov').innerHTML=noHtml(NOVE.slice(0,1),false);$('ac-his').onclick=()=>noAbre(NOVE.length);setTimeout(noMira,1500);
-  $('ac-card').hidden=false;acPinta();$('apk-ver').onclick=()=>{acGuarda({pos:acNueva.v,t:Date.now()});if(acApk>=AC_ADEN&&acHay()){$('apk-aviso').hidden=true;location.href=AC_INT;}else acIr();};$('ac-bajar').onclick=()=>{if($('ac-bajar').hasAttribute('download'))msg('msg-ac','Descargando… Cuando aparezca el aviso, tocá Abrir y después Actualizar. Si el celular pregunta si querés guardar el archivo, aceptá.');};$('apk-aviso').onclick=e=>{if(!e.target.closest('button'))$('apk-ver').click();};$('apk-x').onclick=()=>{$('apk-aviso').hidden=true;acGuarda({pos:acNueva.v,t:Date.now()});};
+  $('ac-card').hidden=false;acPinta();$('apk-ver').onclick=()=>{acGuarda({pos:acNueva.v,t:Date.now()});if(acApk>=AC_ADEN&&acHay()){$('apk-aviso').hidden=true;location.href=AC_INT;}else acIr();};let acB=0;$('ac-ya').onclick=acReabre;$('ac-bajar').onclick=()=>{acB=1;if($('ac-bajar').hasAttribute('download'))msg('msg-ac','Descargando… Cuando aparezca el aviso, tocá Abrir y después Instalar. Al volver, tocá «Ya la instalé».');};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&acB&&acHay())msg('msg-ac','¿Terminó de instalarse? Tocá «Ya la instalé» para abrir la nueva.');});if(new URLSearchParams(location.search).has('reabre')){history.replaceState(history.state,'',location.pathname);acVuelta();setTimeout(acListo,300);}$('apk-aviso').onclick=e=>{if(!e.target.closest('button'))$('apk-ver').click();};$('apk-x').onclick=()=>{$('apk-aviso').hidden=true;acGuarda({pos:acNueva.v,t:Date.now()});};
   $('ac-buscar').onclick=async()=>{const b=$('ac-buscar');if(b.disabled)return;b.disabled=true;msg('msg-ac','Buscando…');
-    try{const r=await acMira();if(r.web){const g=await navigator.serviceWorker.getRegistration();if(g)await g.update();}
+    try{const r=await acMira();await acRel();if(r.apk&&!acHay())r.apk=null;if(r.web){const g=await navigator.serviceWorker.getRegistration();if(g)await g.update();}
       msg('msg-ac',r.apk?'Hay una app nueva: descargala acá arriba.':r.web?'Hay contenido nuevo. Se actualiza solo en unos segundos.':'Ya tenés todo actualizado.');
     }catch(e){msg('msg-ac',navigator.onLine===false?'Hace falta internet para buscar.':'No pude buscar ahora. Probá de nuevo en un rato.',true);}b.disabled=false;};
   let ult=0;const auto=()=>{if(document.hidden||Date.now()-ult<6*36e5)return;ult=Date.now();acAuto();};setTimeout(auto,3500);document.addEventListener('visibilitychange',auto);
@@ -10401,20 +10414,11 @@ $('as-texto').addEventListener('focus',()=>{asAjustarTeclado();setTimeout(asAjus
 $('as-texto').addEventListener('blur',()=>setTimeout(asAjustarTeclado,300));
 function cargarTodo(){cargarPerfil();syncPlan();refrescar();}
 
-function ilumar(vista){
-  const raiz=document.getElementById('v-'+vista);if(!raiz)return;
-  const els=[...raiz.querySelectorAll('.card,.tile,.pf-stat,.rv-card,.pf-evo,.rm-t,.rl-nota,.og-item,.rs-met')].slice(0,28);
-  els.forEach((el,i)=>{el.classList.remove('ilum');el.style.removeProperty('--ild');void el.offsetWidth;el.style.setProperty('--ild',(i*55)+'ms');el.classList.add('ilum');});
-  clearTimeout(ilumar._t);
-  ilumar._t=setTimeout(()=>document.querySelectorAll('.ilum').forEach(el=>{el.classList.remove('ilum');el.style.removeProperty('--ild');}),2000+els.length*55);
-}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.vista').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   try{localStorage.setItem('gym-vista-v1',b.dataset.v);}catch(e){}
-  ilumar(b.dataset.v);
-  window.scrollTo({top:0,behavior:'smooth'});
-  b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  scrollTo({top:0,behavior:'instant'});
 });
 
 $('e-fecha').value=hoy();
@@ -10469,10 +10473,10 @@ function sincBarra(v){
   NAV.hidden=!arriba.length;document.body.classList.toggle('sin-nav',NAV.hidden);
   moverLente(BARRA);if(!NAV.hidden)moverLente(NAV,navB(v));
 }
-NAV.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sincBarra(b.dataset.v);contar('v-'+b.dataset.v);}));
+NAV.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>sincBarra(b.dataset.v)));
 document.querySelectorAll('#barra button:not(#ms-b)').forEach(b=>b.onclick=()=>{
   if(b.classList.contains('on')&&GRUPOS[b.dataset.g].length<2){scrollTo({top:0,behavior:'smooth'});return;}
-  const g=b.dataset.g,v=b.classList.contains('on')?GRUPOS[g][0]:(ultGrupo[g]||GRUPOS[g][0]);navB(v).click();
+  const g=b.dataset.g,v=b.classList.contains('on')?GRUPOS[g][0]:(ultGrupo[g]||GRUPOS[g][0]);pasa(()=>navB(v).click());
 });
 sincBarra('perfil');
 $('neo-aj').onclick=irDatos;
@@ -10592,7 +10596,7 @@ cargarTodo();
 cuIniciar();
 (function(){let v=null,cm=null;try{v=localStorage.getItem('gym-vista-v1');cm=localStorage.getItem('gym-cm-v1');}catch(e){}
   const b=v&&document.querySelector(`nav button[data-v="${v}"]`);
-  if(b&&!b.classList.contains('on'))b.click();else ilumar('perfil');
+  if(b&&!b.classList.contains('on'))b.click();
   if(b&&v==='registro'&&cm&&document.querySelector(`#rg-tabs button[data-cm="${cm}"]`))irCM(cm);
 })();
 
@@ -10628,6 +10632,7 @@ function hcAplica(o){
 const HC_E={permiso:'No diste permiso, así que no leí nada. Podés volver a intentarlo.',version:'La conexión necesita Android 14 o más nuevo. En este celular seguí con las capturas.',falta:'Este celular no tiene Health Connect disponible.',clave:'Algo no coincidió al conectar. Tocá Conectar otra vez.',lectura:'Health Connect no respondió. Probá de nuevo en un rato.',tiempo:'Health Connect tardó demasiado. Probá de nuevo.'};
 async function hcRecibe(){
   const m=location.hash.match(/^#hc=(.+)$/);if(!m)return;try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}
+  if(m[1]==='error.clave'&&acVuelta()){setTimeout(acListo,300);return;}
   if(m[1].startsWith('error.')){const c=m[1].slice(6);hcPon({ped:0});hcMsgT=HC_E[c]||HC_E.lectura;hcPinta();hcVe();return;}
   const c=hcLee();try{
     if(!c.k)throw 0;const o=await hcAbre(m[1],c.k),n=hcAplica(o),t=n.pasos+n.sueno+n.ej+n.peso,hay=Object.keys(o.d||{}).length||(o.s||[]).length||(o.e||[]).length||(o.w||[]).length;
@@ -10659,19 +10664,7 @@ setTimeout(hcRecibe,500);addEventListener('hashchange',hcRecibe);
 
 /* LUZ: el brillo sigue al dedo dentro de lo que tocás, la vibración acompaña y lo que se agrega o se descarta se vuelve luz */
 const LZ_Q=matchMedia('(prefers-reduced-motion: reduce)');
-(()=>{
-  const l=document.createElement('div');l.id='luz';l.setAttribute('aria-hidden','true');l.innerHTML='<i></i>';let b=null,t=0;
-  const SE='button,summary,a[href],label[for],select,.in-ali,.neo-obj',don=e=>{const d=e.closest('dialog[open]')||document.body;if(l.parentNode!==d)d.append(l);};
-  const pon=(x,y)=>{l.firstChild.style.transform=`translate(${x-l._x}px,${y-l._y}px)`;};
-  addEventListener('pointerdown',e=>{
-    if(LZ_Q.matches||e.button)return;b=e.target.closest&&e.target.closest(SE);if(!b||b.disabled||b.closest('.barra')&&b.id==='ms-b'&&0){b=null;return;}
-    const r=b.getBoundingClientRect();if(!r.width||r.height>420){b=null;return;}don(b);const s=getComputedStyle(b);l._x=r.left;l._y=r.top;Object.assign(l.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:s.borderRadius});pon(e.clientX,e.clientY);clearTimeout(t);l.className='on';
-    if(navigator.vibrate&&e.pointerType==='touch'&&b.matches('.ag-pri,.barra button,[data-tra=serie]'))try{navigator.vibrate(7);}catch(x){}
-  },{passive:true});
-  addEventListener('pointermove',e=>{if(b&&l.className)pon(e.clientX,e.clientY);},{passive:true});
-  const fin=()=>{if(!b)return;b=null;clearTimeout(t);t=setTimeout(()=>{l.className='';},90);};
-  ['pointerup','pointercancel'].forEach(k=>addEventListener(k,fin,{passive:true}));addEventListener('scroll',()=>{b=null;l.className='';},{passive:true,capture:true});
-})();
+addEventListener('pointerdown',e=>{if(!e.button&&e.pointerType==='touch'&&navigator.vibrate&&e.target.closest&&e.target.closest('.ag-pri,.barra button,[data-tra=serie]'))try{navigator.vibrate(7);}catch(x){}},{passive:true});
 /* Partículas: un lienzo que existe solo mientras hace falta */
 function luzPart(el,modo){
   if(!el||LZ_Q.matches)return;const r=el.getBoundingClientRect();if(!r.width)return;
@@ -10681,14 +10674,19 @@ function luzPart(el,modo){
   requestAnimationFrame(f);setTimeout(()=>c.remove(),2400);
 }
 const luzPolvo=el=>luzPart(el,'no'),luzChispas=el=>luzPart(el,'si');
-/* Cada sección tiene su luz y entra con profundidad */
-const LZ_C={inicio:['#2F6BFF','#7A45F2','#14B8E6'],plan:['#2F6BFF','#14B8E6','#5B3FF0'],comidas:['#1FA98A','#2F6BFF','#E08A3A'],progreso:['#7A45F2','#2F6BFF','#D2499B']};
-function luzSec(v){
-  const g=Object.keys(GRUPOS).find(k=>GRUPOS[k].includes(v))||'inicio',c=LZ_C[g]||LZ_C[v]||LZ_C.inicio,s=document.documentElement.style;c.forEach((x,i)=>s.setProperty('--z'+(i+1),x));
-  const el=$('v-'+v);if(!el||LZ_Q.matches||document.documentElement.classList.contains('uf-ar'))return;el.classList.remove('entra');void el.offsetWidth;el.classList.add('entra');clearTimeout(luzSec.t);luzSec.t=setTimeout(()=>el.classList.remove('entra'),900);
-}
+/* Cada sección tiene su luz: capas ya pintadas que se funden, sin recalcular la página */
+const FONDO=document.createElement('div');FONDO.id='fondo';FONDO.setAttribute('aria-hidden','true');FONDO.innerHTML=['inicio','plan','comidas','progreso'].map(k=>`<i class="f-${k}"></i>`).join('');document.body.prepend(FONDO);
+function luzSec(v){const g=Object.keys(GRUPOS).find(k=>GRUPOS[k].includes(v)),k=v==='plan'?'plan':g==='comidas'||g==='progreso'?g:'inicio';[...FONDO.children].forEach(e=>e.classList.toggle('on',e.className.includes('f-'+k)));document.body.dataset.vs=v;}
 NAV.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)luzSec(b.dataset.v);});luzSec('perfil');
-{let y=0,p=0;addEventListener('scroll',()=>{if(p)return;p=requestAnimationFrame(()=>{p=0;y=Math.min(scrollY,900);document.documentElement.style.setProperty('--sy',y+'px');});},{passive:true});}
+/* Al tocar una sección, la de antes se funde con la nueva. Lo que cambia la app sola sigue siendo directo */
+const vistaOn=()=>[...document.querySelectorAll('.vista')].findIndex(v=>v.classList.contains('on'));
+function pasa(fn){
+  if(LZ_Q.matches||document.hidden)return fn();const a=vistaOn();
+  const va=()=>{fn();const n=vistaOn();if(n<0||n===a)return;const el=document.querySelectorAll('.vista')[n];el.animate([{transform:'translate3d(0,10px,0)',...(VT?{}:{opacity:.35})},{transform:'none',opacity:1}],{duration:VT?260:220,easing:'cubic-bezier(.2,.8,.2,1)'});};
+  if(!VT)return va();const t=document.startViewTransition(va);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}));
+}
+const VT=typeof document.startViewTransition==='function';
+NAV.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||!e.isTrusted||b.classList.contains('on'))return;e.stopPropagation();e.preventDefault();pasa(()=>b.click());},true);
 auPinta();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

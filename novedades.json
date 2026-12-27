@@ -1,4 +1,5 @@
 [
+ {"v": "27/12 · 15:45", "t": "Actualizá el reloj con un toque", "l": ["La píldora Tu reloj, en Inicio, tiene un botón redondo al lado de la flecha para actualizar los datos sin desplegarla."]},
  {"v": "27/12 · 15:28", "t": "El recordatorio dice qué falta subir", "l": ["El aviso de la noche ahora nombra solo lo que te falta subir ese día, por ejemplo: las comidas y la captura de calorías del día. Si no falta nada, no llega.", "Al cerrar el día, el reloj queda completo recién cuando están las calorías."]},
  {"v": "27/12 · 15:11", "t": "Tu reloj, en Inicio", "l": ["Debajo de Resumen de hoy está la píldora Tu reloj, con los pasos, el sueño y el ejercicio del día y un gráfico de la semana.", "Tocala para ver cada día, el promedio, tus últimos ejercicios con pulso y calorías, y para actualizar los datos."]},
  {"v": "27/12 · 15:06", "t": "Detalles de Huawei Health", "l": ["Los ejercicios que llegan de Huawei Health ya no traen palabras en inglés en el nombre."]},

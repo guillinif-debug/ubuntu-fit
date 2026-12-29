@@ -5326,7 +5326,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='29/12 · 12:25';
+const APP_VER='29/12 · 12:26';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}

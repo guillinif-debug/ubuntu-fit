@@ -10348,7 +10348,7 @@ function recup(q){
 /* FOTO CON PROFUNDIDAD: la foto, la fecha y, adelante, la misma persona recortada (foto/*-f.webp). La fecha queda detrás de quien entrena */
 function fotoHondo(k,fe){
   const d=new Date(),t=(o)=>d.toLocaleDateString('es-AR',o),im=(n,c)=>`<img${c} src="foto/${n}.webp" alt="" onerror="this.remove()">`;
-  return im(k,'')+(fe?`<span class="ho-f" style="--x:${{cardio:51,espalda:49,gluteo:39,hombro:54,pecho:38,pierna:35,todo:36}[k]||40}%" role="img" aria-label="${t({weekday:'long',day:'numeric',month:'long'})}">${d.getDate()}</span>${im(k+'-f',' class="ho-p"')}<i class="ho-d" aria-hidden="true">${t({weekday:'long'})}</i>`:'');
+  return im(k,'')+(fe?`<span class="ho-f" style="--x:${{cardio:55,espalda:54,gluteo:39,hombro:55,pecho:29,pierna:35,todo:36}[k]||40}%" role="img" aria-label="${t({weekday:'long',day:'numeric',month:'long'})}">${d.getDate()}</span>${im(k+'-f',' class="ho-p"')}<i class="ho-d" aria-hidden="true">${t({weekday:'long'})}</i>`:'');
 }
 function diaFoto(d){if(!d)return 'cardio';if(esCardioDia(d))return 'cardio';const n=leN(diaCorto(d.n));return /pecho|empuje/.test(n)?'pecho':/espalda|tiron|traccion/.test(n)?'espalda':/hombro/.test(n)?'hombro':/gluteo|femoral|posterior/.test(n)?'gluteo':/pierna|cuadri|inferior/.test(n)?'pierna':'todo';}
 function pintarDispo(){

@@ -7,7 +7,7 @@ import android.os.Handler;
 import android.os.Looper;
 import com.google.androidbrowserhelper.trusted.LauncherActivity;
 
-/** Abre la página. Si la salud está conectada, primero lee lo nuevo y se lo pasa; si tarda, abre igual. */
+/** Abre la página. Si la salud está conectada, le pasa lo nuevo casi sin esperar: lo que tarda se entrega en la próxima apertura. */
 public class InicioActivity extends LauncherActivity {
   static final String ERROR = "salud_error", LARGO = "salud_largo";
   private String cola;
@@ -26,24 +26,22 @@ public class InicioActivity extends LauncherActivity {
     if (!espera || pedido) return;
     pedido = true;
     boolean largo = getIntent().getBooleanExtra(LARGO, false);
+    String antes = largo ? null : Sobre.pendiente(this);
+    boolean yaMismo = !largo && (antes != null || Sobre.reciente(this));
     Handler h = new Handler(Looper.getMainLooper());
     Salud.lee(this, largo ? 30 : Sobre.dias(this), t -> {
       String s = null;
       try { if (t != null) s = Sobre.cierra(t, Sobre.clave(this)); } catch (Exception e) { s = null; }
       String listo = s, f = s != null ? s : largo ? "error.lectura" : null;
       h.post(() -> {
-        if (abierta) { if (listo != null) Sobre.pendiente(this, listo); return; }
+        if (abierta) { if (listo != null && t.contains("\"p\":")) Sobre.pendiente(this, listo); return; }
         if (listo != null) Sobre.entregado(this);
         abre(f);
       });
     });
-    // Con 2,5 segundos no alcanzaba y la app abría sin los datos
-    h.postDelayed(() -> {
-      if (abierta) return;
-      String p = Sobre.pendiente(this);
-      if (p != null) Sobre.entregado(this);
-      abre(p != null ? p : largo ? "error.tiempo" : null);
-    }, largo ? 20000 : 6000);
+    // Abrir rápido manda: solo se espera un momento, y nada si ya hay datos guardados o recién entregados
+    if (yaMismo) { if (antes != null) Sobre.entregado(this); abre(antes); }
+    else h.postDelayed(() -> abre(largo ? "error.tiempo" : null), largo ? 20000 : 1200);
   }
 
   private void abre(String s) {

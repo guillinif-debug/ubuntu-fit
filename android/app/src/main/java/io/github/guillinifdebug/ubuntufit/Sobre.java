@@ -24,6 +24,7 @@ final class Sobre {
   // Cuándo se entregaron datos por última vez, para pedir todos los días que faltan
   static int dias(Context c) { long t = pref(c).getLong("ok", 0); return t == 0 ? 10 : (int) Math.max(5, Math.min(30, (System.currentTimeMillis() - t) / 86400000L + 4)); }
   static void entregado(Context c) { pref(c).edit().putLong("ok", System.currentTimeMillis()).remove("pend").apply(); }
+  static boolean reciente(Context c) { return System.currentTimeMillis() - pref(c).getLong("ok", 0) < 3 * 3600000L; }
   // Lo que llegó tarde, ya cifrado, espera a la próxima apertura
   static void pendiente(Context c, String s) { pref(c).edit().putString("pend", s).apply(); }
   static String pendiente(Context c) { return pref(c).getString("pend", null); }

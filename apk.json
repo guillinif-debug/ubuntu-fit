@@ -1,11 +1,11 @@
 {
- "v": 10,
- "nombre": "1.6",
- "fecha": "2026-12-26",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-10/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-10.apk",
+ "v": 11,
+ "nombre": "1.7",
+ "fecha": "2026-12-29",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-11/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-11.apk",
  "notas": [
-  "Ícono nuevo con todos los colores",
-  "Pantalla de inicio a juego"
+  "Samsung: los datos del reloj ya no se pierden si tardan en llegar",
+  "Suma pulso al dormir, oxígeno, VO₂ máximo y presión, si tu reloj los comparte"
  ]
 }

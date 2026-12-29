@@ -19,11 +19,14 @@ public class SaludActivity extends Activity {
     Sobre.guarda(this, k);
     boolean todo = true;
     for (String p : Salud.PERMISOS) if (!Salud.puede(this, p)) todo = false;
-    // Si ya aceptó algunos, no se vuelve a preguntar en cada actualización
-    if (todo || Salud.alguno(this) && !"1".equals(u.getQueryParameter("p"))) vuelve(null); else requestPermissions(Salud.PERMISOS, 7);
+    // Si ya aceptó algunos (y ya se le mostró la lista actual), no se vuelve a preguntar en cada actualización
+    if (todo || Salud.alguno(this) && Sobre.pidio(this) && !"1".equals(u.getQueryParameter("p"))) vuelve(null); else requestPermissions(Salud.PERMISOS, 7);
   }
 
-  @Override public void onRequestPermissionsResult(int n, String[] p, int[] r) { vuelve(Salud.alguno(this) ? null : "permiso"); }
+  @Override public void onRequestPermissionsResult(int n, String[] p, int[] r) {
+    if (Salud.alguno(this)) Sobre.yaPidio(this);
+    vuelve(Salud.alguno(this) ? null : "permiso");
+  }
 
   private void vuelve(String error) {
     Intent i = new Intent(this, InicioActivity.class).setAction(Intent.ACTION_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

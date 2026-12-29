@@ -18,6 +18,16 @@ final class Sobre {
   static void guarda(Context c, String k) { pref(c).edit().putString("k", k).apply(); }
   static String clave(Context c) { return pref(c).getString("k", null); }
 
+  // La lista de datos creció en la app 11: se vuelve a preguntar una sola vez
+  static boolean pidio(Context c) { return pref(c).getInt("lista", 0) >= 2; }
+  static void yaPidio(Context c) { pref(c).edit().putInt("lista", 2).apply(); }
+  // Cuándo se entregaron datos por última vez, para pedir todos los días que faltan
+  static int dias(Context c) { long t = pref(c).getLong("ok", 0); return t == 0 ? 10 : (int) Math.max(5, Math.min(30, (System.currentTimeMillis() - t) / 86400000L + 4)); }
+  static void entregado(Context c) { pref(c).edit().putLong("ok", System.currentTimeMillis()).remove("pend").apply(); }
+  // Lo que llegó tarde, ya cifrado, espera a la próxima apertura
+  static void pendiente(Context c, String s) { pref(c).edit().putString("pend", s).apply(); }
+  static String pendiente(Context c) { return pref(c).getString("pend", null); }
+
   static String cierra(String texto, String k) throws Exception {
     ByteArrayOutputStream b = new ByteArrayOutputStream();
     try (GZIPOutputStream g = new GZIPOutputStream(b)) { g.write(texto.getBytes(StandardCharsets.UTF_8)); }

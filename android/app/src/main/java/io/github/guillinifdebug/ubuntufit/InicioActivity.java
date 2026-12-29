@@ -27,13 +27,23 @@ public class InicioActivity extends LauncherActivity {
     pedido = true;
     boolean largo = getIntent().getBooleanExtra(LARGO, false);
     Handler h = new Handler(Looper.getMainLooper());
-    Salud.lee(this, largo ? 30 : 5, t -> {
+    Salud.lee(this, largo ? 30 : Sobre.dias(this), t -> {
       String s = null;
       try { if (t != null) s = Sobre.cierra(t, Sobre.clave(this)); } catch (Exception e) { s = null; }
-      String f = s != null ? s : largo ? "error.lectura" : null;
-      h.post(() -> abre(f));
+      String listo = s, f = s != null ? s : largo ? "error.lectura" : null;
+      h.post(() -> {
+        if (abierta) { if (listo != null) Sobre.pendiente(this, listo); return; }
+        if (listo != null) Sobre.entregado(this);
+        abre(f);
+      });
     });
-    h.postDelayed(() -> abre(largo ? "error.tiempo" : null), largo ? 15000 : 2500);
+    // Con 2,5 segundos no alcanzaba y la app abría sin los datos
+    h.postDelayed(() -> {
+      if (abierta) return;
+      String p = Sobre.pendiente(this);
+      if (p != null) Sobre.entregado(this);
+      abre(p != null ? p : largo ? "error.tiempo" : null);
+    }, largo ? 20000 : 6000);
   }
 
   private void abre(String s) {

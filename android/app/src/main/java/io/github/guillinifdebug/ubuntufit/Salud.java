@@ -14,15 +14,22 @@ import android.health.connect.ReadRecordsRequestUsingFilters;
 import android.health.connect.ReadRecordsResponse;
 import android.health.connect.TimeInstantRangeFilter;
 import android.health.connect.datatypes.AggregationType;
+import android.health.connect.datatypes.BloodPressureRecord;
 import android.health.connect.datatypes.BodyFatRecord;
 import android.health.connect.datatypes.DataOrigin;
 import android.health.connect.datatypes.DistanceRecord;
 import android.health.connect.datatypes.ExerciseSessionRecord;
+import android.health.connect.datatypes.FloorsClimbedRecord;
 import android.health.connect.datatypes.HeartRateRecord;
+import android.health.connect.datatypes.HeartRateVariabilityRmssdRecord;
+import android.health.connect.datatypes.OxygenSaturationRecord;
 import android.health.connect.datatypes.Record;
+import android.health.connect.datatypes.RespiratoryRateRecord;
+import android.health.connect.datatypes.RestingHeartRateRecord;
 import android.health.connect.datatypes.SleepSessionRecord;
 import android.health.connect.datatypes.StepsRecord;
 import android.health.connect.datatypes.TotalCaloriesBurnedRecord;
+import android.health.connect.datatypes.Vo2MaxRecord;
 import android.health.connect.datatypes.WeightRecord;
 import android.health.connect.datatypes.units.Energy;
 import android.health.connect.datatypes.units.Length;
@@ -35,12 +42,16 @@ import java.time.Period;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.ToDoubleFunction;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -49,7 +60,9 @@ import org.json.JSONObject;
 final class Salud {
   static final String[] PERMISOS = {
     HealthPermissions.READ_STEPS, HealthPermissions.READ_SLEEP, HealthPermissions.READ_EXERCISE, HealthPermissions.READ_HEART_RATE,
-    HealthPermissions.READ_TOTAL_CALORIES_BURNED, HealthPermissions.READ_DISTANCE, HealthPermissions.READ_WEIGHT, HealthPermissions.READ_BODY_FAT};
+    HealthPermissions.READ_TOTAL_CALORIES_BURNED, HealthPermissions.READ_DISTANCE, HealthPermissions.READ_WEIGHT, HealthPermissions.READ_BODY_FAT,
+    HealthPermissions.READ_RESTING_HEART_RATE, HealthPermissions.READ_OXYGEN_SATURATION, HealthPermissions.READ_VO2_MAX, HealthPermissions.READ_BLOOD_PRESSURE,
+    HealthPermissions.READ_HEART_RATE_VARIABILITY, HealthPermissions.READ_RESPIRATORY_RATE, HealthPermissions.READ_FLOORS_CLIMBED};
   private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
   private final Context c;
@@ -119,6 +132,21 @@ final class Salud {
       AggregateRecordsRequest<Long> q = new AggregateRecordsRequest.Builder<Long>(lf).addAggregationType(HeartRateRecord.BPM_AVG).build();
       pulso = futuro(r -> hc.aggregateGroupByPeriod(q, Period.ofDays(1), ex, r));
     }
+    CompletableFuture<List<AggregateRecordsGroupedByPeriodResponse<Long>>> reposo = null;
+    if (puede(c, HealthPermissions.READ_RESTING_HEART_RATE)) {
+      AggregateRecordsRequest<Long> q = new AggregateRecordsRequest.Builder<Long>(lf).addAggregationType(RestingHeartRateRecord.BPM_AVG).build();
+      reposo = futuro(r -> hc.aggregateGroupByPeriod(q, Period.ofDays(1), ex, r));
+    }
+    CompletableFuture<List<AggregateRecordsGroupedByPeriodResponse<Double>>> pisos = null;
+    if (puede(c, HealthPermissions.READ_FLOORS_CLIMBED)) {
+      AggregateRecordsRequest<Double> q = new AggregateRecordsRequest.Builder<Double>(lf).addAggregationType(FloorsClimbedRecord.FLOORS_CLIMBED_TOTAL).build();
+      pisos = futuro(r -> hc.aggregateGroupByPeriod(q, Period.ofDays(1), ex, r));
+    }
+    CompletableFuture<ReadRecordsResponse<OxygenSaturationRecord>> oxi = puede(c, HealthPermissions.READ_OXYGEN_SATURATION) ? registros(OxygenSaturationRecord.class, a, ya, 1000, false) : null;
+    CompletableFuture<ReadRecordsResponse<Vo2MaxRecord>> vo2 = puede(c, HealthPermissions.READ_VO2_MAX) ? registros(Vo2MaxRecord.class, a, ya, 200, false) : null;
+    CompletableFuture<ReadRecordsResponse<BloodPressureRecord>> pre = puede(c, HealthPermissions.READ_BLOOD_PRESSURE) ? registros(BloodPressureRecord.class, a, ya, 200, false) : null;
+    CompletableFuture<ReadRecordsResponse<HeartRateVariabilityRmssdRecord>> vfc = puede(c, HealthPermissions.READ_HEART_RATE_VARIABILITY) ? registros(HeartRateVariabilityRmssdRecord.class, a, ya, 1000, false) : null;
+    CompletableFuture<ReadRecordsResponse<RespiratoryRateRecord>> res = puede(c, HealthPermissions.READ_RESPIRATORY_RATE) ? registros(RespiratoryRateRecord.class, a, ya, 1000, false) : null;
     // La noche de hoy empezó ayer: se pide desde un día antes
     CompletableFuture<ReadRecordsResponse<SleepSessionRecord>> sue = puede(c, HealthPermissions.READ_SLEEP) ? registros(SleepSessionRecord.class, a.minus(Duration.ofHours(14)), ya, 200, false) : null;
     CompletableFuture<ReadRecordsResponse<ExerciseSessionRecord>> eje = puede(c, HealthPermissions.READ_EXERCISE) ? registros(ExerciseSessionRecord.class, a, ya, 60, false) : null;
@@ -127,12 +155,34 @@ final class Salud {
 
     porDia(D, pasos, StepsRecord.STEPS_COUNT_TOTAL, "p");
     porDia(D, pulso, HeartRateRecord.BPM_AVG, "fc");
+    porDia(D, reposo, RestingHeartRateRecord.BPM_AVG, "fcr");
+    porDia(D, pisos, FloorsClimbedRecord.FLOORS_CLIMBED_TOTAL, "pis");
+    promedio(D, oxi, OxygenSaturationRecord::getTime, x -> x.getPercentage().getValue(), "spo");
+    promedio(D, vo2, Vo2MaxRecord::getTime, Vo2MaxRecord::getVo2MillilitersPerMinuteKilogram, "vo2");
+    promedio(D, vfc, HeartRateVariabilityRmssdRecord::getTime, HeartRateVariabilityRmssdRecord::getHeartRateVariabilityMillis, "vfc");
+    promedio(D, res, RespiratoryRateRecord::getTime, RespiratoryRateRecord::getRate, "resp");
+    ReadRecordsResponse<BloodPressureRecord> B = pre == null ? null : espera(pre);
+    // Vienen de la más nueva a la más vieja: queda la última de cada día
+    if (B != null) for (BloodPressureRecord x : B.getRecords()) {
+      JSONObject j = dia(D, LocalDateTime.ofInstant(x.getTime(), zona).toLocalDate());
+      if (!j.has("pa")) j.put("pa", new JSONArray().put(Math.round(x.getSystolic().getInMillimetersOfMercury())).put(Math.round(x.getDiastolic().getInMillimetersOfMercury())));
+    }
     o.put("d", D);
 
     ReadRecordsResponse<SleepSessionRecord> S = sue == null ? null : espera(sue);
     if (S != null) {
       JSONArray L = new JSONArray();
+      List<CompletableFuture<AggregateRecordsResponse<Long>>> P = new ArrayList<>();
+      for (SleepSessionRecord s : S.getRecords()) P.add(fc && Duration.between(s.getStartTime(), s.getEndTime()).toHours() >= 3 ? suma(s.getStartTime(), s.getEndTime(), null, List.of(HeartRateRecord.BPM_AVG)) : null);
+      int ns = 0;
       for (SleepSessionRecord s : S.getRecords()) {
+        // Pulso promedio mientras dormía, en el día en que se despertó
+        CompletableFuture<AggregateRecordsResponse<Long>> pf = P.get(ns++);
+        AggregateRecordsResponse<Long> pd = pf == null ? null : espera(pf);
+        if (pd != null && pd.get(HeartRateRecord.BPM_AVG) != null) {
+          JSONObject j = dia(D, LocalDateTime.ofInstant(s.getEndTime(), zona).toLocalDate());
+          if (!j.has("fcs")) j.put("fcs", pd.get(HeartRateRecord.BPM_AVG));
+        }
         long[] m = new long[4]; // ligero, profundo, REM, despierto (en segundos)
         for (SleepSessionRecord.Stage e : s.getStages()) {
           long seg = Duration.between(e.getStartTime(), e.getEndTime()).getSeconds();
@@ -186,12 +236,31 @@ final class Salud {
     return o.toString();
   }
 
-  private void porDia(JSONObject D, CompletableFuture<List<AggregateRecordsGroupedByPeriodResponse<Long>>> f, AggregationType<Long> t, String k) throws Exception {
-    List<AggregateRecordsGroupedByPeriodResponse<Long>> L = f == null ? null : espera(f);
+  private static JSONObject dia(JSONObject D, LocalDate f) throws Exception {
+    String k = f.toString();
+    if (!D.has(k)) D.put(k, new JSONObject());
+    return D.getJSONObject(k);
+  }
+
+  /** Promedio de las mediciones de cada día, con un decimal. */
+  private <T extends Record> void promedio(JSONObject D, CompletableFuture<ReadRecordsResponse<T>> f, Function<T, Instant> cuando, ToDoubleFunction<T> cuanto, String k) throws Exception {
+    ReadRecordsResponse<T> R = f == null ? null : espera(f);
+    if (R == null) return;
+    Map<LocalDate, double[]> M = new HashMap<>();
+    for (T x : R.getRecords()) {
+      double[] s = M.computeIfAbsent(LocalDateTime.ofInstant(cuando.apply(x), zona).toLocalDate(), y -> new double[2]);
+      s[0] += cuanto.applyAsDouble(x); s[1]++;
+    }
+    for (Map.Entry<LocalDate, double[]> e : M.entrySet()) dia(D, e.getKey()).put(k, Math.round(e.getValue()[0] / e.getValue()[1] * 10) / 10.0);
+  }
+
+  private <N extends Number> void porDia(JSONObject D, CompletableFuture<List<AggregateRecordsGroupedByPeriodResponse<N>>> f, AggregationType<N> t, String k) throws Exception {
+    List<AggregateRecordsGroupedByPeriodResponse<N>> L = f == null ? null : espera(f);
     if (L == null) return;
-    for (AggregateRecordsGroupedByPeriodResponse<Long> r : L) {
-      Long v = r.get(t);
-      if (v == null || v <= 0) continue;
+    for (AggregateRecordsGroupedByPeriodResponse<N> r : L) {
+      N n = r.get(t);
+      long v = n == null ? 0 : Math.round(n.doubleValue());
+      if (v <= 0) continue;
       String dia = r.getStartTime().toLocalDate().toString();
       if (!D.has(dia)) D.put(dia, new JSONObject());
       D.getJSONObject(dia).put(k, v);

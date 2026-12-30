@@ -36,11 +36,17 @@ async function medir(src){
   const libre=s=>s&&!s.corta&&![[[11,13],[13,15],[15,19]],[[12,14],[14,16],[16,20]]].some(q=>{const x=brazoEn(s.y,q);return x!=null&&x>s.a-2&&x<s.b+2;});
   const F=(d,h,n=17)=>Array.from({length:n},(_,i)=>tramo(d+(h-d)*i/(n-1)));
   const o={vista,giro:Math.round(giro),torso:Math.round(T),alto:H};
+  // de la cabeza a los pies, en largos de torso: con la altura de la persona permite pasar los anchos a centímetros
+  const pies=[27,28,29,30,31,32].map(i=>L[i]),nz=L[0];
+  if(nz.v>.5&&nz.y>0&&Math.max(L[29].v,L[30].v)>.5){const pi=Math.max(...pies.map(q=>q.y));let y0=-1;
+    for(let y=0;y<nz.y&&y0<0;y++)for(let x=Math.round(nz.x-T*.18);x<=nz.x+T*.18;x++)if(al(x,y)>=128){y0=y;break;}
+    if(y0>1&&pi<H*.995&&(pi-y0)/T>2.8&&(pi-y0)/T<4.6)o.ta=(pi-y0)/T;}
   if(vista==='perfil'){
     // un brazo adelantado o hacia atrás ensancha la silueta: esas alturas no cuentan
     const lim=T*.34,eje=y=>S.x+(C.x-S.x)*(y-S.y)/(C.y-S.y),sin=s=>s&&!s.corta&&![[[11,13],[13,15],[15,19]],[[12,14],[14,16],[16,20]]].some(q=>{const x=brazoEn(s.y,q);return x!=null&&Math.abs(x-eje(s.y))>lim;});
     const v=F(.45,.95).filter(sin);if(v.length<9)return {error:'brazos',vista};
     const pe=F(.2,.4,9).filter(sin);o.abdomen=med(v.map(s=>s.w).sort((a,b)=>b-a).slice(0,5))/T;o.pecho=pe.length?med(pe.map(s=>s.w))/T:null;
+    const me=F(.5,.8,9).filter(sin);if(me.length)o.fondo=med(me.map(s=>s.w))/T;
   }else{
     const ho=F(.02,.2,10).filter(s=>s&&!s.corta);o.hombros=ho.length?med(ho.map(s=>s.w).sort((a,b)=>b-a).slice(0,3))/T:null;
     const ci=F(.42,.92,26).filter(libre);if(ci.length>=8)o.cintura=med(ci.map(s=>s.w).sort((a,b)=>a-b).slice(0,5))/T;else o.brazos=true;

@@ -20,10 +20,12 @@ import android.widget.TextView;
 import androidx.core.content.FileProvider;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import org.json.JSONObject;
 
 /** Baja la versión nueva acá adentro y abre la pantalla de instalar de Android. La dirección es fija: nadie de afuera puede cambiarla. */
@@ -91,6 +93,8 @@ public class ActualizarActivity extends Activity {
         HttpURLConnection c = abre("apk.json?t=" + System.currentTimeMillis());
         try (InputStream e = c.getInputStream()) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] q = new byte[4096]; int n; while ((n = e.read(q)) > 0 && o.size() < 65536) o.write(q, 0, n); j = new JSONObject(o.toString("UTF-8")); }
         v = j.getInt("v"); String que = j.getString("archivo");
+        // Huella del archivo publicado: si apk.json la trae, lo bajado tiene que ser exactamente ese archivo
+        String huella = j.optString("sha256", "").trim().toLowerCase();
         if (!que.matches("app/ubuntu-fit-\\d+\\.apk")) throw new Exception("archivo");
         if (v <= mia()) { runOnUiThread(() -> muestra("Ya tenés la última versión", "No hay nada para instalar.", -2, "Volver", x -> finish())); bajando = false; return; }
         final int ver = v;
@@ -106,6 +110,12 @@ public class ActualizarActivity extends Activity {
           }
         }
         if (total > 0 && van != total) throw new Exception("incompleta");
+        if (huella.matches("[0-9a-f]{64}")) {
+          MessageDigest md = MessageDigest.getInstance("SHA-256");
+          try (InputStream e = new FileInputStream(f)) { byte[] q = new byte[16384]; int n; while ((n = e.read(q)) > 0) md.update(q, 0, n); }
+          StringBuilder hx = new StringBuilder(); for (byte x : md.digest()) hx.append(String.format("%02x", x));
+          if (!huella.equals(hx.toString())) { error = "El archivo bajado no coincide con el publicado. Probá de nuevo en unos minutos."; throw new Exception("huella"); }
+        }
         // Tiene que ser esta misma app y más nueva. Android además exige la misma firma
         PackageInfo i = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
         if (i == null || !getPackageName().equals(i.packageName) || i.versionCode <= mia()) { error = "El archivo no es el esperado. Probá de nuevo en unos minutos."; throw new Exception("distinta"); }

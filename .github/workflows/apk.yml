@@ -1,6 +1,11 @@
 name: APK
 on:
   workflow_dispatch:
+    inputs:
+      notas:
+        description: "Novedades de la APK, separadas por |"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -18,6 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           APK_CLAVE: ${{ secrets.APK_CLAVE }}
           APK_PASS: ${{ secrets.APK_PASS }}
+          NOTAS_IN: ${{ github.event.inputs.notas }}
         run: |
           set -euo pipefail
           TIPO=prueba; APK=ubuntu-fit-prueba.apk; EXTRA=--prerelease
@@ -34,5 +40,29 @@ jobs:
           H=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
           "$H/apksigner" verify --print-certs $APK | grep -i "SHA-256" > ver.txt
           "$H/aapt" dump badging $APK | grep -E "^package|targetSdk|^application-label:" > info.txt
+          # La definitiva tiene que salir con la firma de siempre: si no, no actualizaría la app instalada
+          if [ "$TIPO" = v1 ]; then
+            ESPERADA=6824dffcbf98ebe6b35f2fd5829ef637e05c298d1e2cd1dc009175737530ca9b
+            grep -qi "$ESPERADA" ver.txt || { echo "La firma no es la de siempre:"; cat ver.txt; exit 1; }
+            "$H/apksigner" verify $APK
+          fi
           { echo "Ubuntu Fit para Android ($TIPO)."; echo; echo '```'; cat ver.txt info.txt; sha256sum $APK; echo '```'; } > notas.md
           gh release create "$TIPO-$GITHUB_RUN_NUMBER" $APK $EXTRA --title "Ubuntu Fit para Android $TIPO.$GITHUB_RUN_NUMBER" --notes-file notas.md
+          # La definitiva queda en app/ (desde ahí se actualiza la app instalada) y apk.json lleva su huella
+          if [ "$TIPO" = v1 ]; then
+            N=$GITHUB_RUN_NUMBER; HUELLA=$(sha256sum $APK | cut -d' ' -f1); NOMBRE=$(grep -o 'versionName "[^"]*"' android/app/build.gradle | cut -d'"' -f2)
+            cp $APK app/ubuntu-fit-$N.apk
+            NOTAS="$NOTAS_IN" python3 - "$N" "$NOMBRE" "$HUELLA" "$GITHUB_REPOSITORY" <<'PY'
+          import json,os,sys,datetime
+          n,nom,h,rep=sys.argv[1:5]
+          j=json.load(open('apk.json',encoding='utf8'))
+          j.update(v=int(n),nombre=nom,fecha=datetime.date.today().isoformat(),url=f"https://github.com/{rep}/releases/download/v1-{n}/ubuntu-fit.apk",archivo=f"app/ubuntu-fit-{n}.apk",sha256=h)
+          notas=[x.strip() for x in os.environ.get('NOTAS','').split('|') if x.strip()]
+          if notas: j['notas']=notas
+          open('apk.json','w',encoding='utf8').write(json.dumps(j,ensure_ascii=False,indent=1)+'\n')
+          PY
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apk.json app/ubuntu-fit-$N.apk
+            git commit -m "APK $N ($NOMBRE) publicada"
+            for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+          fi

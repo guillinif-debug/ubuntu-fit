@@ -5640,7 +5640,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='31/12 · 19:45';
+const APP_VER='31/12 · 20:10';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -13122,7 +13122,7 @@ html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h)
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) main .vista :is(.td-c,.pr-t,.pm-t){border:.5px solid var(--hm-hair)!important;box-shadow:inset 0 14px 22px -20px var(--hm-luz-top)!important}
 
 /* Borde de luz que recorre la tarjeta principal (边缘流光) */
-html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) :is(#in-hoy,#tr-hoy,#resumen-dia,#ob-h,#su-mes,.borde,#lg-in)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:3!important;padding:1.2px!important;border-radius:inherit!important;pointer-events:none!important;opacity:.9!important;background:conic-gradient(from var(--hm-a),transparent 0deg,rgb(var(--hm-acc2)/.0) 40deg,rgb(var(--hm-acc2)/.95) 70deg,rgb(var(--w2,120 90 255)/.9) 100deg,transparent 140deg,transparent 220deg,rgb(var(--w1,255 90 160)/.55) 260deg,transparent 300deg)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)!important}
+html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) :is(#in-hoy,#tr-hoy,#resumen-dia,#ob-h,#su-mes,.borde,#lg-in)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:3!important;padding:1.6px!important;border-radius:inherit!important;pointer-events:none!important;opacity:1!important;background:conic-gradient(from var(--hm-a),rgb(var(--hm-acc2)) 0deg,rgb(var(--w2,120 90 255)/.95) 55deg,transparent 115deg,transparent 175deg,rgb(var(--w1,255 90 160)/.8) 235deg,transparent 295deg,rgb(var(--hm-acc2)) 360deg)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)!important}
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) #lg-in{position:relative}
 @media (prefers-reduced-motion:no-preference){html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) :is(#in-hoy,#tr-hoy,#resumen-dia,#ob-h,#su-mes,.borde,#lg-in)::after{animation:hmCorre 7s linear infinite!important}}
 @keyframes hmCorre{to{--hm-a:360deg}}
@@ -13161,7 +13161,7 @@ html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h)
 /* Barra de abajo flotante (HdsTabs con barOverlap): más angosta, más separada y esmerilada */
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra{width:min(calc(100% - 44px),420px)!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;padding:5px!important;border-radius:999px!important;background:var(--hm-barra)!important;border:.5px solid var(--hm-hair)!important;box-shadow:0 16px 36px -14px rgb(0 0 0/.55),0 2px 6px -3px rgb(0 0 0/.3)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important;backdrop-filter:blur(30px) saturate(1.8)!important}
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra .lente{background:rgb(var(--hm-acc)/.15)!important;border:0!important;box-shadow:none!important}
-html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra button{font-size:11px!important;font-weight:500!important;min-height:52px!important}
+html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra button:not(#ms-b){font-size:11px!important;font-weight:500!important;min-height:52px!important}
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra button svg{stroke-width:1.7!important}
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra button.on{color:rgb(var(--hm-tx-acc))!important;font-weight:700!important}
 html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .barra button.on svg{fill:currentColor!important;fill-opacity:1!important}
@@ -13175,8 +13175,6 @@ html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h)
 @media (prefers-reduced-motion:no-preference){html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body .ms[open] .ms-c{animation:hmAbre .5s cubic-bezier(.2,1.25,.35,1)!important;transform-origin:50% 100%}}
 @keyframes hmAbre{0%{opacity:0;transform:translateY(46px) scale(.9,.84);filter:blur(8px)}55%{opacity:1;filter:blur(0)}100%{transform:none}}
 
-/* Paleta: la opción elegida se marca en azul */
-html[data-forma=harmony]:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) #est-cu .eo[aria-pressed=true]{box-shadow:0 0 0 2px rgb(var(--hm-acc))!important}
 
 </style>
 </body>

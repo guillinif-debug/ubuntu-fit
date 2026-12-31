@@ -1,12 +1,12 @@
 {
- "v": 13,
- "nombre": "1.9",
+ "v": 14,
+ "nombre": "1.10",
  "fecha": "2026-12-31",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-13/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-13.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-14/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-14.apk",
  "notas": [
-  "Versión 1.9 con todo lo nuevo: HarmonyOS 7, logros, agua, reto en pareja y modo automático",
-  "Más fluida al pasar de pestaña"
+  "Revisa que la actualización bajada sea exactamente la publicada antes de instalarla",
+  "Incluye todo lo de la 1.9: HarmonyOS 7, logros, agua y reto en pareja"
  ],
- "sha256": "84f607bcc971c556b9f5f429062e22e44fbcf19af3657ec4aa676391cad4999b"
+ "sha256": "7323c2a896b9c7688cfa05ec5966f725cb14b474243f7add023a0d3027f12c9c"
 }

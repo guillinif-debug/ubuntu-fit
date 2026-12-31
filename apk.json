@@ -1,11 +1,11 @@
 {
- "v": 12,
- "nombre": "1.8",
- "fecha": "2026-12-29",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-12/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-12.apk",
+ "v": 13,
+ "nombre": "1.9",
+ "fecha": "2026-12-31",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-13/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-13.apk",
  "notas": [
-  "Abre rápido: ya no espera al reloj",
-  "Lo que el reloj tarda en mandar entra en la próxima apertura"
+  "Versión 1.9 con todo lo nuevo: HarmonyOS 7, logros, agua, reto en pareja y modo automático",
+  "Más fluida al pasar de pestaña"
  ]
 }

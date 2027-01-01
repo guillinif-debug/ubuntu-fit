@@ -1,11 +1,11 @@
 {
- "v": 15,
- "nombre": "1.11",
+ "v": 16,
+ "nombre": "1.12",
  "fecha": "2027-01-01",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-15/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-15.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-16/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-16.apk",
  "notas": [
-  "La pantalla de inicio sigue el modo claro u oscuro del celular, y la app trae el Inicio nuevo tipo Bento."
+  "Historias en Inicio, cuatro anillos en Tu día, festejo al terminar el entreno y vibración al tocar."
  ],
- "sha256": "d842bea78fb4c3625ff81e90ec9a087450db5b54b5e4329e3bfc1194a4a9733a"
+ "sha256": "6d4a4f03d88814af2d9cab5b22b93d34ab78d16c02a5280f2c1b1b7e9e54c0db"
 }

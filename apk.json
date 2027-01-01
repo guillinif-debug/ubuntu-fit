@@ -1,11 +1,11 @@
 {
- "v": 18,
- "nombre": "1.14",
+ "v": 19,
+ "nombre": "1.15",
  "fecha": "2027-01-01",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-18/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-18.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-19/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-19.apk",
  "notas": [
-  "Apertura sin salto: la pantalla de inicio usa el ícono nuevo y el mismo fondo casi negro de la app. Más movimiento, como HarmonyOS 7."
+  "Apertura de corrido: fondo casi negro con el ícono desde el primer toque, sin tarjeta blanca y sin saltos de tamaño. La app se mueve más fluida."
  ],
- "sha256": "9c67e6951e1a3776a487a3e93b6b1b94b0afed6f0711952339ef8a6f5850e0f0"
+ "sha256": "8bb0c08331ad5383f8cd5b763bc6dee9718075d104924fea38021c564747760b"
 }

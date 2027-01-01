@@ -5641,7 +5641,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='1/1 · 03:30';
+const APP_VER='1/1 · 03:45';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -13541,6 +13541,12 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tr-fin .uf-fi{font-size:54px;color:#61CFFC;animation:hiLatido .9s cubic-bezier(.2,.9,.3,1.4) both}
 @keyframes hiLatido{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:none}}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .tr-fin .uf-xp{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #di-in .td-a svg.uf-an circle{fill:none!important;stroke-width:8!important;stroke-linecap:round!important;filter:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #di-in .td-a svg.uf-an circle.uf-af{stroke-dasharray:none!important;opacity:.18!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #di-in .td-a svg.uf-an circle.uf-av{stroke-dasharray:var(--p) 100!important;opacity:1!important;transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #di-in .td-a svg.uf-an.ini circle.uf-av{stroke-dasharray:0 100!important}
+.hi-an svg circle{fill:none}
 
 </style>
 <style id="harmony7">

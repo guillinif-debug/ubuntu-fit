@@ -1,11 +1,11 @@
 {
- "v": 17,
- "nombre": "1.13",
+ "v": 18,
+ "nombre": "1.14",
  "fecha": "2027-01-01",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-17/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-17.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-18/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-18.apk",
  "notas": [
-  "Ícono nuevo con profundidad: fondo casi negro con brillos de color, círculo de vidrio con anillo de colores. Incluye todo lo nuevo de la web hasta 1/1 · 16:10."
+  "Apertura sin salto: la pantalla de inicio usa el ícono nuevo y el mismo fondo casi negro de la app. Más movimiento, como HarmonyOS 7."
  ],
- "sha256": "f488e70b140f3347020fa5464a57e84465e3e9566ae7cdafc8b18443a70d8ef5"
+ "sha256": "9c67e6951e1a3776a487a3e93b6b1b94b0afed6f0711952339ef8a6f5850e0f0"
 }

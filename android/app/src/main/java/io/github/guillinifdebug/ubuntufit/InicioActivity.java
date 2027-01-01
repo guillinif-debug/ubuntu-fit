@@ -1,5 +1,6 @@
 package io.github.guillinifdebug.ubuntufit;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -47,6 +48,15 @@ public class InicioActivity extends LauncherActivity {
   private void abre(String s) {
     if (abierta || isFinishing() || isDestroyed()) return;
     abierta = true; cola = s; launchTwa();
+  }
+
+  // El navegador abría la app con su zoom de ventana, y el ícono achicado se veía como un salto.
+  // La ventana de apertura y la del navegador muestran lo mismo, así que pasa de una a otra sin animación.
+  @Override public void startActivity(Intent i, Bundle o) { super.startActivity(i, o); sinSalto(); }
+  @Override public void startActivity(Intent i) { super.startActivity(i); sinSalto(); }
+  private void sinSalto() {
+    if (Build.VERSION.SDK_INT >= 34) overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0);
+    overridePendingTransition(0, 0);
   }
 
   @Override protected Uri getLaunchingUrl() {

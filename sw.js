@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Abre al instante con la última guardada y busca la nueva por detrás.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='1/1 · 15:45';
+const VER='1/1 · 16:10';
 const CACHE='ubuntu-fit-v3';
 /* Tres copias separadas: la app (página, íconos, fuentes, la librería de la cuenta), las imágenes y videos de ejercicios
    (con tope, se borran los más viejos) y los motores grandes del lector y del cuerpo (se bajan una sola vez). */

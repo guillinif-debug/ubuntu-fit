@@ -1,4 +1,4 @@
 <resources>
   <!-- Modo oscuro del celular: el mismo fondo oscuro de la web, así no hay destello al abrir -->
-  <color name="fondo">#07091E</color>
+  <color name="fondo">#06060D</color>
 </resources>

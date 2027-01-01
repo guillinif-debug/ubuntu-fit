@@ -1,5 +1,5 @@
 <resources>
   <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://guillinif-debug.github.io\"}}]</string>
-  <!-- Fondo de la pantalla de inicio en modo claro: el mismo de la web en claro. En oscuro lo pone values-night -->
-  <color name="fondo">#DEE2F6</color>
+  <!-- Fondo de la pantalla de inicio: el mismo fondo casi negro de la web, así no hay salto al abrir -->
+  <color name="fondo">#06060D</color>
 </resources>

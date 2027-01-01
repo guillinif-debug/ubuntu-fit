@@ -5641,7 +5641,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='1/1 · 14:05';
+const APP_VER='1/1 · 14:10';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -13644,6 +13644,29 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 
 html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #v-perfil>#in-hoy.uf-hero::before{content:"";display:block!important;position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,rgb(9 7 24/.93) 0,rgb(9 7 24/.74) 44%,rgb(9 7 24/.12) 100%),linear-gradient(0deg,rgb(9 7 24/.9) 0,rgb(9 7 24/0) 58%),linear-gradient(140deg,rgb(var(--w2)/.55),rgb(var(--w1)/.35)),var(--uf-hbg) 72% 30%/cover no-repeat;background-blend-mode:normal,normal,multiply,normal;opacity:1!important;filter:none!important;-webkit-mask:none!important;mask:none!important;animation:none!important}
 html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #v-perfil>#in-hoy.uf-hero::after{opacity:.55!important}
+
+/* Proporciones como la referencia: la portada ocupa cerca de un tercio de la pantalla */
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #v-perfil>#in-hoy.uf-hero{min-height:0!important;padding:14px 16px 12px!important;border-radius:26px!important}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hh{gap:3px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hp{padding:3px 10px 3px 3px;font-size:12px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hp .uf-i{width:20px;height:20px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hh h3{margin:6px 0 0;font-size:24px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hd{font-size:13.5px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-ha{gap:12px;margin-top:9px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hq{width:42px;height:42px;border-radius:13px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hq svg{width:22px;height:22px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-ha b{font-size:15.5px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-ha small{font-size:13px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hr{margin-top:11px;padding-top:10px;gap:7px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hr p{font-size:14px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hr p b{font-size:19px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hb{height:7px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #in-hoy .uf-hr small{font-size:12.5px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #v-perfil>#in-hoy.uf-hero>.s2-d{margin-top:6px!important}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #v-perfil>#in-hoy.uf-hero>.s2-d>summary{min-height:34px!important;padding:6px 0!important;font-size:14px!important}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #v-perfil>#in-hoy.uf-hero>:is(.pr-sec,.ag-pri){min-height:42px!important;margin-top:10px!important}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #uf-bt>.td-c{min-height:94px;padding-top:11px;padding-bottom:10px}
+html:not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h):not(#h) body #uf-bt>.td-c b{margin-top:4px;font-size:25px}
 
 </style>
 <style id="harmony7">

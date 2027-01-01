@@ -1,11 +1,11 @@
 {
- "v": 16,
- "nombre": "1.12",
+ "v": 17,
+ "nombre": "1.13",
  "fecha": "2027-01-01",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-16/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-16.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-17/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-17.apk",
  "notas": [
-  "Historias en Inicio, cuatro anillos en Tu día, festejo al terminar el entreno y vibración al tocar."
+  "Ícono nuevo con profundidad: fondo casi negro con brillos de color, círculo de vidrio con anillo de colores. Incluye todo lo nuevo de la web hasta 1/1 · 16:10."
  ],
- "sha256": "6d4a4f03d88814af2d9cab5b22b93d34ab78d16c02a5280f2c1b1b7e9e54c0db"
+ "sha256": "f488e70b140f3347020fa5464a57e84465e3e9566ae7cdafc8b18443a70d8ef5"
 }

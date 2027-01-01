@@ -1,11 +1,11 @@
 {
- "v": 19,
- "nombre": "1.15",
+ "v": 20,
+ "nombre": "1.16",
  "fecha": "2027-01-01",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-19/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-19.apk",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-20/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-20.apk",
  "notas": [
-  "Apertura de corrido: fondo casi negro con el ícono desde el primer toque, sin tarjeta blanca y sin saltos de tamaño. La app se mueve más fluida."
+  "Apertura sin salto: la app pasa a la ventana del navegador sin su animación de zoom, y sin parpadeo después de abrir."
  ],
- "sha256": "8bb0c08331ad5383f8cd5b763bc6dee9718075d104924fea38021c564747760b"
+ "sha256": "7cb93e4fd61a954612172bd7bab5042cd3c70de2be865382a284d7a05f0e3df5"
 }

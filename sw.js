@@ -1,7 +1,7 @@
 /* Ubuntu Fit sin internet: guarda la app (no los datos) en el dispositivo.
    Abre al instante con la última guardada y busca la nueva por detrás.
    VER cambia en cada publicación: así el teléfono descubre que hay una versión nueva. */
-const VER='1/1 · 03:45';
+const VER='1/1 · 12:40';
 const CACHE='ubuntu-fit-v3';
 /* Tres copias separadas: la app (página, íconos, fuentes, la librería de la cuenta), las imágenes y videos de ejercicios
    (con tope, se borran los más viejos) y los motores grandes del lector y del cuerpo (se bajan una sola vez). */
@@ -22,7 +22,7 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
 const enBase=u=>BASE.some(b=>u.endsWith('/'+b));
 function cajaDe(url){
   const u=new URL(url);
-  if(u.origin===location.origin){if(enBase(u.pathname))return CACHE;if(/\/(lector|cuerpo)\//.test(u.pathname))return MODELOS;if(/\/(ej|foto|img)\//.test(u.pathname))return MEDIA;return CACHE;}
+  if(u.origin===location.origin){if(enBase(u.pathname))return CACHE;if(/\/(lector|cuerpo)\//.test(u.pathname))return MODELOS;if(/\/(ej|foto|img|rutina)\//.test(u.pathname))return MEDIA;return CACHE;}
   if(url===LIB||u.hostname.startsWith('fonts.'))return CACHE;
   return MODELOS;
 }
@@ -51,7 +51,7 @@ async function pagina(){
 async function archivo(req,ev){
   const k=cajaDe(req.url),c=await caches.open(k),g=await c.match(req);
   // El lector de capturas y el de fotos pesan unos MB y casi no cambian: se bajan una sola vez.
-  if(g&&/\/lector\/.+\.(wasm\.js|gz|min\.js)$|\/cuerpo\/(?!cuerpo\.js).+|\/ej\/.+/.test(req.url))return g;
+  if(g&&/\/lector\/.+\.(wasm\.js|gz|min\.js)$|\/cuerpo\/(?!cuerpo\.js).+|\/(ej|rutina)\/.+/.test(req.url))return g;
   const red=fetch(req).then(async r=>{if(r.ok||r.type==='opaque'){await c.put(req,r.clone());if(k===MEDIA)await tope(c,MEDIA_MAX);}return r;});
   if(g){ev.waitUntil(red.catch(()=>{}));return g;}
   return red;

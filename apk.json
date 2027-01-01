@@ -1,12 +1,11 @@
 {
- "v": 14,
- "nombre": "1.10",
- "fecha": "2026-12-31",
- "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-14/ubuntu-fit.apk",
- "archivo": "app/ubuntu-fit-14.apk",
+ "v": 15,
+ "nombre": "1.11",
+ "fecha": "2027-01-01",
+ "url": "https://github.com/guillinif-debug/ubuntu-fit/releases/download/v1-15/ubuntu-fit.apk",
+ "archivo": "app/ubuntu-fit-15.apk",
  "notas": [
-  "Revisa que la actualización bajada sea exactamente la publicada antes de instalarla",
-  "Incluye todo lo de la 1.9: HarmonyOS 7, logros, agua y reto en pareja"
+  "La pantalla de inicio sigue el modo claro u oscuro del celular, y la app trae el Inicio nuevo tipo Bento."
  ],
- "sha256": "7323c2a896b9c7688cfa05ec5966f725cb14b474243f7add023a0d3027f12c9c"
+ "sha256": "d842bea78fb4c3625ff81e90ec9a087450db5b54b5e4329e3bfc1194a4a9733a"
 }

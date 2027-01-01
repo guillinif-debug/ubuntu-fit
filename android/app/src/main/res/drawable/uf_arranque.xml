@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo que se ve apenas tocás el ícono: el mismo fondo casi negro y el mismo ícono, del mismo tamaño y en el mismo lugar que después muestran la app y la web -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:drawable="@color/fondo"/>
+  <item android:gravity="center" android:width="108dp" android:height="108dp" android:drawable="@drawable/uf_icono"/>
+</layer-list>

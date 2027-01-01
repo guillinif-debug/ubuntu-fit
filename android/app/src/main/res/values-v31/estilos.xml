@@ -4,4 +4,12 @@
     <item name="android:windowSplashScreenBackground">@color/fondo</item>
     <item name="android:windowSplashScreenAnimatedIcon">@drawable/uf_inicio</item>
   </style>
+  <style name="Arranque" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowBackground">@drawable/uf_arranque</item>
+    <item name="android:statusBarColor">@color/fondo</item>
+    <item name="android:navigationBarColor">@color/fondo</item>
+    <item name="android:windowAnimationStyle">@null</item>
+    <item name="android:windowSplashScreenBackground">@color/fondo</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/uf_inicio</item>
+  </style>
 </resources>

@@ -5641,7 +5641,7 @@ async function asGemini(q){
   const a=text.replace(/\*\*/g,'').trim();asHist.push({q,a});return a;
 }
 /* La app se actualiza sola: busca versión nueva al abrir y cada vez que volvés a ella */
-const APP_VER='1/1 · 00:20';
+const APP_VER='1/1 · 00:35';
 /* La APK dice su número al abrir (?apk=6). Las viejas no lo dicen: se reconocen por quién abrió la página */
 const AC_K='uf-apk-visto2';let acApk=null,acNueva=null;
 (()=>{const q=new URLSearchParams(location.search),v=Number(q.get('apk'));let s=null;try{s=sessionStorage.getItem('uf-apk');}catch(e){}
@@ -11987,7 +11987,7 @@ function ufBento(){
   if(di.hidden||!P||!S){if(tb)tb.hidden=true;di.classList.remove('uf-bn');return;}
   if(!tb){tb=document.createElement('div');tb.id='uf-bt';tb.className='uf-bt';
     tb.addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const o=$('di-in').querySelector(`.td-g>.td-c[data-dv=${b.dataset.dv}]`);if(o)o.click();});}
-  const cp=b=>`<button type="button" class="td-c uf-bx" data-dv="${b.dataset.dv}" style="${esc(b.getAttribute('style')||'')}" aria-label="${esc(b.textContent.replace(/\s+/g,' ').trim())}">${b.innerHTML}</button>`;
+  const cp=b=>`<button type="button" class="td-c uf-bx" data-dv="${b.dataset.dv}" style="${esc(b.getAttribute('style')||'')}" aria-label="${esc([...b.children].map(x=>x.textContent.trim()).filter(Boolean).join(', '))}">${b.innerHTML}</button>`;
   ufH(tb,cp(P)+cp(S));tb.hidden=false;di.classList.add('uf-bn');
   /* Va pegada abajo del entreno cuando el entreno está arriba; si ya entrenaste, queda arriba de Tu día */
   const w=ho.nextElementSibling===di||ho.nextElementSibling===tb?ho:null;
@@ -12003,9 +12003,9 @@ function ufBento(){
   bar.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   const t=bar.firstChild,hr=h.querySelector('.hero-row');let on=false,q=0,ult=-1,vs='';
   const pinta=()=>{q=0;const y=Math.max(0,scrollY);
-    const v=document.body.dataset.vs||'perfil';if(v!==vs){vs=v;t.textContent=NOM[v]||'Ubuntu Fit';}
+    
     const k=Math.min(1,y/64);if(Math.abs(k-ult)>.02||k===0||k===1){ult=k;if(hr){hr.style.transform=k?`translateY(${(k*10).toFixed(1)}px) scale(${(1-k*.14).toFixed(3)})`:'';hr.style.opacity=k?(1-k*.9).toFixed(2):'';}}
-    const a=on?y>40:y>72;if(a!==on){on=a;document.documentElement.classList.toggle('uf-chico',on);}};
+    const a=on?y>40:y>72;if(on){const e=document.querySelector('main>.vista.on'),v=e?e.id.slice(2):'perfil';if(v!==vs){vs=v;t.textContent=NOM[v]||'Ubuntu Fit';}}if(a!==on){on=a;if(on){const e=document.querySelector('main>.vista.on'),v=e?e.id.slice(2):'perfil';if(v!==vs){vs=v;t.textContent=NOM[v]||'Ubuntu Fit';}}document.documentElement.classList.toggle('uf-chico',on);}};
   addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(pinta);},{passive:true});
   new MutationObserver(()=>{if(!q)q=requestAnimationFrame(pinta);}).observe(document.body,{attributes:true,attributeFilter:['data-vs']});
   pinta();
@@ -13283,7 +13283,6 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #uf-bt>.td-c b u{font-size:14px}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #uf-bt>.td-c>i{margin-top:auto}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #uf-bt>.td-c em{margin-top:6px}
-html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .vista #uf-bt>.td-c::after{top:13px;right:13px;width:18px;height:18px}
 /* Con pasos y sueño en sus tarjetas, Tu día queda con el anillo y dos tarjetas una debajo de la otra */
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #di-in.uf-bn .td-g{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #di-in.uf-bn .td-g>.td-c:is([data-dv=pas],[data-dv=sue]){display:none}
